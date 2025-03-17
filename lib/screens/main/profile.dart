@@ -140,27 +140,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.all(8),
-              child: Expanded(
-                  child: CustomListWidget<Map<String, String>>(
-                initialItems: menuList,
-                onItemTap: (item) {
-                  if (item != null) {
-                    if (item['title'] == 'Change Password') {
-                      _showChangePasswordForm();
-                    } else if (item['route'] != null) {
-                      Navigator.pushNamed(context, item['route']!);
+                padding: const EdgeInsets.all(8),
+                child:
+                    // Expanded(
+                    // child:
+                    CustomListWidget<Map<String, String>>(
+                  initialItems: menuList,
+                  onItemTap: (item) {
+                    if (item != null) {
+                      if (item['title'] == 'Change Password') {
+                        _showChangePasswordForm();
+                      } else if (item['route'] != null) {
+                        Navigator.pushNamed(context, item['route']!);
+                      }
                     }
-                  }
-                },
-                itemBuilder: (item) {
-                  return ListTile(
-                    title: Text(item['title']!),
-                    // trailing: const Icon(Icons.chevron_right),
-                  );
-                },
-              )),
-            )
+                  },
+                  itemBuilder: (item) {
+                    return ListTile(
+                      title: Text(item['title']!),
+                      // trailing: const Icon(Icons.chevron_right),
+                    );
+                  },
+                )
+                // ),
+                )
           ],
         ),
       ),
