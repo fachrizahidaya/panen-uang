@@ -1,0 +1,166 @@
+import 'package:flutter/material.dart';
+import 'package:panen_uang_app/components/popup/delete_popup.dart';
+import 'package:panen_uang_app/components/popup/error_popup.dart';
+import 'package:panen_uang_app/components/popup/process_popup.dart';
+import 'package:panen_uang_app/components/popup/success_popup.dart';
+import 'package:panen_uang_app/helpers/auth/role_check.dart';
+import 'package:panen_uang_app/models/distribusi-pasgat/distribusi_pasgat_provider.dart';
+import 'package:panen_uang_app/screens/distribusi-pasgat/retur_barang/detail/tab_detail.dart';
+import 'package:panen_uang_app/screens/distribusi-pasgat/retur_barang/detail/tab_barang.dart';
+import 'package:provider/provider.dart';
+
+class ReturBarangPasgatDetailScreen extends StatefulWidget {
+  final String returBarangPasgatId;
+  const ReturBarangPasgatDetailScreen(
+      {super.key, required this.returBarangPasgatId});
+
+  @override
+  State<ReturBarangPasgatDetailScreen> createState() =>
+      _ReturBarangPasgatDetailScreenState();
+}
+
+class _ReturBarangPasgatDetailScreenState
+    extends State<ReturBarangPasgatDetailScreen> {
+  final RoleService _roleService = RoleService();
+  late List<dynamic> dataPenjualan = [];
+  bool _canDelete = false;
+
+  Future<void> _initializeRoles() async {
+    try {
+      final roleData = await _roleService.fetchRole();
+      final roleHelper = RoleCheck(roleData);
+
+      setState(() {
+        _canDelete = roleHelper.checkRole("Retur Barang", "delete");
+      });
+    } catch (e) {
+      throw Exception('Error initializing roles: $e');
+    }
+  }
+
+  Future<void> _getDataView() async {
+    await Provider.of<DistribusiPasgatProvider>(context, listen: false)
+        .getDataView('/retur-barang-pasgat', widget.returBarangPasgatId);
+
+    setState(() {
+      dataPenjualan =
+          Provider.of<DistribusiPasgatProvider>(context, listen: false)
+              .dataView;
+    });
+  }
+
+  Future<void> _delete(id) async {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return DeletePopup(
+          actionNo: () => Navigator.pop(context),
+          actionYes: () async {
+            try {
+              showDialog(
+                context: context,
+                builder: (context) {
+                  return const ProcessPopup();
+                },
+              );
+
+              await Provider.of<DistribusiPasgatProvider>(context,
+                      listen: false)
+                  .delete('/retur-barang-pasgat', id);
+
+              // ignore: use_build_context_synchronously
+              Navigator.pop(context);
+              // ignore: use_build_context_synchronously
+              Navigator.pop(context);
+              // ignore: use_build_context_synchronously
+              Navigator.pop(context, true);
+
+              // ignore: use_build_context_synchronously
+              showDialog(
+                // ignore: use_build_context_synchronously
+                context: context,
+                builder: (context) {
+                  return const SuccessPopup(
+                    message: 'Data berhasil dihapus',
+                  );
+                },
+              );
+            } catch (e) {
+              // ignore: use_build_context_synchronously
+              Navigator.pop(context);
+              // ignore: use_build_context_synchronously
+              showDialog(
+                // ignore: use_build_context_synchronously
+                context: context,
+                builder: (context) {
+                  return ErrorPopup(message: e.toString());
+                },
+              );
+            }
+          },
+        );
+      },
+    );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _initializeRoles();
+    _getDataView();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final List<dynamic> data = dataPenjualan;
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: AppBar(
+          leading: IconButton(
+            onPressed: () => Navigator.pop(context),
+            icon: const Icon(Icons.chevron_left),
+          ),
+          title: const Text('Retur Barang'),
+          bottom: const TabBar(
+            tabs: [
+              Tab(text: 'Informasi Umum'),
+              Tab(text: 'Data Barang'),
+            ],
+            labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.w400),
+          ),
+          actions: [
+            data.isNotEmpty && _canDelete && data[0]['closed'] == 0
+                ? PopupMenuButton<String>(
+                    color: Colors.white,
+                    menuPadding: const EdgeInsets.all(0),
+                    onSelected: (String value) {
+                      // Handle the selected value from the dropdown
+                      if (value == "Delete") {
+                        _delete(data[0]['id']);
+                      }
+                    },
+                    itemBuilder: (BuildContext context) {
+                      return [
+                        const PopupMenuItem<String>(
+                          value: 'Delete',
+                          child: Text('Delete'),
+                        ),
+                      ];
+                    },
+                    icon: const Icon(
+                        Icons.more_vert), // Icon for the dropdown menu
+                  )
+                : Container(),
+          ],
+        ),
+        body: TabBarView(
+          children: [
+            TabDetail(data: data),
+            TabBarang(data: data),
+          ],
+        ),
+      ),
+    );
+  }
+}
