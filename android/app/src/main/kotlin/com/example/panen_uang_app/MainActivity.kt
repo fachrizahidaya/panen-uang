@@ -1,4 +1,4 @@
-package com.example.panen_uang_app
+package com.panen.panen_uang_app
 
 import io.flutter.embedding.android.FlutterActivity
 
