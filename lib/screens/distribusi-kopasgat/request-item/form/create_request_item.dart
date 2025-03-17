@@ -1,0 +1,122 @@
+import 'package:flutter/material.dart';
+import 'package:panen_uang_app/components/popup/error_popup.dart';
+import 'package:panen_uang_app/components/theme.dart';
+import 'package:panen_uang_app/models/distribusi-kopasgat/kopasgat_distribution_provider.dart';
+import 'package:panen_uang_app/screens/distribusi-kopasgat/request-item/form/tab_information.dart';
+import 'package:panen_uang_app/screens/distribusi-kopasgat/request-item/form/tab_item.dart';
+import 'package:provider/provider.dart';
+
+class CreateRequestItemScreen extends StatefulWidget {
+  const CreateRequestItemScreen({super.key});
+
+  @override
+  State<CreateRequestItemScreen> createState() =>
+      _CreateRequestItemScreenState();
+}
+
+class _CreateRequestItemScreenState extends State<CreateRequestItemScreen> {
+  final GlobalKey<FormState> _formKey = GlobalKey();
+  late final List<dynamic> _arrItem = [];
+
+  final Map<String, dynamic> _formData = {
+    'tanggal': '',
+    'alamat_pengiriman': '',
+    'notes': '',
+    'barang': [],
+  };
+
+  void onHandleChangeInput(fieldName, value) {
+    setState(() {
+      _formData[fieldName] = value;
+    });
+  }
+
+  Future<void> _submit() async {
+    try {
+      if (_arrItem.isNotEmpty) {
+        if (_formKey.currentState!.validate()) {
+          _formKey.currentState?.save();
+          _formData['barang'] = _arrItem;
+
+          await Provider.of<KopasgatDistributionProvider>(context,
+                  listen: false)
+              .create('/permintaan-barang-kopasgat', _formData);
+
+          // ignore: use_build_context_synchronously
+          Navigator.pop(context, true);
+        }
+      } else {
+        showDialog(
+          context: context,
+          builder: (context) {
+            return const ErrorPopup(message: "Barang wajib diisi!");
+          },
+        );
+      }
+    } catch (e) {
+      // ignore: use_build_context_synchronously
+      Navigator.pop(context);
+      // ignore: use_build_context_synchronously
+      showDialog(
+        // ignore: use_build_context_synchronously
+        context: context,
+        builder: (context) {
+          return ErrorPopup(message: e.toString());
+        },
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: AppBar(
+          leading: IconButton(
+            onPressed: () => Navigator.pop(context),
+            icon: const Icon(Icons.chevron_left),
+          ),
+          title: const Text('Tambah Permintaan Barang'),
+          bottom: const TabBar(
+            tabs: [
+              Tab(text: 'Informasi Umum'),
+              Tab(text: 'Data Barang'),
+            ],
+            labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.w400),
+          ),
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(
+                right: 16,
+              ),
+              child: GestureDetector(
+                onTap: _submit,
+                child: Text(
+                  'Simpan',
+                  style: TextStyle(
+                    color: CustomTheme().colors('base'),
+                    fontSize: CustomTheme().fontSize('md'),
+                    fontWeight: CustomTheme().fontWeight('bold'),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        body: Form(
+          key: _formKey,
+          child: TabBarView(
+            children: [
+              TabInformation(
+                formData: _formData,
+                onHandleChangeInput: onHandleChangeInput,
+              ),
+              TabItem(arrItem: _arrItem),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
