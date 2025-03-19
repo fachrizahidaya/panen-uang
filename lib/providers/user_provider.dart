@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:panen_uang_app/helpers/auth/database_helper.dart';
 import 'package:panen_uang_app/models/master-data/user.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -76,6 +77,9 @@ class UserProvider with ChangeNotifier {
     await prefs.remove('username');
     await prefs.remove('name');
     await prefs.remove('role');
+
+    await DatabaseHelper.instance.clearUserData();
+    await DatabaseHelper.instance.clearRoles();
 
     notifyListeners();
   }

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 import 'package:panen_uang_app/components/button/custom_button.dart';
+import 'package:panen_uang_app/helpers/auth/role_check.dart';
 
 class MenuItem {
   final String title;
@@ -35,45 +36,48 @@ class _CustomDrawerState extends State<CustomDrawer> {
   @override
   void initState() {
     super.initState();
-    menuItems = fetchMenuItems(widget.token);
+    menuItems = fetchMenuItems();
   }
 
-  Future<List<MenuItem>> fetchMenuItems(String token) async {
-    final url = Uri.parse("${dotenv.env['API_URL']}/user-role");
+  Future<List<MenuItem>> fetchMenuItems() async {
+    RoleCheck roleCheck = RoleCheck();
+    await roleCheck.loadRoles();
+    // final url = Uri.parse("${dotenv.env['API_URL']}/user-role");
 
     try {
-      final response = await http.get(url, headers: {
-        'Authorization': 'Bearer $token',
-        'Content-Type': 'application/json'
-      });
+      // final response = await http.get(url, headers: {
+      //   'Authorization': 'Bearer $token',
+      //   'Content-Type': 'application/json'
+      // });
 
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        final List<dynamic> roleData = data['role'];
+      // if (response.statusCode == 200) {
+      // final data = json.decode(response.body);
+      List<dynamic> roleData = roleCheck.roles;
 
-        final filteredData = roleData
-            .where((menu) =>
-                menu['name'] != 'Manajemen Pengguna' &&
-                menu['name'] != 'Dashboard')
-            .toList();
+      final filteredData = roleData
+          .where((menu) =>
+              menu['name'] != 'Manajemen Pengguna' &&
+              menu['name'] != 'Dashboard')
+          .toList();
 
-        return filteredData
-            .map<MenuItem>((menu) {
-              return MenuItem(
-                title: menu['name'],
-                subItems: (menu['sub'] as List<dynamic>)
-                    .where((sub) => sub['name'] != 'Penomoran')
-                    .map<SubMenuItem>((subMenu) {
-                  return SubMenuItem(
-                      title: subMenu['name'], routeName: subMenu['url']);
-                }).toList(),
-              );
-            })
-            .whereType<MenuItem>()
-            .toList();
-      } else {
-        throw Exception('Failed to load menu items');
-      }
+      return filteredData
+          .map<MenuItem>((menu) {
+            return MenuItem(
+              title: menu['name'],
+              subItems: (menu['sub'] as List<dynamic>)
+                  .where((sub) => sub['name'] != 'Penomoran')
+                  .map<SubMenuItem>((subMenu) {
+                return SubMenuItem(
+                    title: subMenu['name'], routeName: subMenu['url']);
+              }).toList(),
+            );
+          })
+          .whereType<MenuItem>()
+          .toList();
+      // }
+      // else {
+      //   throw Exception('Failed to load menu items');
+      // }
     } catch (e) {
       throw Exception(e);
     }

@@ -33,7 +33,7 @@ class _ReceiveItemTransferScreenState extends State<ReceiveItemTransferScreen> {
   Future<void> _initializeRoles() async {
     try {
       final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck(roleData);
+      final roleHelper = RoleCheck();
 
       setState(() {
         _canCreate = roleHelper.checkRole("Terima Pemindahan Barang", "create");

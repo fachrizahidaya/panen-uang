@@ -30,7 +30,7 @@ class _DeliveryItemKopasgatScreenState
   Future<void> _initializeRoles() async {
     try {
       final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck(roleData);
+      final roleHelper = RoleCheck();
 
       setState(() {
         _canCreate = roleHelper.checkRole("Pengiriman Barang", "create");
