@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 class FormItemReceive extends StatefulWidget {
   final String penerimaanId;
   final List<dynamic> arrPenerimaan;
+  // ignore: prefer_typing_uninitialized_variables
   final onHandleChangeInput;
 
   const FormItemReceive(

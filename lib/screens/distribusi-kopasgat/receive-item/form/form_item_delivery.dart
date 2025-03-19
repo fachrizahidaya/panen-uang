@@ -37,37 +37,19 @@ class _FormItemDeliveryState extends State<FormItemDelivery> {
 
           for (var item in result[0]) {
             if (widget.arrPengiriman.isNotEmpty) {
-              var exist = widget.arrPengiriman.where(
-                (open) =>
-                    open['pengiriman_barang_kopasgat_detail_id'] == item['id'],
-              );
+              // var exist = widget.arrPengiriman.where(
+              //   (open) =>
+              //       open['pengiriman_barang_kopasgat_detail_id'] == item['id'],
+              // );
 
-              if (exist == null) {
-                listPengirimanPending.add({
-                  'pengiriman_barang_kopasgat_id':
-                      item['pengiriman_barang_kopasgat_id'],
-                  'pengiriman_barang_kopasgat_detail_id': item['id'],
-                  'barang_id': item['barang_id'],
-                  'no_pengiriman': item['pengiriman_barang_kopasgat']['nomor'],
-                  'sku': item['barang'].sku,
-                  'nama_barang': item['barang']['nama'],
-                  'satuan_id': item['satuan_id'],
-                  'nama_satuan': item['satuan']['nama'],
-                  'qty_kirim': item['qty_kirim'] - item['qty_terima'],
-                  'qty_terima': item['qty_kirim'] - item['qty_terima'],
-                  'gudang_id': item['gudang_tujuan_id'],
-                  'nama_gudang': item['gudang_tujuan']['nama'],
-                  'is_checked': false
-                });
-              }
-            } else {
+              // if (exist == null) {
               listPengirimanPending.add({
                 'pengiriman_barang_kopasgat_id':
                     item['pengiriman_barang_kopasgat_id'],
                 'pengiriman_barang_kopasgat_detail_id': item['id'],
                 'barang_id': item['barang_id'],
                 'no_pengiriman': item['pengiriman_barang_kopasgat']['nomor'],
-                'sku': item['barang']['sku'],
+                'sku': item['barang'].sku,
                 'nama_barang': item['barang']['nama'],
                 'satuan_id': item['satuan_id'],
                 'nama_satuan': item['satuan']['nama'],
@@ -78,6 +60,25 @@ class _FormItemDeliveryState extends State<FormItemDelivery> {
                 'is_checked': false
               });
             }
+            // }
+            // else {
+            //   listPengirimanPending.add({
+            //     'pengiriman_barang_kopasgat_id':
+            //         item['pengiriman_barang_kopasgat_id'],
+            //     'pengiriman_barang_kopasgat_detail_id': item['id'],
+            //     'barang_id': item['barang_id'],
+            //     'no_pengiriman': item['pengiriman_barang_kopasgat']['nomor'],
+            //     'sku': item['barang']['sku'],
+            //     'nama_barang': item['barang']['nama'],
+            //     'satuan_id': item['satuan_id'],
+            //     'nama_satuan': item['satuan']['nama'],
+            //     'qty_kirim': item['qty_kirim'] - item['qty_terima'],
+            //     'qty_terima': item['qty_kirim'] - item['qty_terima'],
+            //     'gudang_id': item['gudang_tujuan_id'],
+            //     'nama_gudang': item['gudang_tujuan']['nama'],
+            //     'is_checked': false
+            //   });
+            // }
           }
         });
       }

@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:panen_uang_app/components/dataview/view_text.dart';
 import 'package:panen_uang_app/components/form/form_dropdown.dart';
 import 'package:panen_uang_app/components/form/form_input_number.dart';
 import 'package:panen_uang_app/components/form/form_select.dart';
 import 'package:panen_uang_app/components/form/select_dialog.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/helpers/helper.dart';
-import 'package:panen_uang_app/models/master-data/kopasgat.dart';
 import 'package:panen_uang_app/models/persediaan/item.dart';
 import 'package:panen_uang_app/models/persediaan/warehouse.dart';
-import 'package:provider/provider.dart';
 
 class FormItem extends StatefulWidget {
   // ignore: prefer_typing_uninitialized_variables
@@ -30,7 +27,6 @@ class _FormItemState extends State<FormItem> {
   final WarehouseService _warehouseService = WarehouseService();
   final TextEditingController _hargaSatuanController = TextEditingController();
   final TextEditingController _discountController = TextEditingController();
-  final TextEditingController _totalController = TextEditingController();
   final TextEditingController _qtyController = TextEditingController();
 
   late List<dynamic> itemOption = [];
@@ -158,65 +154,6 @@ class _FormItemState extends State<FormItem> {
             });
       },
     );
-  }
-
-  // _selectSatuan() {
-  //   showModalBottomSheet(
-  //     context: context,
-  //     useSafeArea: true,
-  //     shape: const RoundedRectangleBorder(
-  //       borderRadius: BorderRadius.vertical(
-  //         top: Radius.circular(16),
-  //       ),
-  //     ),
-  //     backgroundColor: Colors.white,
-  //     isScrollControlled: true,
-  //     builder: (BuildContext context) {
-  //       return SelectDialog(
-  //           label: 'Satuan',
-  //           options: satuanBarangOption,
-  //           selected: dataBarang['satuan_id'].toString(),
-  //           handleChangeValue: (e) {
-  //             setState(() {
-  //               dataBarang['satuan_id'] = e['value'].toString();
-  //               dataBarang['nama_satuan'] = e['label'].toString();
-  //             });
-  //           });
-  //     },
-  //   );
-  // }
-
-  _selectGudang(warehouseId) {
-    // showModalBottomSheet(
-    //   context: context,
-    //   useSafeArea: true,
-    //   shape: const RoundedRectangleBorder(
-    //     borderRadius: BorderRadius.vertical(
-    //       top: Radius.circular(16),
-    //     ),
-    //   ),
-    //   backgroundColor: Colors.white,
-    //   isScrollControlled: true,
-    //   builder: (BuildContext context) {
-    //     return SelectDialog(
-    //         label: 'Gudang',
-    //         options: gudangOption,
-    //         selected: itemData['gudang_id'].toString(),
-    //         handleChangeValue: (e) {
-    //           setState(() {
-    //             itemData['gudang_id'] = e['value'].toString();
-    //             itemData['nama_gudang'] = e['label'].toString();
-    //           });
-    //           _fetchStokGudangOption();
-    //         });
-    //   },
-    // );
-    final filtered =
-        warehouseOption.where((element) => element['value'] == warehouseId);
-    setState(() {
-      itemData['gudang_id'] = filtered.first['value'];
-      itemData['nama_gudang'] = filtered.first['label'];
-    });
   }
 
   Future<void> _submit() async {

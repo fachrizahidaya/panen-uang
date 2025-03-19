@@ -3,8 +3,6 @@ import 'package:intl/intl.dart';
 import 'package:panen_uang_app/components/form/form_group.dart';
 import 'package:panen_uang_app/components/form/form_group_text_multiline.dart';
 import 'package:panen_uang_app/components/form/form_input_text.dart';
-import 'package:panen_uang_app/components/form/form_select.dart';
-import 'package:panen_uang_app/components/form/select_dialog.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/models/master-data/kopasgat.dart';
 import 'package:panen_uang_app/providers/user_provider.dart';
@@ -102,33 +100,6 @@ class _TabInformationState extends State<TabInformation> {
     _noteController.dispose();
     _addressController.dispose();
     super.dispose();
-  }
-
-  _selectItem() {
-    showModalBottomSheet(
-      context: context,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(16),
-        ),
-      ),
-      backgroundColor: Colors.white,
-      isScrollControlled: true,
-      builder: (BuildContext context) {
-        return SelectDialog(
-            label: 'Kopasgat',
-            options: itemOption,
-            selected: widget.formData['kopasgat_id'].toString(),
-            handleChangeValue: (e) {
-              setState(() {
-                widget.formData['kopasgat_id'] = e['value'].toString();
-                widget.formData['nama_kopasgat'] = e['label'].toString();
-              });
-              _getDataKopasgat(e['value'].toString());
-            });
-      },
-    );
   }
 
   @override

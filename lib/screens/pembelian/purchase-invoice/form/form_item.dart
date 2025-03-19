@@ -141,58 +141,6 @@ class _FormItemState extends State<FormItem> {
     );
   }
 
-  // _selectSatuan() {
-  //   showModalBottomSheet(
-  //     context: context,
-  //     useSafeArea: true,
-  //     shape: const RoundedRectangleBorder(
-  //       borderRadius: BorderRadius.vertical(
-  //         top: Radius.circular(16),
-  //       ),
-  //     ),
-  //     backgroundColor: Colors.white,
-  //     isScrollControlled: true,
-  //     builder: (BuildContext context) {
-  //       return SelectDialog(
-  //           label: 'Satuan',
-  //           options: satuanBarangOption,
-  //           selected: dataBarang['satuan_id'].toString(),
-  //           handleChangeValue: (e) {
-  //             setState(() {
-  //               dataBarang['satuan_id'] = e['value'].toString();
-  //               dataBarang['nama_satuan'] = e['label'].toString();
-  //             });
-  //           });
-  //     },
-  //   );
-  // }
-
-  _selectGudang() {
-    showModalBottomSheet(
-      context: context,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(16),
-        ),
-      ),
-      backgroundColor: Colors.white,
-      isScrollControlled: true,
-      builder: (BuildContext context) {
-        return SelectDialog(
-            label: 'Gudang',
-            options: gudangOption,
-            selected: dataBarang['gudang_id'].toString(),
-            handleChangeValue: (e) {
-              setState(() {
-                dataBarang['gudang_id'] = e['value'].toString();
-                dataBarang['nama_gudang'] = e['label'].toString();
-              });
-            });
-      },
-    );
-  }
-
   Future<void> _submit() async {
     if (_formBarangKey.currentState!.validate()) {
       _formBarangKey.currentState?.save();

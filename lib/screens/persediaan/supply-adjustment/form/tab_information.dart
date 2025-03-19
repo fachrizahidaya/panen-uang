@@ -3,8 +3,6 @@ import 'package:intl/intl.dart';
 import 'package:panen_uang_app/components/form/form_dropdown.dart';
 import 'package:panen_uang_app/components/form/form_group.dart';
 import 'package:panen_uang_app/components/form/form_group_text_multiline.dart';
-import 'package:panen_uang_app/components/form/form_select.dart';
-import 'package:panen_uang_app/components/form/select_dialog.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/models/persediaan/user_category.dart';
 
@@ -66,32 +64,6 @@ class _TabInformationState extends State<TabInformation> {
     if (widget.formData['catatan'] != null) {
       _noteController.text = widget.formData['catatan'] ?? '';
     }
-  }
-
-  _selectItem() {
-    showModalBottomSheet(
-      context: context,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(16),
-        ),
-      ),
-      backgroundColor: Colors.white,
-      isScrollControlled: true,
-      builder: (BuildContext context) {
-        return SelectDialog(
-            label: 'Penanggung Jawab',
-            options: itemOption,
-            selected: itemData['value'].toString(),
-            handleChangeValue: (e) {
-              setState(() {
-                itemData['value'] = e['value'].toString();
-                itemData['label'] = e['label'].toString();
-              });
-            });
-      },
-    );
   }
 
   @override

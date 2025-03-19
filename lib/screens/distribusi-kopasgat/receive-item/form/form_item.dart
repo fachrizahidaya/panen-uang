@@ -2,12 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:panen_uang_app/components/dataview/view_text.dart';
 import 'package:panen_uang_app/components/form/form_dropdown.dart';
 import 'package:panen_uang_app/components/form/form_input_number.dart';
-import 'package:panen_uang_app/components/form/form_select.dart';
-import 'package:panen_uang_app/components/form/select_dialog.dart';
 import 'package:panen_uang_app/components/theme.dart';
-import 'package:panen_uang_app/helpers/helper.dart';
 import 'package:panen_uang_app/models/master-data/kopasgat.dart';
-import 'package:panen_uang_app/models/persediaan/item.dart';
 import 'package:provider/provider.dart';
 
 class FormItem extends StatefulWidget {
@@ -24,8 +20,6 @@ class FormItem extends StatefulWidget {
 class _FormItemState extends State<FormItem> {
   final GlobalKey<FormState> _formBarangKey = GlobalKey();
 
-  final ItemService _itemService = ItemService();
-  final TextEditingController _hargaSatuanController = TextEditingController();
   final TextEditingController _qtyController = TextEditingController();
 
   late List<dynamic> itemOption = [];
@@ -67,56 +61,6 @@ class _FormItemState extends State<FormItem> {
     }
   }
 
-  Future<void> _fetchItemOption() async {
-    try {
-      await _itemService.fetchOption(isInitialLoad: true);
-      setState(() {
-        itemOption = _itemService.listOption;
-      });
-    } catch (e) {
-      throw Exception("Error fetching barang option: $e");
-    }
-  }
-
-  Future<void> _fetchFilterItem(itemId) async {
-    try {
-      await _itemService.fetchFilter(itemId);
-
-      List<dynamic> tempUnitItem = [];
-      for (var value in _itemService.dataView[0]['satuan_barang']) {
-        tempUnitItem.add(
-            {'label': value['satuan']['nama'], 'value': value['satuan_id']});
-      }
-      setState(() {
-        dataViewItem = _itemService.dataView;
-        unitOption = tempUnitItem;
-        itemData['harga_satuan'] =
-            _itemService.dataView[0]['satuan_barang'][0]['harga_satuan'];
-        _hargaSatuanController.text = Helper()
-            .numberFormat(
-                _itemService.dataView[0]['satuan_barang'][0]['harga_satuan'])
-            .toString();
-      });
-    } catch (e) {
-      throw Exception("Error fetching barang option: $e");
-    }
-  }
-
-  Future<void> _fetchStokGudangOption() async {
-    try {
-      setState(() {
-        stokTersedia = 0;
-      });
-      await _itemService.fetchStokGudang(
-          itemData['barang_id'].toString(), itemData['gudang_id'].toString());
-      setState(() {
-        stokTersedia = _itemService.dataStokGudang[0]['total_stok'];
-      });
-    } catch (e) {
-      throw Exception("Error fetching stok gudang: $e");
-    }
-  }
-
   @override
   void initState() {
     super.initState();
@@ -134,36 +78,6 @@ class _FormItemState extends State<FormItem> {
     // Dispose of the controller to free up resources
     _qtyController.dispose();
     super.dispose();
-  }
-
-  _selectItem() {
-    showModalBottomSheet(
-      context: context,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(16),
-        ),
-      ),
-      backgroundColor: Colors.white,
-      isScrollControlled: true,
-      builder: (BuildContext context) {
-        return SelectDialog(
-            label: 'Barang',
-            options: itemOption,
-            selected: itemData['barang_id'].toString(),
-            handleChangeValue: (e) {
-              setState(() {
-                itemData['barang_id'] = e['value'].toString();
-                itemData['nama_barang'] = e['label'].toString();
-                // itemData['barang']['id'] = e['value'].toString();
-                // itemData['barang']['nama'] = e['label'].toString();
-                _fetchFilterItem(e['value'].toString());
-              });
-              _fetchStokGudangOption();
-            });
-      },
-    );
   }
 
   _selectGudang(gudangId) {

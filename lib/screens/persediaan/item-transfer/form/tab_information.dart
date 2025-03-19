@@ -3,8 +3,6 @@ import 'package:intl/intl.dart';
 import 'package:panen_uang_app/components/form/form_dropdown.dart';
 import 'package:panen_uang_app/components/form/form_group.dart';
 import 'package:panen_uang_app/components/form/form_group_text_multiline.dart';
-import 'package:panen_uang_app/components/form/form_select.dart';
-import 'package:panen_uang_app/components/form/select_dialog.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/models/persediaan/warehouse.dart';
 
@@ -84,58 +82,6 @@ class _TabInformationState extends State<TabInformation> {
     if (widget.formData['catatan'] != null) {
       _noteController.text = widget.formData['catatan'] ?? '';
     }
-  }
-
-  _selectItemWarehouseFrom() {
-    showModalBottomSheet(
-      context: context,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(16),
-        ),
-      ),
-      backgroundColor: Colors.white,
-      isScrollControlled: true,
-      builder: (BuildContext context) {
-        return SelectDialog(
-            label: 'Gudang Sumber',
-            options: itemWarehouseFromOption,
-            selected: itemDataWarehouseFrom['value'].toString(),
-            handleChangeValue: (e) {
-              setState(() {
-                itemDataWarehouseFrom['value'] = e['value'].toString();
-                itemDataWarehouseFrom['label'] = e['label'].toString();
-              });
-            });
-      },
-    );
-  }
-
-  _selectItemWarehouseTo() {
-    showModalBottomSheet(
-      context: context,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(16),
-        ),
-      ),
-      backgroundColor: Colors.white,
-      isScrollControlled: true,
-      builder: (BuildContext context) {
-        return SelectDialog(
-            label: 'Gudang Tujuan',
-            options: itemWarehouseToOption,
-            selected: itemDataWarehouseTo['value'].toString(),
-            handleChangeValue: (e) {
-              setState(() {
-                itemDataWarehouseTo['value'] = e['value'].toString();
-                itemDataWarehouseTo['label'] = e['label'].toString();
-              });
-            });
-      },
-    );
   }
 
   @override

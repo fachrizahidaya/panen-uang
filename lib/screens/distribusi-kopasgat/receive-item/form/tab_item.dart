@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:panen_uang_app/components/form/form_dropdown.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/models/distribusi-kopasgat/kopasgat_distribution_provider.dart';
-import 'package:panen_uang_app/screens/distribusi-kopasgat/receive-item/form/form_item.dart';
 import 'package:panen_uang_app/screens/distribusi-kopasgat/receive-item/form/form_item_delivery.dart';
 import 'package:provider/provider.dart';
 
@@ -59,29 +58,6 @@ class _TabItemState extends State<TabItem> {
     ).then((value) => value != null
         ? setState(() {
             widget.arrItem.addAll(value);
-          })
-        : null);
-  }
-
-  _editBarang(index) {
-    final editBarang = widget.arrItem[index];
-
-    showModalBottomSheet(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(16),
-        ),
-      ),
-      enableDrag: true,
-      isDismissible: false,
-      isScrollControlled: true,
-      builder: (BuildContext context) {
-        return FormItem(formData: widget.formData, editBarang: editBarang);
-      },
-    ).then((value) => value != null
-        ? setState(() {
-            widget.arrItem[index] = value;
           })
         : null);
   }

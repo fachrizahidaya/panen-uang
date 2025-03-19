@@ -64,29 +64,6 @@ class _TabItemState extends State<TabItem> {
         : null);
   }
 
-  _editBarang(index) {
-    final editBarang = widget.arrItem[index];
-
-    showModalBottomSheet(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(16),
-        ),
-      ),
-      enableDrag: true,
-      isDismissible: false,
-      isScrollControlled: true,
-      builder: (BuildContext context) {
-        return FormItem(formData: widget.formData, editBarang: editBarang);
-      },
-    ).then((value) => value != null
-        ? setState(() {
-            widget.arrItem[index] = value;
-          })
-        : null);
-  }
-
   _addItem() {
     showModalBottomSheet(
       context: context,
