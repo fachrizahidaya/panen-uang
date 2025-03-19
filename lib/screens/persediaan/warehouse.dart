@@ -37,7 +37,7 @@ class _WarehouseScreenState extends State<WarehouseScreen> {
   Future<void> _initializeRoles() async {
     try {
       final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck(roleData);
+      final roleHelper = RoleCheck();
 
       setState(() {
         _canCreate = roleHelper.checkRole("Gudang", "create");

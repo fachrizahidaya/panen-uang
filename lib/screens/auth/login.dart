@@ -6,6 +6,8 @@ import 'package:panen_uang_app/components/dialog/custom_alert_dialog.dart';
 import 'package:panen_uang_app/components/button/custom_button.dart';
 import 'package:panen_uang_app/components/custom_description.dart';
 import 'package:panen_uang_app/components/form/custom_login_form.dart';
+import 'package:panen_uang_app/helpers/auth/database_helper.dart';
+import 'package:panen_uang_app/helpers/auth/role_check.dart';
 import 'package:panen_uang_app/providers/user_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:http/http.dart' as http;
@@ -52,6 +54,8 @@ class _LoginScreenState extends State<LoginScreen> {
           final String role = responseData['kategori'] ?? '';
           final String name = responseData['name'] ?? '';
 
+          await DatabaseHelper.instance.insertUserData(responseData);
+          await RoleService().fetchRole();
           SharedPreferences prefs = await SharedPreferences.getInstance();
           await prefs.setString('access_token', token);
 

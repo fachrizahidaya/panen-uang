@@ -2,15 +2,14 @@ import 'dart:convert';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:panen_uang_app/helpers/auth/database_helper.dart';
 
 class RoleService {
   RoleService();
 
   Future<List<dynamic>> fetchRole() async {
     try {
-      SharedPreferences prefs = await SharedPreferences.getInstance();
-      String? token = prefs.getString('access_token');
+      String? token = await DatabaseHelper.instance.getAccessToken();
       final url = Uri.parse('${dotenv.env['API_URL']}/user-role');
       final response = await http.get(url, headers: {
         'Authorization': 'Bearer $token',
@@ -18,7 +17,9 @@ class RoleService {
       });
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
-        return data['role'] ?? [];
+        List<dynamic> roles = data['role'] ?? [];
+        await DatabaseHelper.instance.insertRoles(roles);
+        return roles;
       } else {
         throw Exception('Failed to fetch roles: ${response.statusCode}');
       }
@@ -29,9 +30,13 @@ class RoleService {
 }
 
 class RoleCheck {
-  final List<dynamic> roles;
+  List<dynamic> roles = [];
 
-  RoleCheck(this.roles);
+  RoleCheck();
+
+  Future<void> loadRoles() async {
+    roles = await DatabaseHelper.instance.getRoles();
+  }
 
   /// Checks if a specific action is allowed for a given subName
   bool checkRole(String subName, String action) {

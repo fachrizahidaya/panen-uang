@@ -31,7 +31,7 @@ class _PenjualanDetailScreenState extends State<PenjualanDetailScreen> {
   Future<void> _initializeRoles() async {
     try {
       final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck(roleData);
+      final roleHelper = RoleCheck();
 
       setState(() {
         _canDelete = roleHelper.checkRole("Penjualan", "delete");

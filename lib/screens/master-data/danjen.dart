@@ -28,7 +28,7 @@ class _DanjenScreenState extends State<DanjenScreen> {
   Future<void> _initializeRoles() async {
     try {
       final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck(roleData);
+      final roleHelper = RoleCheck();
 
       setState(() {
         _canCreate = roleHelper.checkRole("DanJen", "create");
