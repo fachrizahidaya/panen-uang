@@ -162,14 +162,6 @@ class _TabInformationState extends State<TabInformation> {
                 req: true,
               ),
               CustomTheme().vGap('xl'),
-              // FormSelect(
-              //   label: 'Kopasgat',
-              //   onTap: () => _selectItem(),
-              //   selectedLabel: widget.formData['nama_kopasgat'].toString(),
-              //   selectedValue: widget.formData['kopasgat_id'].toString(),
-              //   required: true,
-              // ),
-
               FormInputText(
                 label: 'Kopasgat',
                 fieldName: kopasgatName,
