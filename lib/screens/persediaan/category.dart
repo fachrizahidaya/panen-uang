@@ -15,6 +15,8 @@ class _CategoryScreenState extends State<CategoryScreen> {
   final CategoryService _categoryService = CategoryService();
   String _searchQuery = '';
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   bool _canCreate = false;
   bool _canUpdate = false;
 
@@ -27,12 +29,12 @@ class _CategoryScreenState extends State<CategoryScreen> {
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("Kategori Barang", "create");
-        _canUpdate = roleHelper.checkRole("Kategori Barang", "update");
+        _canCreate = _roleCheck.checkRole("Kategori Barang", "create");
+        _canUpdate = _roleCheck.checkRole("Kategori Barang", "update");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

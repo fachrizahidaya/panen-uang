@@ -13,15 +13,17 @@ class PermintaanTutupBukuScreen extends StatefulWidget {
 
 class _PermintaanTutupBukuScreenState extends State<PermintaanTutupBukuScreen> {
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   bool _canCreate = false;
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("Permintaan Tutup Buku", "create");
+        _canCreate = _roleCheck.checkRole("Permintaan Tutup Buku", "create");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

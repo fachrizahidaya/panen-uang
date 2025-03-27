@@ -21,16 +21,18 @@ class TutupBukuDetailScreen extends StatefulWidget {
 
 class _TutupBukuDetailScreenState extends State<TutupBukuDetailScreen> {
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   late List<dynamic> dataView = [];
   bool _canDelete = false;
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canDelete = roleHelper.checkRole("Tutup Buku", "delete");
+        _canDelete = _roleCheck.checkRole("Tutup Buku", "delete");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

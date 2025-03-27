@@ -14,16 +14,18 @@ class PermintaanBarangPasgatScreen extends StatefulWidget {
 class _PermintaanBarangPasgatScreenState
     extends State<PermintaanBarangPasgatScreen> {
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   bool _canCreate = false;
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
         _canCreate =
-            roleHelper.checkRole("/permintaan-barang-pasgat", "create");
+            _roleCheck.checkRole("/permintaan-barang-pasgat", "create");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

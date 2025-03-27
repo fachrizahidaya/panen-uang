@@ -19,6 +19,8 @@ class _SupplyAdjustmentScreenState extends State<SupplyAdjustmentScreen> {
   DateTime? _beginDate;
   DateTime? _endDate;
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   bool _canCreate = false;
   bool _canUpdate = false;
 
@@ -31,12 +33,12 @@ class _SupplyAdjustmentScreenState extends State<SupplyAdjustmentScreen> {
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("Penyesuaian Persediaan", "create");
-        _canUpdate = roleHelper.checkRole("Penyesuaian Persediaan", "update");
+        _canCreate = _roleCheck.checkRole("Penyesuaian Persediaan", "create");
+        _canUpdate = _roleCheck.checkRole("Penyesuaian Persediaan", "update");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

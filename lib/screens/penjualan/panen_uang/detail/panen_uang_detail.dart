@@ -27,6 +27,8 @@ class PanenUangDetailScreen extends StatefulWidget {
 
 class _PanenUangDetailScreenState extends State<PanenUangDetailScreen> {
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   final UserProvider _userProvider = UserProvider();
   final PanenUangService _panenUangService = PanenUangService();
   late List<dynamic> dataView = [];
@@ -34,11 +36,11 @@ class _PanenUangDetailScreenState extends State<PanenUangDetailScreen> {
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canDelete = roleHelper.checkRole("Panen Uang", "delete");
+        _canDelete = _roleCheck.checkRole("Panen Uang", "delete");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

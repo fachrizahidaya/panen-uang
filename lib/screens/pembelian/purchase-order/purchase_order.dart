@@ -21,6 +21,8 @@ class _PurchaseOrderScreenState extends State<PurchaseOrderScreen> {
   DateTime? _beginDueDate;
   DateTime? _endDueDate;
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   bool _canCreate = false;
   bool _canUpdate = false;
 
@@ -33,12 +35,12 @@ class _PurchaseOrderScreenState extends State<PurchaseOrderScreen> {
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("Pesanan Pembelian", "create");
-        _canUpdate = roleHelper.checkRole("Pesanan Pembelian", "update");
+        _canCreate = _roleCheck.checkRole("Pesanan Pembelian", "create");
+        _canUpdate = _roleCheck.checkRole("Pesanan Pembelian", "update");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

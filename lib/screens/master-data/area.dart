@@ -15,6 +15,8 @@ class _AreaScreenState extends State<AreaScreen> {
   final AreaService _areaService = AreaService();
   String _searchQuery = '';
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   bool _canCreate = false;
   bool _canUpdate = false;
 
@@ -27,12 +29,12 @@ class _AreaScreenState extends State<AreaScreen> {
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("Wilayah", "create");
-        _canUpdate = roleHelper.checkRole("Wilayah", "update");
+        _canCreate = _roleCheck.checkRole("Wilayah", "create");
+        _canUpdate = _roleCheck.checkRole("Wilayah", "update");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

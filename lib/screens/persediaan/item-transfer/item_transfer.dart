@@ -26,6 +26,8 @@ class _ItemTransferScreenState extends State<ItemTransferScreen> {
   DateTime? _beginDate;
   DateTime? _endDate;
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   bool _canCreate = false;
   bool _canUpdate = false;
 
@@ -38,12 +40,12 @@ class _ItemTransferScreenState extends State<ItemTransferScreen> {
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("Pemindahan Barang", "create");
-        _canUpdate = roleHelper.checkRole("Pemindahan Barang", "update");
+        _canCreate = _roleCheck.checkRole("Pemindahan Barang", "create");
+        _canUpdate = _roleCheck.checkRole("Pemindahan Barang", "update");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

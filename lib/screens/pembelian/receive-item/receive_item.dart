@@ -18,6 +18,8 @@ class _ReceiveItemScreenState extends State<ReceiveItemScreen> {
   DateTime? _beginDate;
   DateTime? _endDate;
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   bool _canCreate = false;
   bool _canUpdate = false;
 
@@ -30,12 +32,12 @@ class _ReceiveItemScreenState extends State<ReceiveItemScreen> {
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("Penerimaan Barang", "create");
-        _canUpdate = roleHelper.checkRole("Penerimaan Barang", "update");
+        _canCreate = _roleCheck.checkRole("Penerimaan Barang", "create");
+        _canUpdate = _roleCheck.checkRole("Penerimaan Barang", "update");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

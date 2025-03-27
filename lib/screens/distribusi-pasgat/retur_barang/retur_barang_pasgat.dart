@@ -13,15 +13,17 @@ class ReturBarangPasgatScreen extends StatefulWidget {
 
 class _ReturBarangPasgatScreenState extends State<ReturBarangPasgatScreen> {
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   bool _canCreate = false;
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("/retur-barang-pasgat", "create");
+        _canCreate = _roleCheck.checkRole("/retur-barang-pasgat", "create");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

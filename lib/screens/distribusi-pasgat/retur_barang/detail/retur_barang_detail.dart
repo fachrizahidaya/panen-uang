@@ -22,16 +22,18 @@ class ReturBarangPasgatDetailScreen extends StatefulWidget {
 class _ReturBarangPasgatDetailScreenState
     extends State<ReturBarangPasgatDetailScreen> {
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   late List<dynamic> dataPenjualan = [];
   bool _canDelete = false;
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canDelete = roleHelper.checkRole("Retur Barang", "delete");
+        _canDelete = _roleCheck.checkRole("Retur Barang", "delete");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

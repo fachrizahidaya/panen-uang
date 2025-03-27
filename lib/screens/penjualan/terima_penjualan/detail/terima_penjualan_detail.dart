@@ -24,16 +24,18 @@ class TerimaPenjualanDetailScreen extends StatefulWidget {
 class _TerimaPenjualanDetailScreenState
     extends State<TerimaPenjualanDetailScreen> {
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   late List<dynamic> dataPenjualan = [];
   bool _canDelete = false;
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canDelete = roleHelper.checkRole("Terima Setoran", "delete");
+        _canDelete = _roleCheck.checkRole("Terima Setoran", "delete");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');
