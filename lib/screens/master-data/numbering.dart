@@ -19,6 +19,8 @@ class _NumberingScreenState extends State<NumberingScreen> {
   final NumberingService _numberingService = NumberingService();
   String _searchQuery = '';
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   bool _canCreate = false;
   bool _canUpdate = false;
 
@@ -31,12 +33,12 @@ class _NumberingScreenState extends State<NumberingScreen> {
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("Penomoran", "create");
-        _canUpdate = roleHelper.checkRole("Penomoran", "update");
+        _canCreate = _roleCheck.checkRole("Penomoran", "create");
+        _canUpdate = _roleCheck.checkRole("Penomoran", "update");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

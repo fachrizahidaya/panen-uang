@@ -19,7 +19,7 @@ class DankopasgatScreen extends StatefulWidget {
 
 class _DankopasgatScreenState extends State<DankopasgatScreen> {
   final DankopasgatService _dankopasgatService = DankopasgatService();
-
+  final RoleCheck _roleCheck = RoleCheck();
   final RoleService _roleService = RoleService();
 
   String _searchQuery = '';
@@ -39,12 +39,12 @@ class _DankopasgatScreenState extends State<DankopasgatScreen> {
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("DanKoPasgat", "create");
-        _canUpdate = roleHelper.checkRole('DanKoPasgat', 'update');
+        _canCreate = _roleCheck.checkRole("DanKoPasgat", "create");
+        _canUpdate = _roleCheck.checkRole('DanKoPasgat', 'update');
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

@@ -12,15 +12,17 @@ class TutupBukuScreen extends StatefulWidget {
 
 class _TutupBukuScreenState extends State<TutupBukuScreen> {
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   bool _canCreate = false;
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("Terima Setoran", "create");
+        _canCreate = _roleCheck.checkRole("Terima Setoran", "create");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

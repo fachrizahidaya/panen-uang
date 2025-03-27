@@ -15,6 +15,8 @@ class _UnitScreenState extends State<UnitScreen> {
   final UnitService _unitService = UnitService();
   String _searchQuery = '';
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   bool _canCreate = false;
   bool _canUpdate = false;
 
@@ -27,12 +29,12 @@ class _UnitScreenState extends State<UnitScreen> {
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("Satuan", "create");
-        _canUpdate = roleHelper.checkRole("Satuan", "update");
+        _canCreate = _roleCheck.checkRole("Satuan", "create");
+        _canUpdate = _roleCheck.checkRole("Satuan", "update");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

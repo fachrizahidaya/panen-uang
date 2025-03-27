@@ -14,6 +14,7 @@ class CourierScreen extends StatefulWidget {
 class _CourierScreenState extends State<CourierScreen> {
   final CourierService _courierFetcher = CourierService();
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
 
   String _searchQuery = '';
   bool _canCreate = false;
@@ -28,12 +29,12 @@ class _CourierScreenState extends State<CourierScreen> {
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("Kurir", "create");
-        _canUpdate = roleHelper.checkRole('Kurir', 'update');
+        _canCreate = _roleCheck.checkRole("Kurir", "create");
+        _canUpdate = _roleCheck.checkRole('Kurir', 'update');
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

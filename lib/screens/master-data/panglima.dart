@@ -16,7 +16,9 @@ class PanglimaScreen extends StatefulWidget {
 class _PanglimaScreenState extends State<PanglimaScreen> {
   final PanglimaService _panglimaService = PanglimaService();
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
   String _searchQuery = '';
+
   bool _canCreate = false;
   bool _canUpdate = false;
 
@@ -29,12 +31,12 @@ class _PanglimaScreenState extends State<PanglimaScreen> {
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("Panglima", "create");
-        _canUpdate = roleHelper.checkRole("Panglima", "update");
+        _canCreate = _roleCheck.checkRole("Panglima", "create");
+        _canUpdate = _roleCheck.checkRole("Panglima", "update");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

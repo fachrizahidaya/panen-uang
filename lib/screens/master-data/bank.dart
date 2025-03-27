@@ -15,6 +15,8 @@ class _BankScreenState extends State<BankScreen> {
   final BankService _bankService = BankService();
   String _searchQuery = '';
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   bool _canCreate = false;
   bool _canUpdate = false;
 
@@ -27,12 +29,12 @@ class _BankScreenState extends State<BankScreen> {
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("Bank", "create");
-        _canUpdate = roleHelper.checkRole("Bank", "update");
+        _canCreate = _roleCheck.checkRole("Bank", "create");
+        _canUpdate = _roleCheck.checkRole("Bank", "update");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

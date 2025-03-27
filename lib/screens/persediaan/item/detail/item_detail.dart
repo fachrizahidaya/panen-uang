@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/models/persediaan/item_provider.dart';
 import 'package:panen_uang_app/screens/persediaan/item/detail/tab_information.dart';
 import 'package:panen_uang_app/screens/persediaan/item/detail/tab_mutasi.dart';
@@ -37,7 +38,7 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> {
     final List<dynamic> data = itemData;
 
     return DefaultTabController(
-      length: 5,
+      length: 4,
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Barang'),
@@ -46,12 +47,27 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> {
             tabAlignment: TabAlignment.start,
             tabs: [
               Tab(text: 'Informasi'),
-              Tab(text: 'Beli'),
-              Tab(text: 'Pembelian & Persediaan'),
+              Tab(text: 'Informasi Beli'),
+              Tab(text: 'Satuan Jual & Persediaan'),
               Tab(text: 'Stok Barang'),
             ],
             labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.w400),
           ),
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: 16),
+              child: GestureDetector(
+                onTap: null,
+                child: Text(
+                  'Simpan',
+                  style: TextStyle(
+                      color: CustomTheme().colors('base'),
+                      fontSize: CustomTheme().fontSize('md'),
+                      fontWeight: CustomTheme().fontWeight('bold')),
+                ),
+              ),
+            )
+          ],
         ),
         body: Column(
           children: [
@@ -64,9 +80,9 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> {
                   ),
                   TabSupplySales(data: data),
                   TabStok(data: data),
-                  TabMutasi(
-                    data: data,
-                  )
+                  // TabMutasi(
+                  //   data: data,
+                  // )
                 ],
               ),
             ),

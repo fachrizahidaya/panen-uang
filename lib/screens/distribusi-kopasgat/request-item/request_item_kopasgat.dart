@@ -13,6 +13,8 @@ class RequestItemKopasgatScreen extends StatefulWidget {
 
 class _RequestItemKopasgatScreenState extends State<RequestItemKopasgatScreen> {
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   bool _canCreate = false;
   bool _canUpdate = false;
 
@@ -24,12 +26,12 @@ class _RequestItemKopasgatScreenState extends State<RequestItemKopasgatScreen> {
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("Permintaan Barang", "create");
-        _canUpdate = roleHelper.checkRole("Permintaan Barang", "update");
+        _canCreate = _roleCheck.checkRole("Permintaan Barang", "create");
+        _canUpdate = _roleCheck.checkRole("Permintaan Barang", "update");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

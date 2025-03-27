@@ -29,6 +29,8 @@ class _SupplierScreenState extends State<SupplierScreen> {
   String _searchQuery = '';
   List<SupplierCategory> supplierCategories = [];
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   bool _canCreate = false;
   bool _canUpdate = false;
   int? _selectedCategoryId;
@@ -43,12 +45,12 @@ class _SupplierScreenState extends State<SupplierScreen> {
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("Gudang", "create");
-        _canUpdate = roleHelper.checkRole('Gudang', 'update');
+        _canCreate = _roleCheck.checkRole("Gudang", "create");
+        _canUpdate = _roleCheck.checkRole('Gudang', 'update');
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

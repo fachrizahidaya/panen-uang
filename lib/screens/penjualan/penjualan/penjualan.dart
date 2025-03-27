@@ -12,17 +12,19 @@ class PenjualanScreen extends StatefulWidget {
 
 class _PenjualanScreenState extends State<PenjualanScreen> {
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   bool _canCreate = false;
   bool _canUpdate = false;
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("Penjualan", "create");
-        _canUpdate = roleHelper.checkRole("Penjualan", "update");
+        _canCreate = _roleCheck.checkRole("Penjualan", "create");
+        _canUpdate = _roleCheck.checkRole("Penjualan", "update");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

@@ -19,7 +19,7 @@ class PasgatScreen extends StatefulWidget {
 
 class _PasgatScreenState extends State<PasgatScreen> {
   final PasgatService _pasgatService = PasgatService();
-
+  final RoleCheck _roleCheck = RoleCheck();
   final RoleService _roleService = RoleService();
 
   String _searchQuery = '';
@@ -37,12 +37,12 @@ class _PasgatScreenState extends State<PasgatScreen> {
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("Pasgat", "create");
-        _canUpdate = roleHelper.checkRole('Pasgat', 'update');
+        _canCreate = _roleCheck.checkRole("Pasgat", "create");
+        _canUpdate = _roleCheck.checkRole('Pasgat', 'update');
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

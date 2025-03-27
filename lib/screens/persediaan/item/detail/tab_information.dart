@@ -1,7 +1,12 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:panen_uang_app/components/dataview/view_text.dart';
+import 'package:panen_uang_app/components/form/form_dropdown.dart';
 import 'package:panen_uang_app/components/form/form_input_text.dart';
 import 'package:panen_uang_app/components/theme.dart';
+import 'package:panen_uang_app/models/persediaan/category.dart';
 import 'package:panen_uang_app/models/persediaan/unit.dart';
 
 class TabInformation extends StatefulWidget {
@@ -16,24 +21,56 @@ class TabInformation extends StatefulWidget {
 }
 
 class _TabInformationState extends State<TabInformation> {
+  final CategoryService _categoryService = CategoryService();
+  final ImagePicker _picker = ImagePicker();
+  File? _selectedImage;
+
   final TextEditingController _namaController = TextEditingController();
   final TextEditingController _kategoriController = TextEditingController();
   final TextEditingController _skuController = TextEditingController();
   final TextEditingController _barcodeController = TextEditingController();
 
+  late List<dynamic> categoryOption = [];
+
+  Future<void> _fetchCategoryOption() async {
+    try {
+      await _categoryService.fetchOption(isInitialLoad: true);
+      setState(() {
+        categoryOption = _categoryService.listOption;
+      });
+    } catch (e) {
+      throw Exception("Error fetching category option: $e");
+    }
+  }
+
+  Future<void> _pickImage() async {
+    final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+    if (pickedFile != null) {
+      setState(() {
+        _selectedImage = File(pickedFile.path);
+      });
+      widget.onHandleChangeInput('gambar', pickedFile.path);
+    }
+  }
+
   @override
   void initState() {
     super.initState();
+    _fetchCategoryOption();
     _namaController.text = widget.data[0]['nama'].toString();
     _kategoriController.text =
         widget.data[0]['kategori_barang']['nama'].toString();
     _skuController.text = widget.data[0]['sku'].toString();
     _barcodeController.text = widget.data[0]['barcode'].toString();
+    if (widget.data[0]['gambar'] != null) {
+      _selectedImage = File(widget.data[0]['gambar']);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final data = widget.data;
+    print('d: $data');
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
@@ -62,14 +99,26 @@ class _TabInformationState extends State<TabInformation> {
                       //   viewValue:
                       //       data[0]['kategori_barang']['nama'].toString(),
                       // ),
-                      FormInputText(
-                          label: 'Kategori',
-                          fieldName: '',
-                          formController: _kategoriController,
-                          onChange: (value) {
+                      // FormInputText(
+                      //     label: 'Kategori',
+                      //     fieldName: '',
+                      //     formController: _kategoriController,
+                      //     onChange: (value) {
+                      //       widget.onHandleChangeInput(
+                      //           'kategori_barang', value);
+                      //     }),
+                      FormDropdown(
+                        label: 'Kategori',
+                        options: categoryOption,
+                        onChange: (value) {
+                          setState(() {
                             widget.onHandleChangeInput(
-                                'kategori_barang', value);
-                          }),
+                                'kategori_barang_id', value);
+                          });
+                        },
+                        selectedValue: data[0]['kategori_barang_id'],
+                        req: true,
+                      ),
                       CustomTheme().vGap('xl'),
                       // ViewText(
                       //   viewLabel: 'SKU',
@@ -94,6 +143,19 @@ class _TabInformationState extends State<TabInformation> {
                           onChange: (value) {
                             widget.onHandleChangeInput('barcode', value);
                           }),
+                      CustomTheme().vGap('xl'),
+                      _selectedImage != null
+                          ? Image.file(
+                              _selectedImage!,
+                              width: 100,
+                              height: 100,
+                              fit: BoxFit.contain,
+                            )
+                          : const Text("No image"),
+                      TextButton(
+                        onPressed: _pickImage,
+                        child: const Text("Pilih gambar"),
+                      ),
                     ])
               : Container(),
         ),

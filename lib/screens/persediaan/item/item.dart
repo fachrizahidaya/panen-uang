@@ -19,6 +19,8 @@ class _ItemScreenState extends State<ItemScreen> {
   List<Unit> units = [];
   int? _selectedCategoryId;
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   bool _canCreate = false;
   bool _canUpdate = false;
 
@@ -31,12 +33,12 @@ class _ItemScreenState extends State<ItemScreen> {
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("Barang", "create");
-        _canUpdate = roleHelper.checkRole("Barang", "update");
+        _canCreate = _roleCheck.checkRole("Barang", "create");
+        _canUpdate = _roleCheck.checkRole("Barang", "update");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

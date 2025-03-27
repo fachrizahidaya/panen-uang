@@ -17,6 +17,8 @@ class _ReturnItemKopasgatScreenState extends State<ReturnItemKopasgatScreen> {
       ReturnItemKopasgatService();
 
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   bool _canCreate = false;
   bool _canUpdate = false;
 
@@ -30,12 +32,12 @@ class _ReturnItemKopasgatScreenState extends State<ReturnItemKopasgatScreen> {
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("Retur Barang", "create");
-        _canUpdate = roleHelper.checkRole("Retur Barang", "update");
+        _canCreate = _roleCheck.checkRole("Retur Barang", "create");
+        _canUpdate = _roleCheck.checkRole("Retur Barang", "update");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

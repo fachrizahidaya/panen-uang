@@ -19,8 +19,9 @@ class WarehouseScreen extends StatefulWidget {
 
 class _WarehouseScreenState extends State<WarehouseScreen> {
   final WarehouseService _warehouseService = WarehouseService();
-
   final RoleService _roleService = RoleService();
+  final RoleCheck _roleCheck = RoleCheck();
+
   String _searchQuery = '';
 
   int? _selectedWarehouseCategoryId;
@@ -36,12 +37,12 @@ class _WarehouseScreenState extends State<WarehouseScreen> {
 
   Future<void> _initializeRoles() async {
     try {
-      final roleData = await _roleService.fetchRole();
-      final roleHelper = RoleCheck();
+      await _roleService.fetchRole();
+      await _roleCheck.loadRoles();
 
       setState(() {
-        _canCreate = roleHelper.checkRole("Gudang", "create");
-        _canUpdate = roleHelper.checkRole('Gudang', 'update');
+        _canCreate = _roleCheck.checkRole("Gudang", "create");
+        _canUpdate = _roleCheck.checkRole('Gudang', 'update');
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');
