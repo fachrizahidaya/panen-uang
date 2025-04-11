@@ -127,8 +127,8 @@ class _FormItemState extends State<FormItem> {
 
   Future<void> _fetchStokGudangOption() async {
     try {
-      await _itemService.fetchStokGudang(itemData['barang_id'].toString(),
-          itemData['gudang_sumber_id'].toString());
+      await _itemService.fetchStokGudang(
+          itemData['barang_id'], itemData['gudang_sumber_id']);
       setState(() {
         stokTersedia = 0;
         stokTersedia = _itemService.dataStokGudang[0]['total_stok'];
@@ -321,6 +321,7 @@ class _FormItemState extends State<FormItem> {
                                 options: warehouseFromOption,
                                 onChange: (value) {
                                   _selectGudangSumber(value);
+                                  _fetchStokGudangOption();
                                 },
                                 selectedValue: itemData['gudang_sumber_id'],
                                 req: true,
