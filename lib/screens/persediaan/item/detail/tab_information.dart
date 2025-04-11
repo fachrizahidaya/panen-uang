@@ -70,7 +70,6 @@ class _TabInformationState extends State<TabInformation> {
   @override
   Widget build(BuildContext context) {
     final data = widget.data;
-    print('d: $data');
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
