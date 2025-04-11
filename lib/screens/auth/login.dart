@@ -142,7 +142,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 30),
                 const CustomDescription(
-                  text: 'v1.0.6',
+                  text: 'v1.0.7',
                   color: Colors.grey,
                   textAlign: TextAlign.center,
                   fontSize: 12,
