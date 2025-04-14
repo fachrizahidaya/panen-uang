@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:panen_uang_app/components/popup/error_popup.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/models/distribusi-kopasgat/kopasgat_distribution_provider.dart';
@@ -19,7 +20,7 @@ class _CreateRequestItemScreenState extends State<CreateRequestItemScreen> {
   late final List<dynamic> _arrItem = [];
 
   final Map<String, dynamic> _formData = {
-    'tanggal': '',
+    'tanggal': DateFormat('yyyy-MM-dd').format(DateTime.now()),
     'alamat_pengiriman': '',
     'notes': '',
     'barang': [],

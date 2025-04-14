@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:panen_uang_app/components/popup/error_popup.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/helpers/helper.dart';
@@ -21,8 +22,8 @@ class _CreateTerimaPenjualanScreenState
   late final List<dynamic> _arrPenjualan = [];
 
   final Map<String, dynamic> _formData = {
-    'tanggal': '',
-    'metode_bayar_id': 0,
+    'tanggal': DateFormat('yyyy-MM-dd').format(DateTime.now()),
+    'metode_bayar_id': null,
     'pasgat_id': null,
     'nama_pasgat': '',
     'notes': '',

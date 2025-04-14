@@ -30,6 +30,10 @@ class _TabFormInfoState extends State<TabFormInfo> {
   final TextEditingController _catatanController = TextEditingController();
   late List<dynamic> metodeBayarOption = [];
   late List<dynamic> pasgatOption = [];
+  late List<dynamic> paymentOption = [
+    {'value': 1, 'label': 'Transfer Bank'},
+    {'value': 2, 'label': 'Tunai'},
+  ];
 
   Future<void> _getMetodeBayar() async {
     await Provider.of<MetodeBayarService>(context, listen: false)
@@ -156,10 +160,10 @@ class _TabFormInfoState extends State<TabFormInfo> {
               CustomTheme().vGap('xl'),
               FormDropdown(
                 label: 'Metode Bayar',
-                options: metodeBayarOption,
+                options: paymentOption,
                 onChange: (value) {
                   setState(() {
-                    widget.formData['metode_bayar_id'] = value;
+                    widget.onHandleChangeInput('metode_bayar_id', value);
                   });
                 },
                 selectedValue: widget.formData['metode_bayar_id'],

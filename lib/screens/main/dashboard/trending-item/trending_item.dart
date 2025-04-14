@@ -83,6 +83,7 @@ class _TrendingItemState extends State<TrendingItem> {
                                 )
                               : BarChart(BarChartData(
                                   alignment: BarChartAlignment.center,
+                                  groupsSpace: 32,
                                   titlesData: FlTitlesData(
                                     bottomTitles: AxisTitles(
                                         sideTitles: SideTitles(
@@ -93,12 +94,20 @@ class _TrendingItemState extends State<TrendingItem> {
                                                   index <
                                                       itemService
                                                           .barangList.length) {
-                                                return Text(
-                                                  itemService.barangList[index]
-                                                      ['name'],
-                                                  style: const TextStyle(
-                                                      fontSize: 12),
-                                                  textAlign: TextAlign.center,
+                                                return SizedBox(
+                                                  width:
+                                                      50, // Adjust width to your chart layout
+                                                  child: Text(
+                                                    itemService
+                                                            .barangList[index]
+                                                        ['name'],
+                                                    style: const TextStyle(
+                                                        fontSize: 12),
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                    maxLines: 1,
+                                                    textAlign: TextAlign.center,
+                                                  ),
                                                 );
                                               }
                                               return const SizedBox.shrink();
