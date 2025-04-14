@@ -16,6 +16,9 @@ class UserProvider with ChangeNotifier {
   }
 
   Future<void> loadUserFromPrefs() async {
+    final userData = await DatabaseHelper.instance.getUserData();
+    final roles = await DatabaseHelper.instance.getRoles();
+
     SharedPreferences prefs = await SharedPreferences.getInstance();
     _token = prefs.getString('access_token');
 
@@ -57,6 +60,17 @@ class UserProvider with ChangeNotifier {
     await prefs.setString('username', username);
     await prefs.setString('name', name);
     await prefs.setString('role', role);
+
+    // await DatabaseHelper.instance.insertUserData({
+    //   'user_id': id,
+    //   'referensi_id': referenceId,
+    //   'access_token': token,
+    //   'kategori': role, // or another key depending on your logic
+    //   'name': name,
+    //   'email': username,
+    // });
+
+    // await DatabaseHelper.instance.insertRoles([role]);
 
     notifyListeners();
   }

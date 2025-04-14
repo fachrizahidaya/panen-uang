@@ -26,11 +26,20 @@ class _AuthCheckState extends State<AuthCheck> {
     String? token = prefs.getString('access_token');
 
     if (token != null) {
-      if (mounted) {
+      if (isTokenExpired(token)) {
+        await Provider.of<UserProvider>(context, listen: false).logoutUser();
+        if (mounted) {
+          setState(() {
+            _isAuthenticated = false;
+          });
+        }
+      } else {
         Provider.of<UserProvider>(context, listen: false).setToken(token);
-        setState(() {
-          _isAuthenticated = true;
-        });
+        if (mounted) {
+          setState(() {
+            _isAuthenticated = true;
+          });
+        }
       }
     } else {
       if (mounted) {

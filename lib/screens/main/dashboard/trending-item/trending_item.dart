@@ -70,57 +70,71 @@ class _TrendingItemState extends State<TrendingItem> {
                         ),
                         SizedBox(
                           height: 200,
-                          child: BarChart(BarChartData(
-                              alignment: BarChartAlignment.center,
-                              titlesData: FlTitlesData(
-                                bottomTitles: AxisTitles(
-                                    sideTitles: SideTitles(
-                                        showTitles: true,
-                                        getTitlesWidget: (value, meta) {
-                                          int index = value.toInt();
-                                          if (index >= 0 &&
-                                              index <
-                                                  itemService
-                                                      .barangList.length) {
-                                            return Text(
-                                              itemService.barangList[index]
-                                                  ['name'],
-                                              style:
-                                                  const TextStyle(fontSize: 12),
-                                              textAlign: TextAlign.center,
-                                            );
-                                          }
-                                          return const SizedBox.shrink();
-                                        })),
-                                topTitles: const AxisTitles(
-                                  sideTitles: SideTitles(showTitles: false),
-                                ),
-                                rightTitles: const AxisTitles(
-                                  sideTitles: SideTitles(showTitles: false),
-                                ),
-                              ),
-                              gridData: const FlGridData(show: false),
-                              borderData: FlBorderData(
-                                  border: const Border(
-                                top: BorderSide.none,
-                                right: BorderSide.none,
-                                bottom: BorderSide(color: Colors.black26),
-                              )),
-                              barGroups: itemService.barangList
-                                  .asMap()
-                                  .entries
-                                  .map((entry) {
-                                int index = entry.key;
-                                Map<String, dynamic> item = entry.value;
-                                return BarChartGroupData(x: index, barRods: [
-                                  BarChartRodData(
-                                    toY: item['qty'].toDouble(),
-                                    color: Colors.blue,
-                                    width: 16,
-                                    borderRadius: BorderRadius.circular(0),
-                                  )
-                                ]);
-                              }).toList())),
+                          child: itemService.barangList.isEmpty
+                              ? const Center(
+                                  child: Padding(
+                                    padding: EdgeInsets.all(16.0),
+                                    child: Text(
+                                      'No data',
+                                      style: TextStyle(
+                                          fontSize: 16, color: Colors.black),
+                                    ),
+                                  ),
+                                )
+                              : BarChart(BarChartData(
+                                  alignment: BarChartAlignment.center,
+                                  titlesData: FlTitlesData(
+                                    bottomTitles: AxisTitles(
+                                        sideTitles: SideTitles(
+                                            showTitles: true,
+                                            getTitlesWidget: (value, meta) {
+                                              int index = value.toInt();
+                                              if (index >= 0 &&
+                                                  index <
+                                                      itemService
+                                                          .barangList.length) {
+                                                return Text(
+                                                  itemService.barangList[index]
+                                                      ['name'],
+                                                  style: const TextStyle(
+                                                      fontSize: 12),
+                                                  textAlign: TextAlign.center,
+                                                );
+                                              }
+                                              return const SizedBox.shrink();
+                                            })),
+                                    topTitles: const AxisTitles(
+                                      sideTitles: SideTitles(showTitles: false),
+                                    ),
+                                    rightTitles: const AxisTitles(
+                                      sideTitles: SideTitles(showTitles: false),
+                                    ),
+                                  ),
+                                  gridData: const FlGridData(show: false),
+                                  borderData: FlBorderData(
+                                      border: const Border(
+                                    top: BorderSide.none,
+                                    right: BorderSide.none,
+                                    bottom: BorderSide(color: Colors.black26),
+                                  )),
+                                  barGroups: itemService.barangList
+                                      .asMap()
+                                      .entries
+                                      .map((entry) {
+                                    int index = entry.key;
+                                    Map<String, dynamic> item = entry.value;
+                                    return BarChartGroupData(
+                                        x: index,
+                                        barRods: [
+                                          BarChartRodData(
+                                            toY: item['qty'].toDouble(),
+                                            color: Colors.blue,
+                                            width: 16,
+                                            borderRadius:
+                                                BorderRadius.circular(0),
+                                          )
+                                        ]);
+                                  }).toList())),
                         )
                       ],
                     )),
