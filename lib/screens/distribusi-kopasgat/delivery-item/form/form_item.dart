@@ -144,6 +144,7 @@ class _FormItemState extends State<FormItem> {
     _fetchItemOption();
     _getGudangTujuanOption();
     _getGudangSumberOption();
+    _fetchStokGudangOption();
 
     if (widget.editBarang != null) {
       setState(() {
@@ -323,7 +324,9 @@ class _FormItemState extends State<FormItem> {
                                   _selectGudangSumber(value);
                                   _fetchStokGudangOption();
                                 },
-                                selectedValue: itemData['gudang_sumber_id'],
+                                selectedValue: null
+                                // itemData['gudang_sumber_id']
+                                ,
                                 req: true,
                               ),
                               CustomTheme().vGap('xl'),

@@ -122,8 +122,8 @@ class _FormBarangState extends State<FormBarang> {
 
   Future<void> _fetchStokGudangOption() async {
     try {
-      await _itemService.fetchStokGudang(dataBarang['barang_id'].toString(),
-          dataBarang['gudang_sumber_id'].toString());
+      await _itemService.fetchStokGudang(
+          dataBarang['barang_id'], dataBarang['gudang_sumber_id']);
       setState(() {
         stokTersedia = 0;
         stokTersedia = _itemService.dataStokGudang[0]['total_stok'];
@@ -139,6 +139,7 @@ class _FormBarangState extends State<FormBarang> {
     _fetchBarangOption();
     _getGudangSumberOption();
     _getGudangTujuanOption();
+    _fetchStokGudangOption();
 
     if (widget.editBarang != null) {
       setState(() {
@@ -282,10 +283,22 @@ class _FormBarangState extends State<FormBarang> {
                                 viewValue: dataBarang['nama_barang'].toString(),
                               ),
                               CustomTheme().vGap('xl'),
-                              ViewText(
-                                viewLabel: 'Gudang Sumber',
-                                viewValue:
-                                    dataBarang['nama_gudang_sumber'].toString(),
+                              // ViewText(
+                              //   viewLabel: 'Gudang Sumber',
+                              //   viewValue:
+                              //       dataBarang['nama_gudang_sumber'].toString(),
+                              // ),
+                              FormDropdown(
+                                label: 'Gudang Sumber',
+                                options: gudangSumberOption,
+                                onChange: (value) {
+                                  _selectGudangSumber(value);
+                                  _fetchStokGudangOption();
+                                },
+                                selectedValue: null
+                                // dataBarang['gudang_sumber_id']
+                                ,
+                                req: true,
                               ),
                               CustomTheme().vGap('xl'),
                               ViewText(

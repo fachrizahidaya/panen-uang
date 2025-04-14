@@ -3,6 +3,9 @@ import 'package:intl/intl.dart';
 import 'package:panen_uang_app/components/form/form_group.dart';
 import 'package:panen_uang_app/components/form/form_group_text_multiline.dart';
 import 'package:panen_uang_app/components/theme.dart';
+import 'package:panen_uang_app/models/master-data/kopasgat.dart';
+import 'package:panen_uang_app/providers/user_provider.dart';
+import 'package:provider/provider.dart';
 
 class TabInformation extends StatefulWidget {
   // ignore: prefer_typing_uninitialized_variables
@@ -21,6 +24,27 @@ class _TabInformationState extends State<TabInformation> {
   final TextEditingController _noteController = TextEditingController();
   final TextEditingController _addressController = TextEditingController();
 
+  List<dynamic> dataKopasgat = [];
+
+  Future<void> _getDataKopasgat() async {
+    final user = Provider.of<UserProvider>(context, listen: false).user;
+    if (user == null) return;
+
+    final kopasgatId = user.referenceId;
+
+    await Provider.of<KopasgatService>(context, listen: false)
+        .getDataView(kopasgatId.toString());
+
+    final result =
+        Provider.of<KopasgatService>(context, listen: false).dataView;
+
+    setState(() {
+      dataKopasgat = result;
+      widget.formData['alamat_pengiriman'] = dataKopasgat[0]['alamat'];
+      _addressController.text = dataKopasgat[0]['alamat'];
+    });
+  }
+
   @override
   void initState() {
     super.initState();
@@ -35,6 +59,10 @@ class _TabInformationState extends State<TabInformation> {
     if (widget.formData['alamat_pengiriman'] != null) {
       _addressController.text = widget.formData['alamat_pengiriman'] ?? '';
     }
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _getDataKopasgat();
+    });
   }
 
   @override
@@ -47,7 +75,7 @@ class _TabInformationState extends State<TabInformation> {
           child: Column(
             children: [
               FormGroup(
-                label: 'Tanggal',
+                label: 'Tanggal Permintaan',
                 formControl: TextFormField(
                   controller: _dateController,
                   style: const TextStyle(
@@ -118,7 +146,7 @@ class _TabInformationState extends State<TabInformation> {
               ),
               CustomTheme().vGap('xl'),
               FormGroupTextMultiline(
-                label: 'Alamat',
+                label: 'Alamat Pengiriman',
                 formControl: TextFormField(
                   controller: _addressController,
                   style: const TextStyle(

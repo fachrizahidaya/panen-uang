@@ -4,6 +4,9 @@ import 'package:panen_uang_app/components/form/form_dropdown.dart';
 import 'package:panen_uang_app/components/form/form_group.dart';
 import 'package:panen_uang_app/components/form/form_group_text_multiline.dart';
 import 'package:panen_uang_app/components/theme.dart';
+import 'package:panen_uang_app/models/master-data/pasgat.dart';
+import 'package:panen_uang_app/providers/user_provider.dart';
+import 'package:provider/provider.dart';
 
 class TabFormInfo extends StatefulWidget {
   // ignore: prefer_typing_uninitialized_variables
@@ -28,6 +31,26 @@ class _TabFormInfoState extends State<TabFormInfo> {
   final TextEditingController _alamatPengirimanController =
       TextEditingController();
 
+  List<dynamic> dataPasgat = [];
+
+  Future<void> _getDataPasgat() async {
+    final user = Provider.of<UserProvider>(context, listen: false).user;
+    if (user == null) return;
+
+    final pasgatId = user.referenceId;
+
+    await Provider.of<PasgatService>(context, listen: false)
+        .getDataView(pasgatId.toString());
+
+    final result = Provider.of<PasgatService>(context, listen: false).dataView;
+
+    setState(() {
+      dataPasgat = result;
+      widget.formData['alamat_pengiriman'] = dataPasgat[0]['alamat'];
+      _alamatPengirimanController.text = dataPasgat[0]['alamat'];
+    });
+  }
+
   @override
   void initState() {
     super.initState();
@@ -42,6 +65,10 @@ class _TabFormInfoState extends State<TabFormInfo> {
       _alamatPengirimanController.text =
           widget.formData['alamat_pengiriman'] ?? '';
     }
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _getDataPasgat();
+    });
   }
 
   @override
@@ -54,7 +81,7 @@ class _TabFormInfoState extends State<TabFormInfo> {
           child: Column(
             children: [
               FormGroup(
-                label: 'Tanggal',
+                label: 'Tanggal Permintaan',
                 formControl: TextFormField(
                   controller: _tanggalController,
                   style: const TextStyle(
