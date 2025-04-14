@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:panen_uang_app/components/popup/error_popup.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/models/distribusi-pasgat/distribusi_pasgat_provider.dart';
@@ -25,7 +26,7 @@ class _CreatePermintaanBarangPasgatScreenState
   late List<dynamic> kopasgatOption = [];
 
   final Map<String, dynamic> _formData = {
-    'tanggal': '',
+    'tanggal': DateFormat('yyyy-MM-dd').format(DateTime.now()),
     'pasgat_id': null,
     'kopasgat_id': null,
     'alamat_pengiriman': '',

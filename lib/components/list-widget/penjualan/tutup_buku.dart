@@ -382,7 +382,10 @@ class _TutupBukuListWidgetState extends State<TutupBukuListWidget> {
       floatingActionButton: Visibility(
         visible: widget.canCreate && !_firstLoading,
         child: CustomFloatingActionButton(
-          onPressed: _getPeriodeTerakhir,
+          onPressed: () => Navigator.of(context)
+              .push(MaterialPageRoute(
+                  builder: (context) => const CreateTutupBukuScreen()))
+              .then((value) => _refetch()),
           icon: const Icon(
             Icons.add,
             color: Colors.white,
