@@ -9,6 +9,7 @@ import 'package:panen_uang_app/models/persediaan/unit.dart';
 class TabSupplySales extends StatefulWidget {
   // ignore: prefer_typing_uninitialized_variables
   final data;
+  // ignore: prefer_typing_uninitialized_variables
   final onHandleChangeInput;
 
   const TabSupplySales({super.key, this.data, this.onHandleChangeInput});

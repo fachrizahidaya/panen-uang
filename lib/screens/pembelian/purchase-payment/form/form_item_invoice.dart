@@ -6,9 +6,13 @@ import 'package:provider/provider.dart';
 class FormItemInvoice extends StatefulWidget {
   final String fakturId;
   final List<dynamic> arrFaktur;
+  final void Function(String)? onHandleChangeInput;
 
   const FormItemInvoice(
-      {super.key, required this.arrFaktur, required this.fakturId});
+      {super.key,
+      required this.arrFaktur,
+      required this.fakturId,
+      this.onHandleChangeInput});
 
   @override
   State<FormItemInvoice> createState() => _FormItemInvoiceState();
@@ -38,8 +42,10 @@ class _FormItemInvoiceState extends State<FormItemInvoice> {
               var exist = widget.arrFaktur.where(
                 (open) => open['pembayaran_pembelian_detail_id'] == item['id'],
               );
+              bool exists = widget.arrFaktur
+                  .any((open) => open['referensi_detail_id'] == item['id']);
 
-              if (exist == null) {
+              if (!exists) {
                 listFakturPending.add({
                   'pembayaran_pembelian_id': item['pembayaran_pembelian_id'],
                   'pengiriman_barang_pasgat_detail_id': item['id'],
@@ -98,6 +104,9 @@ class _FormItemInvoiceState extends State<FormItemInvoice> {
         }
       }
 
+      if (widget.onHandleChangeInput != null) {
+        widget.onHandleChangeInput!(widget.fakturId);
+      }
       Navigator.pop(context, selectedFaktur);
     }
   }
@@ -153,73 +162,137 @@ class _FormItemInvoiceState extends State<FormItemInvoice> {
             child: Scrollbar(
               thickness: 4,
               child: Form(
-                key: _formFakturKey,
-                child: ListView.separated(
-                  shrinkWrap: true,
-                  itemCount: listFakturPending.length,
-                  itemBuilder: (context, index) {
-                    return Container(
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 8, horizontal: 16.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Expanded(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisAlignment: MainAxisAlignment.start,
+                  key: _formFakturKey,
+                  child: ListView(
+                    shrinkWrap: true,
+                    children: listFakturPending
+                        .fold<Map<String, List<dynamic>>>({}, (map, item) {
+                          final key = item['referensi_id'].toString();
+                          map[key] = [...(map[key] ?? []), item];
+                          return map;
+                        })
+                        .entries
+                        .map((entry) {
+                          final groupItems = entry.value;
+                          final isGroupChecked = groupItems
+                              .every((item) => item['is_checked'] == true);
+
+                          return Column(
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 16.0, vertical: 8),
+                                child: Row(
                                   children: [
-                                    Text(
-                                      listFakturPending[index]['nama_barang']
-                                          .toString(),
-                                      style: TextStyle(
-                                        fontSize: CustomTheme().fontSize('lg'),
-                                        fontWeight: FontWeight.w600,
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            groupItems.first['no_referensi'],
+                                            style: TextStyle(
+                                              fontSize:
+                                                  CustomTheme().fontSize('lg'),
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                          ...groupItems.map((item) {
+                                            return Text(
+                                              "${item['nama_barang']} - ${item['qty_permintaan']} ${item['nama_satuan']}",
+                                              style: TextStyle(
+                                                  fontSize: CustomTheme()
+                                                      .fontSize('sm')),
+                                            );
+                                          }).toList(),
+                                        ],
                                       ),
                                     ),
-                                    Text(
-                                      '${listFakturPending[index]['qty_kirim'].toString()} ${listFakturPending[index]['nama_satuan']}',
-                                      style: TextStyle(
-                                        fontSize: CustomTheme().fontSize('sm'),
-                                      ),
-                                    ),
-                                    Text(
-                                      listFakturPending[index]['nama_gudang'],
-                                      style: TextStyle(
-                                        fontSize: CustomTheme().fontSize('sm'),
-                                      ),
+                                    Checkbox(
+                                      value: isGroupChecked,
+                                      onChanged: (value) {
+                                        setState(() {
+                                          for (var item in groupItems) {
+                                            item['is_checked'] = value;
+                                          }
+                                        });
+                                      },
                                     ),
                                   ],
                                 ),
-                              ],
-                            ),
-                          ),
-                          Checkbox(
-                            value:
-                                listFakturPending[index]['is_checked'] ?? false,
-                            onChanged: (value) {
-                              setState(() {
-                                listFakturPending[index]['is_checked'] = value;
-                              });
-                            },
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                  separatorBuilder: (BuildContext context, int index) {
-                    return const Divider(
-                      height: 0,
-                      thickness: 0.5,
-                    );
-                  },
-                ),
-              ),
+                              ),
+                              const Divider(height: 0, thickness: 0.5),
+                            ],
+                          );
+                        })
+                        .toList(),
+                  )
+                  // ListView.separated(
+                  //   shrinkWrap: true,
+                  //   itemCount: listFakturPending.length,
+                  //   itemBuilder: (context, index) {
+                  //     return Container(
+                  //       padding: const EdgeInsets.symmetric(
+                  //           vertical: 8, horizontal: 16.0),
+                  //       child: Row(
+                  //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //         crossAxisAlignment: CrossAxisAlignment.center,
+                  //         children: [
+                  //           Expanded(
+                  //             child: Row(
+                  //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //               crossAxisAlignment: CrossAxisAlignment.start,
+                  //               children: [
+                  //                 Column(
+                  //                   crossAxisAlignment: CrossAxisAlignment.start,
+                  //                   mainAxisAlignment: MainAxisAlignment.start,
+                  //                   children: [
+                  //                     Text(
+                  //                       listFakturPending[index]['nama_barang']
+                  //                           .toString(),
+                  //                       style: TextStyle(
+                  //                         fontSize: CustomTheme().fontSize('lg'),
+                  //                         fontWeight: FontWeight.w600,
+                  //                       ),
+                  //                     ),
+                  //                     Text(
+                  //                       '${listFakturPending[index]['qty_kirim'].toString()} ${listFakturPending[index]['nama_satuan']}',
+                  //                       style: TextStyle(
+                  //                         fontSize: CustomTheme().fontSize('sm'),
+                  //                       ),
+                  //                     ),
+                  //                     Text(
+                  //                       listFakturPending[index]['nama_gudang'],
+                  //                       style: TextStyle(
+                  //                         fontSize: CustomTheme().fontSize('sm'),
+                  //                       ),
+                  //                     ),
+                  //                   ],
+                  //                 ),
+                  //               ],
+                  //             ),
+                  //           ),
+                  //           Checkbox(
+                  //             value:
+                  //                 listFakturPending[index]['is_checked'] ?? false,
+                  //             onChanged: (value) {
+                  //               setState(() {
+                  //                 listFakturPending[index]['is_checked'] = value;
+                  //               });
+                  //             },
+                  //           ),
+                  //         ],
+                  //       ),
+                  //     );
+                  //   },
+                  //   separatorBuilder: (BuildContext context, int index) {
+                  //     return const Divider(
+                  //       height: 0,
+                  //       thickness: 0.5,
+                  //     );
+                  //   },
+                  // ),
+                  ),
             ),
           ),
         ],

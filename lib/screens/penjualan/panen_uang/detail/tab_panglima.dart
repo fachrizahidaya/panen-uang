@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:panen_uang_app/components/card/custom_card.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/helpers/helper.dart';
 
 class TabPanglima extends StatefulWidget {
+  // ignore: prefer_typing_uninitialized_variables
   final data;
   const TabPanglima({
     super.key,

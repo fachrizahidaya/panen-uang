@@ -29,6 +29,13 @@ class _TabItemState extends State<TabItem> {
   late List<dynamic> fakturOnprogressOption = [];
   late List<dynamic> listFakturPending = [];
   late Map fakturSelected = {};
+  late List<dynamic> arrSelected = [];
+
+  List<dynamic> get filteredFakturOptions {
+    return fakturOnprogressOption
+        .where((item) => !arrSelected.contains(item['value'].toString()))
+        .toList();
+  }
 
   Future<void> _getFakturOnprogressOption(pemasokId) async {
     await Provider.of<PurchaseInvoiceProviderService>(context, listen: false)
@@ -44,6 +51,15 @@ class _TabItemState extends State<TabItem> {
         fakturOnprogressOption = [];
       }
     });
+  }
+
+  Future<void> _addFakturSelected(dynamic requestId) async {
+    final id = int.tryParse(requestId);
+    if (id != null && !arrSelected.contains(id)) {
+      setState(() {
+        arrSelected.add(id);
+      });
+    }
   }
 
   Future<void> _getFakturSelected(fakturId) async {
@@ -211,7 +227,7 @@ class _TabItemState extends State<TabItem> {
             padding: CustomTheme().padding('md'),
             child: FormDropdown(
               label: 'Faktur',
-              options: fakturOnprogressOption,
+              options: filteredFakturOptions,
               onChange: (value) {
                 _getFakturSelected(value);
               },
@@ -237,6 +253,17 @@ class _TabItemState extends State<TabItem> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
+                                data[index]['no_referensi'] != null
+                                    ? Text(
+                                        data[index]['no_referensi'].toString(),
+                                        style: TextStyle(
+                                          fontSize:
+                                              CustomTheme().fontSize('lg'),
+                                          fontWeight: CustomTheme()
+                                              .fontWeight('semibold'),
+                                        ),
+                                      )
+                                    : SizedBox(),
                                 Text(
                                   data[index]['nomor'].toString(),
                                   style: TextStyle(

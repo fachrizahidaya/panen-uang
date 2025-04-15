@@ -12,6 +12,7 @@ class ErrorPopup extends StatelessWidget {
         Navigator.of(context).pop();
       },
       child: Scaffold(
+        // ignore: deprecated_member_use
         backgroundColor: Colors.grey.shade50.withOpacity(0.1),
         body: Center(
           child: Container(

@@ -16,8 +16,8 @@ class CreatePenjualanScreen extends StatefulWidget {
 
 class _CreatePenjualanScreenState extends State<CreatePenjualanScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey();
-  PenjualanService _penjualanService = PenjualanService();
-  List<dynamic> _arrBarang = [];
+  final PenjualanService _penjualanService = PenjualanService();
+  final List<dynamic> _arrBarang = [];
 
   final Map<String, dynamic> _formData = {
     'tanggal': '',

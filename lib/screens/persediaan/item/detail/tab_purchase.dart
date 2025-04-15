@@ -9,6 +9,7 @@ import 'package:panen_uang_app/models/persediaan/unit.dart';
 class TabPurchase extends StatefulWidget {
   // ignore: prefer_typing_uninitialized_variables
   final data;
+  // ignore: prefer_typing_uninitialized_variables
   final onHandleChangeInput;
 
   const TabPurchase({super.key, this.data, this.onHandleChangeInput});

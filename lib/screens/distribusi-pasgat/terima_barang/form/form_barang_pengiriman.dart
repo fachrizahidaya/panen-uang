@@ -6,8 +6,13 @@ import 'package:provider/provider.dart';
 class FormBarangPengiriman extends StatefulWidget {
   final String pengirimanId;
   final List<dynamic> arrPengiriman;
+  final void Function(String)? onHandleChangeInput;
+
   const FormBarangPengiriman(
-      {super.key, required this.pengirimanId, required this.arrPengiriman});
+      {super.key,
+      required this.pengirimanId,
+      required this.arrPengiriman,
+      this.onHandleChangeInput});
 
   @override
   State<FormBarangPengiriman> createState() => _FormBarangPengirimanState();
@@ -41,7 +46,10 @@ class _FormBarangPengirimanState extends State<FormBarangPengiriman> {
                     open['pengiriman_barang_pasgat_detail_id'] == item['id'],
               );
 
-              if (exist == null) {
+              bool exists = widget.arrPengiriman
+                  .any((open) => open['referensi_detail_id'] == item['id']);
+
+              if (!exists) {
                 listPengirimanPending.add({
                   'pengiriman_barang_pasgat_id':
                       item['pengiriman_barang_pasgat_id'],
@@ -55,7 +63,7 @@ class _FormBarangPengirimanState extends State<FormBarangPengiriman> {
                   'qty_kirim': item['qty_kirim'] - item['qty_terima'],
                   'qty_terima': item['qty_kirim'] - item['qty_terima'],
                   'gudang_id': item['gudang_tujuan_id'],
-                  'nama_gudang': item['gudang_tujuan']['nama'] ?? null,
+                  'nama_gudang': item['gudang_tujuan']['nama'],
                   'is_checked': false
                 });
               }
@@ -73,7 +81,7 @@ class _FormBarangPengirimanState extends State<FormBarangPengiriman> {
                 'qty_kirim': item['qty_kirim'] - item['qty_terima'],
                 'qty_terima': item['qty_kirim'] - item['qty_terima'],
                 'gudang_id': item['gudang_tujuan_id'],
-                'nama_gudang': item['gudang_tujuan']['nama'] ?? null,
+                'nama_gudang': item['gudang_tujuan']['nama'],
                 'is_checked': false
               });
             }
@@ -102,6 +110,9 @@ class _FormBarangPengirimanState extends State<FormBarangPengiriman> {
         }
       }
 
+      if (widget.onHandleChangeInput != null) {
+        widget.onHandleChangeInput!(widget.pengirimanId);
+      }
       Navigator.pop(context, selectedPenjualan);
     }
   }

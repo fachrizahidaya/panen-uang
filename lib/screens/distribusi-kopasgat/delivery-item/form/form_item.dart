@@ -191,32 +191,6 @@ class _FormItemState extends State<FormItem> {
     );
   }
 
-  // _selectSatuan() {
-  //   showModalBottomSheet(
-  //     context: context,
-  //     useSafeArea: true,
-  //     shape: const RoundedRectangleBorder(
-  //       borderRadius: BorderRadius.vertical(
-  //         top: Radius.circular(16),
-  //       ),
-  //     ),
-  //     backgroundColor: Colors.white,
-  //     isScrollControlled: true,
-  //     builder: (BuildContext context) {
-  //       return SelectDialog(
-  //           label: 'Satuan',
-  //           options: satuanBarangOption,
-  //           selected: dataBarang['satuan_id'].toString(),
-  //           handleChangeValue: (e) {
-  //             setState(() {
-  //               dataBarang['satuan_id'] = e['value'].toString();
-  //               dataBarang['nama_satuan'] = e['label'].toString();
-  //             });
-  //           });
-  //     },
-  //   );
-  // }
-
   _selectGudangSumber(warehouseId) {
     final filtered =
         warehouseFromOption.where((element) => element['value'] == warehouseId);
@@ -312,11 +286,6 @@ class _FormItemState extends State<FormItem> {
                                 viewValue: itemData['nama_barang'].toString(),
                               ),
                               CustomTheme().vGap('xl'),
-                              // ViewText(
-                              //   viewLabel: 'Gudang Sumber',
-                              //   viewValue:
-                              //       itemData['nama_gudang_sumber'].toString(),
-                              // ),
                               FormDropdown(
                                 label: 'Gudang Sumber',
                                 options: warehouseFromOption,

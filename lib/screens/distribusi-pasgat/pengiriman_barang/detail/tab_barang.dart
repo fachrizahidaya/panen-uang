@@ -4,6 +4,7 @@ import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/helpers/helper.dart';
 
 class TabBarang extends StatefulWidget {
+  // ignore: prefer_typing_uninitialized_variables
   final data;
   const TabBarang({
     super.key,

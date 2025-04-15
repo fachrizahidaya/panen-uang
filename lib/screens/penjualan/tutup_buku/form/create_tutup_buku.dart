@@ -18,7 +18,7 @@ class CreateTutupBukuScreen extends StatefulWidget {
 
 class _CreateTutupBukuScreenState extends State<CreateTutupBukuScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey();
-  late List<dynamic> _arrPenjualan = [];
+  late final List<dynamic> _arrPenjualan = [];
 
   final Map<String, dynamic> _formData = {
     'tanggal': '',

@@ -27,6 +27,7 @@ class _AuthCheckState extends State<AuthCheck> {
 
     if (token != null) {
       if (isTokenExpired(token)) {
+        // ignore: use_build_context_synchronously
         await Provider.of<UserProvider>(context, listen: false).logoutUser();
         if (mounted) {
           setState(() {
@@ -34,6 +35,7 @@ class _AuthCheckState extends State<AuthCheck> {
           });
         }
       } else {
+        // ignore: use_build_context_synchronously
         Provider.of<UserProvider>(context, listen: false).setToken(token);
         if (mounted) {
           setState(() {

@@ -12,8 +12,10 @@ import 'package:panen_uang_app/models/master-data/pasgat.dart';
 import 'package:provider/provider.dart';
 
 class TabFormInfo extends StatefulWidget {
+  // ignore: prefer_typing_uninitialized_variables
   final formData;
   final List<dynamic> arrPenjualan;
+  // ignore: prefer_typing_uninitialized_variables
   final onHandleChangeInput;
   const TabFormInfo(
       {super.key,

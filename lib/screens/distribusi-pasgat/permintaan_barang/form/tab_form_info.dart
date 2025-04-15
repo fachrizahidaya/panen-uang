@@ -42,6 +42,7 @@ class _TabFormInfoState extends State<TabFormInfo> {
     await Provider.of<PasgatService>(context, listen: false)
         .getDataView(pasgatId.toString());
 
+    // ignore: use_build_context_synchronously
     final result = Provider.of<PasgatService>(context, listen: false).dataView;
 
     setState(() {

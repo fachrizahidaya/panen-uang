@@ -16,8 +16,8 @@ class UserProvider with ChangeNotifier {
   }
 
   Future<void> loadUserFromPrefs() async {
-    final userData = await DatabaseHelper.instance.getUserData();
-    final roles = await DatabaseHelper.instance.getRoles();
+    // final userData = await DatabaseHelper.instance.getUserData();
+    // final roles = await DatabaseHelper.instance.getRoles();
 
     SharedPreferences prefs = await SharedPreferences.getInstance();
     _token = prefs.getString('access_token');

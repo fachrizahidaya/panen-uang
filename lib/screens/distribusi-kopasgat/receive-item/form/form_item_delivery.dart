@@ -6,9 +6,13 @@ import 'package:provider/provider.dart';
 class FormItemDelivery extends StatefulWidget {
   final String pengirimanId;
   final List<dynamic> arrPengiriman;
+  final void Function(String)? onHandleChangeInput;
 
   const FormItemDelivery(
-      {super.key, required this.pengirimanId, required this.arrPengiriman});
+      {super.key,
+      required this.pengirimanId,
+      required this.arrPengiriman,
+      this.onHandleChangeInput});
 
   @override
   State<FormItemDelivery> createState() => _FormItemDeliveryState();
@@ -42,7 +46,10 @@ class _FormItemDeliveryState extends State<FormItemDelivery> {
                     open['pengiriman_barang_kopasgat_detail_id'] == item['id'],
               );
 
-              if (exist == null) {
+              bool exists = widget.arrPengiriman
+                  .any((open) => open['referensi_detail_id'] == item['id']);
+
+              if (!exists) {
                 listPengirimanPending.add({
                   'pengiriman_barang_kopasgat_id':
                       item['pengiriman_barang_kopasgat_id'],
@@ -101,6 +108,9 @@ class _FormItemDeliveryState extends State<FormItemDelivery> {
         if (item['is_checked'] == true) {
           selectedPenjualan.add(item);
         }
+      }
+      if (widget.onHandleChangeInput != null) {
+        widget.onHandleChangeInput!(widget.pengirimanId);
       }
 
       Navigator.pop(context, selectedPenjualan);
@@ -171,76 +181,140 @@ class _FormItemDeliveryState extends State<FormItemDelivery> {
             child: Scrollbar(
               thickness: 4,
               child: Form(
-                key: _formPenjualanKey,
-                child: ListView.separated(
-                  shrinkWrap: true,
-                  itemCount: listPengirimanPending.length,
-                  itemBuilder: (context, index) {
-                    return Container(
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 8, horizontal: 16.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Expanded(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisAlignment: MainAxisAlignment.start,
+                  key: _formPenjualanKey,
+                  child: ListView(
+                    shrinkWrap: true,
+                    children: listPengirimanPending
+                        .fold<Map<String, List<dynamic>>>({}, (map, item) {
+                          final key = item['referensi_id'].toString();
+                          map[key] = [...(map[key] ?? []), item];
+                          return map;
+                        })
+                        .entries
+                        .map((entry) {
+                          final groupItems = entry.value;
+                          final isGroupChecked = groupItems
+                              .every((item) => item['is_checked'] == true);
+
+                          return Column(
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 16.0, vertical: 8),
+                                child: Row(
                                   children: [
-                                    Text(
-                                      listPengirimanPending[index]
-                                              ['nama_barang']
-                                          .toString(),
-                                      style: TextStyle(
-                                        fontSize: CustomTheme().fontSize('lg'),
-                                        fontWeight: FontWeight.w600,
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            groupItems.first['no_referensi'],
+                                            style: TextStyle(
+                                              fontSize:
+                                                  CustomTheme().fontSize('lg'),
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                          ...groupItems.map((item) {
+                                            return Text(
+                                              "${item['nama_barang']} - ${item['qty_permintaan']} ${item['nama_satuan']}",
+                                              style: TextStyle(
+                                                  fontSize: CustomTheme()
+                                                      .fontSize('sm')),
+                                            );
+                                          }).toList(),
+                                        ],
                                       ),
                                     ),
-                                    Text(
-                                      '${listPengirimanPending[index]['qty_kirim'].toString()} ${listPengirimanPending[index]['nama_satuan']}',
-                                      style: TextStyle(
-                                        fontSize: CustomTheme().fontSize('sm'),
-                                      ),
-                                    ),
-                                    Text(
-                                      listPengirimanPending[index]
-                                          ['nama_gudang'],
-                                      style: TextStyle(
-                                        fontSize: CustomTheme().fontSize('sm'),
-                                      ),
+                                    Checkbox(
+                                      value: isGroupChecked,
+                                      onChanged: (value) {
+                                        setState(() {
+                                          for (var item in groupItems) {
+                                            item['is_checked'] = value;
+                                          }
+                                        });
+                                      },
                                     ),
                                   ],
                                 ),
-                              ],
-                            ),
-                          ),
-                          Checkbox(
-                            value: listPengirimanPending[index]['is_checked'] ??
-                                false,
-                            onChanged: (value) {
-                              setState(() {
-                                listPengirimanPending[index]['is_checked'] =
-                                    value;
-                              });
-                            },
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                  separatorBuilder: (BuildContext context, int index) {
-                    return const Divider(
-                      height: 0,
-                      thickness: 0.5,
-                    );
-                  },
-                ),
-              ),
+                              ),
+                              const Divider(height: 0, thickness: 0.5),
+                            ],
+                          );
+                        })
+                        .toList(),
+                  )
+                  // ListView.separated(
+                  //   shrinkWrap: true,
+                  //   itemCount: listPengirimanPending.length,
+                  //   itemBuilder: (context, index) {
+                  //     return Container(
+                  //       padding: const EdgeInsets.symmetric(
+                  //           vertical: 8, horizontal: 16.0),
+                  //       child: Row(
+                  //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //         crossAxisAlignment: CrossAxisAlignment.center,
+                  //         children: [
+                  //           Expanded(
+                  //             child: Row(
+                  //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //               crossAxisAlignment: CrossAxisAlignment.start,
+                  //               children: [
+                  //                 Column(
+                  //                   crossAxisAlignment: CrossAxisAlignment.start,
+                  //                   mainAxisAlignment: MainAxisAlignment.start,
+                  //                   children: [
+                  //                     Text(
+                  //                       listPengirimanPending[index]
+                  //                               ['nama_barang']
+                  //                           .toString(),
+                  //                       style: TextStyle(
+                  //                         fontSize: CustomTheme().fontSize('lg'),
+                  //                         fontWeight: FontWeight.w600,
+                  //                       ),
+                  //                     ),
+                  //                     Text(
+                  //                       '${listPengirimanPending[index]['qty_kirim'].toString()} ${listPengirimanPending[index]['nama_satuan']}',
+                  //                       style: TextStyle(
+                  //                         fontSize: CustomTheme().fontSize('sm'),
+                  //                       ),
+                  //                     ),
+                  //                     Text(
+                  //                       listPengirimanPending[index]
+                  //                           ['nama_gudang'],
+                  //                       style: TextStyle(
+                  //                         fontSize: CustomTheme().fontSize('sm'),
+                  //                       ),
+                  //                     ),
+                  //                   ],
+                  //                 ),
+                  //               ],
+                  //             ),
+                  //           ),
+                  //           Checkbox(
+                  //             value: listPengirimanPending[index]['is_checked'] ??
+                  //                 false,
+                  //             onChanged: (value) {
+                  //               setState(() {
+                  //                 listPengirimanPending[index]['is_checked'] =
+                  //                     value;
+                  //               });
+                  //             },
+                  //           ),
+                  //         ],
+                  //       ),
+                  //     );
+                  //   },
+                  //   separatorBuilder: (BuildContext context, int index) {
+                  //     return const Divider(
+                  //       height: 0,
+                  //       thickness: 0.5,
+                  //     );
+                  //   },
+                  // ),
+                  ),
             ),
           ),
         ],
