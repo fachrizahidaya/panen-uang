@@ -14,18 +14,12 @@ class _PanenUangScreenState extends State<PanenUangScreen> {
   final RoleService _roleService = RoleService();
   final RoleCheck _roleCheck = RoleCheck();
 
-  bool _canCreate = false;
-  bool _canUpdate = false;
-
   Future<void> _initializeRoles() async {
     try {
       await _roleService.fetchRole();
       await _roleCheck.loadRoles();
 
-      setState(() {
-        _canCreate = _roleCheck.checkRole("PanenUang", "create");
-        _canUpdate = _roleCheck.checkRole("PanenUang", "update");
-      });
+      setState(() {});
     } catch (e) {
       throw Exception('Error initializing roles: $e');
     }

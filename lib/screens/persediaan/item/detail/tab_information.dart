@@ -12,6 +12,7 @@ import 'package:panen_uang_app/models/persediaan/unit.dart';
 class TabInformation extends StatefulWidget {
   // ignore: prefer_typing_uninitialized_variables
   final data;
+  // ignore: prefer_typing_uninitialized_variables
   final onHandleChangeInput;
 
   const TabInformation({super.key, this.data, this.onHandleChangeInput});

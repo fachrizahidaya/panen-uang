@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:panen_uang_app/components/theme.dart';
 
 class DeletePopup extends StatelessWidget {
+  // ignore: prefer_typing_uninitialized_variables
   final actionNo;
+  // ignore: prefer_typing_uninitialized_variables
   final actionYes;
 
   const DeletePopup({super.key, this.actionNo, this.actionYes});

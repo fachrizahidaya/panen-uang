@@ -21,7 +21,7 @@ class CreatePengirimanBarangPasgatScreen extends StatefulWidget {
 class _CreatePengirimanBarangPasgatScreenState
     extends State<CreatePengirimanBarangPasgatScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey();
-  late List<dynamic> _arrBarang = [];
+  late final List<dynamic> _arrBarang = [];
   late List<dynamic> pasgatOption = [];
   late List<dynamic> kurirOption = [];
 

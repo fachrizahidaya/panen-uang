@@ -4,7 +4,9 @@ import 'package:panen_uang_app/components/theme.dart';
 class ConfirmPopup extends StatelessWidget {
   final String title;
   final String message;
+  // ignore: prefer_typing_uninitialized_variables
   final actionNo;
+  // ignore: prefer_typing_uninitialized_variables
   final actionYes;
 
   const ConfirmPopup(

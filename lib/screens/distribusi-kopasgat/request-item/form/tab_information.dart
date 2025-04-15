@@ -36,6 +36,7 @@ class _TabInformationState extends State<TabInformation> {
         .getDataView(kopasgatId.toString());
 
     final result =
+        // ignore: use_build_context_synchronously
         Provider.of<KopasgatService>(context, listen: false).dataView;
 
     setState(() {

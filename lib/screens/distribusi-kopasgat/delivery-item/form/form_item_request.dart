@@ -6,8 +6,13 @@ import 'package:provider/provider.dart';
 class FormItemRequest extends StatefulWidget {
   final String requestId;
   final List<dynamic> arrRequest;
+  final void Function(String)? onHandleChangeInput;
+
   const FormItemRequest(
-      {super.key, required this.requestId, required this.arrRequest});
+      {super.key,
+      required this.requestId,
+      required this.arrRequest,
+      this.onHandleChangeInput});
 
   @override
   State<FormItemRequest> createState() => _FormItemRequestState();
@@ -38,10 +43,13 @@ class _FormItemRequestState extends State<FormItemRequest> {
         for (var item in result[0]) {
           if (widget.arrRequest.isNotEmpty) {
             var exist = widget.arrRequest.firstWhere(
-              (open) => open['referensi_detail_id'] == item['id'],
-            );
+                (open) => open['referensi_detail_id'] == item['id'],
+                orElse: () => null);
 
-            if (exist == null) {
+            bool exists = widget.arrRequest
+                .any((open) => open['referensi_detail_id'] == item['id']);
+
+            if (!exists) {
               listPermintaanPending.add({
                 'nama_referensi': "Permintaan Barang",
                 'no_referensi': item['permintaan_barang_kopasgat']['nomor'],
@@ -110,7 +118,9 @@ class _FormItemRequestState extends State<FormItemRequest> {
           selectedPenjualan.add(item);
         }
       }
-
+      if (widget.onHandleChangeInput != null) {
+        widget.onHandleChangeInput!(widget.requestId);
+      }
       Navigator.pop(context, selectedPenjualan);
     }
   }
@@ -166,76 +176,140 @@ class _FormItemRequestState extends State<FormItemRequest> {
             child: Scrollbar(
               thickness: 4,
               child: Form(
-                key: _formPesananKey,
-                child: ListView.separated(
-                  shrinkWrap: true,
-                  itemCount: listPermintaanPending.length,
-                  itemBuilder: (context, index) {
-                    return Container(
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 8, horizontal: 16.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Expanded(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisAlignment: MainAxisAlignment.start,
+                  key: _formPesananKey,
+                  child: ListView(
+                    shrinkWrap: true,
+                    children: listPermintaanPending
+                        .fold<Map<String, List<dynamic>>>({}, (map, item) {
+                          final key = item['referensi_id'].toString();
+                          map[key] = [...(map[key] ?? []), item];
+                          return map;
+                        })
+                        .entries
+                        .map((entry) {
+                          final groupItems = entry.value;
+                          final isGroupChecked = groupItems
+                              .every((item) => item['is_checked'] == true);
+
+                          return Column(
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 16.0, vertical: 8),
+                                child: Row(
                                   children: [
-                                    Text(
-                                      listPermintaanPending[index]
-                                              ['no_referensi']
-                                          .toString(),
-                                      style: TextStyle(
-                                        fontSize: CustomTheme().fontSize('lg'),
-                                        fontWeight: FontWeight.w600,
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            groupItems.first['no_referensi'],
+                                            style: TextStyle(
+                                              fontSize:
+                                                  CustomTheme().fontSize('lg'),
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                          ...groupItems.map((item) {
+                                            return Text(
+                                              "${item['nama_barang']} - ${item['qty_permintaan']} ${item['nama_satuan']}",
+                                              style: TextStyle(
+                                                  fontSize: CustomTheme()
+                                                      .fontSize('sm')),
+                                            );
+                                          }).toList(),
+                                        ],
                                       ),
                                     ),
-                                    Text(
-                                      listPermintaanPending[index]
-                                          ['nama_barang'],
-                                      style: TextStyle(
-                                        fontSize: CustomTheme().fontSize('sm'),
-                                      ),
-                                    ),
-                                    Text(
-                                      '${listPermintaanPending[index]['qty_permintaan'].toString()} ${listPermintaanPending[index]['nama_satuan']}',
-                                      style: TextStyle(
-                                        fontSize: CustomTheme().fontSize('sm'),
-                                      ),
+                                    Checkbox(
+                                      value: isGroupChecked,
+                                      onChanged: (value) {
+                                        setState(() {
+                                          for (var item in groupItems) {
+                                            item['is_checked'] = value;
+                                          }
+                                        });
+                                      },
                                     ),
                                   ],
                                 ),
-                              ],
-                            ),
-                          ),
-                          Checkbox(
-                            value: listPermintaanPending[index]['is_checked'] ??
-                                false,
-                            onChanged: (value) {
-                              setState(() {
-                                listPermintaanPending[index]['is_checked'] =
-                                    value;
-                              });
-                            },
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                  separatorBuilder: (BuildContext context, int index) {
-                    return const Divider(
-                      height: 0,
-                      thickness: 0.5,
-                    );
-                  },
-                ),
-              ),
+                              ),
+                              const Divider(height: 0, thickness: 0.5),
+                            ],
+                          );
+                        })
+                        .toList(),
+                  )
+                  // ListView.separated(
+                  //   shrinkWrap: true,
+                  //   itemCount: listPermintaanPending.length,
+                  //   itemBuilder: (context, index) {
+                  //     return Container(
+                  //       padding: const EdgeInsets.symmetric(
+                  //           vertical: 8, horizontal: 16.0),
+                  //       child: Row(
+                  //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //         crossAxisAlignment: CrossAxisAlignment.center,
+                  //         children: [
+                  //           Expanded(
+                  //             child: Row(
+                  //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //               crossAxisAlignment: CrossAxisAlignment.start,
+                  //               children: [
+                  //                 Column(
+                  //                   crossAxisAlignment: CrossAxisAlignment.start,
+                  //                   mainAxisAlignment: MainAxisAlignment.start,
+                  //                   children: [
+                  //                     Text(
+                  //                       listPermintaanPending[index]
+                  //                               ['no_referensi']
+                  //                           .toString(),
+                  //                       style: TextStyle(
+                  //                         fontSize: CustomTheme().fontSize('lg'),
+                  //                         fontWeight: FontWeight.w600,
+                  //                       ),
+                  //                     ),
+                  //                     Text(
+                  //                       listPermintaanPending[index]
+                  //                           ['nama_barang'],
+                  //                       style: TextStyle(
+                  //                         fontSize: CustomTheme().fontSize('sm'),
+                  //                       ),
+                  //                     ),
+                  //                     Text(
+                  //                       '${listPermintaanPending[index]['qty_permintaan'].toString()} ${listPermintaanPending[index]['nama_satuan']}',
+                  //                       style: TextStyle(
+                  //                         fontSize: CustomTheme().fontSize('sm'),
+                  //                       ),
+                  //                     ),
+                  //                   ],
+                  //                 ),
+                  //               ],
+                  //             ),
+                  //           ),
+                  //           Checkbox(
+                  //             value: listPermintaanPending[index]['is_checked'] ??
+                  //                 false,
+                  //             onChanged: (value) {
+                  //               setState(() {
+                  //                 listPermintaanPending[index]['is_checked'] =
+                  //                     value;
+                  //               });
+                  //             },
+                  //           ),
+                  //         ],
+                  //       ),
+                  //     );
+                  //   },
+                  //   separatorBuilder: (BuildContext context, int index) {
+                  //     return const Divider(
+                  //       height: 0,
+                  //       thickness: 0.5,
+                  //     );
+                  //   },
+                  // ),
+                  ),
             ),
           ),
         ],

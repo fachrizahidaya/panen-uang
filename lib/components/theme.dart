@@ -8,6 +8,7 @@ class CustomTheme {
         Radius.circular(12),
       ),
       border: Border.all(
+        // ignore: deprecated_member_use
         color: Colors.grey.withOpacity(0.3),
         width: 1,
       ),
@@ -19,6 +20,7 @@ class CustomTheme {
 
   BoxShadow boxShadowTheme() {
     return BoxShadow(
+      // ignore: deprecated_member_use
       color: Colors.grey.withOpacity(0.3),
       spreadRadius: 0,
       blurRadius: 2,
@@ -485,6 +487,7 @@ class CustomTheme {
         Radius.circular(8),
       ),
       border: Border.all(
+        // ignore: deprecated_member_use
         color: Colors.grey.withOpacity(0.3),
         width: 1,
       ),

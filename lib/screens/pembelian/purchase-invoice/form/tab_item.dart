@@ -27,6 +27,13 @@ class _TabItemState extends State<TabItem> {
   late List<dynamic> data = [];
   late List<dynamic> arrPenerimaan = [];
   late List<dynamic> penerimaanOnprogressOption = [];
+  late List<dynamic> arrSelected = [];
+
+  List<dynamic> get filteredPenerimaanOptions {
+    return penerimaanOnprogressOption
+        .where((item) => !arrSelected.contains(item['value'].toString()))
+        .toList();
+  }
 
   Future<void> _getPenerimaanOnprogressOption(supplierId) async {
     await Provider.of<ReceiveItemProviderService>(context, listen: false)
@@ -45,6 +52,15 @@ class _TabItemState extends State<TabItem> {
     });
   }
 
+  Future<void> _addPermintaanSelected(dynamic requestId) async {
+    final id = int.tryParse(requestId);
+    if (id != null && !arrSelected.contains(id)) {
+      setState(() {
+        arrSelected.add(id);
+      });
+    }
+  }
+
   Future<void> _getPenerimaanPending(penerimaanId) async {
     showModalBottomSheet(
       context: context,
@@ -61,6 +77,7 @@ class _TabItemState extends State<TabItem> {
           arrPenerimaan: arrPenerimaan,
           penerimaanId: penerimaanId.toString(),
           onHandleChangeInput: widget.onHandleChangeInput,
+          onAddInput: _addPermintaanSelected,
         );
       },
     ).then((value) => value != null
@@ -88,7 +105,7 @@ class _TabItemState extends State<TabItem> {
             padding: CustomTheme().padding('md'),
             child: FormDropdown(
               label: 'Penerimaan',
-              options: penerimaanOnprogressOption,
+              options: filteredPenerimaanOptions,
               onChange: (value) {
                 _getPenerimaanPending(value);
               },

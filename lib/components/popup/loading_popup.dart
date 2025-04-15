@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:panen_uang_app/components/theme.dart';
 
 class LoadingPopup extends StatelessWidget {
+  // ignore: prefer_typing_uninitialized_variables
   final message;
   const LoadingPopup({super.key, this.message});
 

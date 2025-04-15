@@ -8,8 +8,10 @@ import 'package:panen_uang_app/screens/distribusi-pasgat/pengiriman_barang/form/
 import 'package:provider/provider.dart';
 
 class TabFormBarang extends StatefulWidget {
+  // ignore: prefer_typing_uninitialized_variables
   final formData;
   final List<dynamic> arrBarang;
+
   const TabFormBarang({
     super.key,
     required this.formData,
@@ -24,6 +26,13 @@ class _TabFormBarangState extends State<TabFormBarang> {
   late List<dynamic> data = [];
   late List<dynamic> arrPermintaan = [];
   late List<dynamic> permintaanOnprogressOption = [];
+  late List<dynamic> arrSelected = [];
+
+  List<dynamic> get filteredRequestOptions {
+    return permintaanOnprogressOption
+        .where((item) => !arrSelected.contains(item['value'].toString()))
+        .toList();
+  }
 
   Future<void> _getPermintaanOnprogressOption(pasgatId) async {
     await Provider.of<DistribusiPasgatProvider>(context, listen: false)
@@ -41,6 +50,15 @@ class _TabFormBarangState extends State<TabFormBarang> {
     });
   }
 
+  Future<void> _addPermintaanSelected(dynamic requestId) async {
+    final id = int.tryParse(requestId);
+    if (id != null && !arrSelected.contains(id)) {
+      setState(() {
+        arrSelected.add(id);
+      });
+    }
+  }
+
   Future<void> _getPermintaanPending(permintaanId) async {
     showModalBottomSheet(
       context: context,
@@ -56,6 +74,7 @@ class _TabFormBarangState extends State<TabFormBarang> {
         return FormBarangPermintaan(
           permintaanId: permintaanId.toString(),
           arrPermintaan: arrPermintaan,
+          onHandleChangeInput: _addPermintaanSelected,
         );
       },
     ).then((value) => value != null
@@ -114,7 +133,6 @@ class _TabFormBarangState extends State<TabFormBarang> {
   @override
   void initState() {
     super.initState();
-
     _getPermintaanOnprogressOption(widget.formData['pasgat_id']);
   }
 
@@ -129,7 +147,7 @@ class _TabFormBarangState extends State<TabFormBarang> {
             padding: CustomTheme().padding('md'),
             child: FormDropdown(
               label: 'Barang dari permintaan',
-              options: permintaanOnprogressOption,
+              options: filteredRequestOptions,
               onChange: (value) {
                 _getPermintaanPending(value);
               },
@@ -155,6 +173,17 @@ class _TabFormBarangState extends State<TabFormBarang> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
+                                data[index]['no_referensi'] != null
+                                    ? Text(
+                                        data[index]['no_referensi'].toString(),
+                                        style: TextStyle(
+                                          fontSize:
+                                              CustomTheme().fontSize('lg'),
+                                          fontWeight: CustomTheme()
+                                              .fontWeight('semibold'),
+                                        ),
+                                      )
+                                    : SizedBox(),
                                 Text(
                                   data[index]['nama_barang'].toString(),
                                   style: TextStyle(

@@ -6,7 +6,9 @@ import 'package:panen_uang_app/components/form/form_group_text_multiline.dart';
 import 'package:panen_uang_app/components/theme.dart';
 
 class TabFormInfo extends StatefulWidget {
+  // ignore: prefer_typing_uninitialized_variables
   final formData;
+  // ignore: prefer_typing_uninitialized_variables
   final onHandleChangeInput;
   const TabFormInfo({super.key, this.formData, this.onHandleChangeInput});
 
@@ -15,8 +17,8 @@ class TabFormInfo extends StatefulWidget {
 }
 
 class _TabFormInfoState extends State<TabFormInfo> {
-  TextEditingController _tanggalController = TextEditingController();
-  TextEditingController _catatanController = TextEditingController();
+  final TextEditingController _tanggalController = TextEditingController();
+  final TextEditingController _catatanController = TextEditingController();
 
   @override
   void initState() {

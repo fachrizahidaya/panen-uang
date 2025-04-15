@@ -11,7 +11,9 @@ import 'package:panen_uang_app/models/persediaan/warehouse.dart';
 import 'package:provider/provider.dart';
 
 class FormBarang extends StatefulWidget {
+  // ignore: prefer_typing_uninitialized_variables
   final formData;
+  // ignore: prefer_typing_uninitialized_variables
   final editBarang;
   const FormBarang({super.key, this.formData, this.editBarang});
 
@@ -266,8 +268,7 @@ class _FormBarangState extends State<FormBarang> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    dataBarang['referensi_id'] != null ||
-                            dataBarang['referensi_id'] != ''
+                    dataBarang['referensi_id'] != null
                         ? Column(
                             mainAxisAlignment: MainAxisAlignment.start,
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -283,11 +284,6 @@ class _FormBarangState extends State<FormBarang> {
                                 viewValue: dataBarang['nama_barang'].toString(),
                               ),
                               CustomTheme().vGap('xl'),
-                              // ViewText(
-                              //   viewLabel: 'Gudang Sumber',
-                              //   viewValue:
-                              //       dataBarang['nama_gudang_sumber'].toString(),
-                              // ),
                               FormDropdown(
                                 label: 'Gudang Sumber',
                                 options: gudangSumberOption,
