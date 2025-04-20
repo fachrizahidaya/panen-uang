@@ -38,8 +38,7 @@ class _FormItemState extends State<FormItem> {
   late int stokTersedia = 0;
 
   Map<String, dynamic> itemData = {
-    'barang': {'id': '', 'nama': ''},
-    'barang_id': '',
+    'barang_id': null,
     'nama_barang': '',
     'qty': '',
     'satuan_id': null,
@@ -107,6 +106,7 @@ class _FormItemState extends State<FormItem> {
             {'label': value['satuan']['nama'], 'value': value['satuan_id']});
       }
       setState(() {
+        unitOption.clear();
         dataViewItem = _itemService.dataView;
         unitOption = tempUnitItem;
       });
@@ -134,6 +134,7 @@ class _FormItemState extends State<FormItem> {
     _fetchItemOption();
     _getGudangSumberOption();
     _getGudangTujuanOption();
+    // _initializeForm();
 
     if (widget.editBarang != null) {
       setState(() {
@@ -141,6 +142,24 @@ class _FormItemState extends State<FormItem> {
         _fetchFilterItem(itemData['barang_id'].toString());
         _qtyController.text = itemData['qty'].toString();
       });
+    }
+  }
+
+  Future<void> _initializeForm() async {
+    await _fetchItemOption();
+    await _getGudangSumberOption();
+    await _getGudangTujuanOption();
+
+    if (widget.editBarang != null) {
+      itemData = widget.editBarang;
+      _qtyController.text = itemData['qty'].toString();
+
+      // Wait for filter data and stock
+      await _fetchFilterItem(itemData['barang_id'].toString());
+      await _fetchStokGudangOption();
+
+      // Now safely update UI
+      setState(() {});
     }
   }
 
@@ -263,7 +282,7 @@ class _FormItemState extends State<FormItem> {
                       label: 'Barang',
                       onTap: () => _selectItem(),
                       selectedLabel: itemData['nama_barang'],
-                      selectedValue: itemData['barang_id'],
+                      selectedValue: itemData['barang_id'].toString(),
                       required: true,
                     ),
                     CustomTheme().vGap('xl'),
@@ -272,6 +291,7 @@ class _FormItemState extends State<FormItem> {
                       options: gudangSumberOption,
                       onChange: (value) {
                         _selectGudangSumber(value);
+                        _fetchStokGudangOption();
                       },
                       selectedValue: itemData['gudang_sumber_id'],
                       req: true,

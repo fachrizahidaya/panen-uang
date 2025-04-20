@@ -16,8 +16,6 @@ class TabItem extends StatefulWidget {
 
 class _TabItemState extends State<TabItem> {
   late List<dynamic> data = [];
-  late List<dynamic> arrPermintaan = [];
-  late List<dynamic> permintaanOnprogressOption = [];
 
   _addItem() {
     showModalBottomSheet(
@@ -42,6 +40,54 @@ class _TabItemState extends State<TabItem> {
         : null);
   }
 
+  _editItem(index) {
+    final editItem = widget.arrItem[index];
+
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(16),
+        ),
+      ),
+      enableDrag: true,
+      isDismissible: false,
+      isScrollControlled: true,
+      builder: (BuildContext context) {
+        return FormItem(formData: widget.formData, editBarang: editItem);
+      },
+    ).then((value) => value != null
+        ? setState(() {
+            widget.arrItem[index] = value;
+          })
+        : null);
+  }
+
+  void _deleteItem(int index) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Hapus Item'),
+        content: const Text('Apakah Anda yakin ingin menghapus item ini?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            onPressed: () {
+              setState(() {
+                widget.arrItem.removeAt(index);
+              });
+              Navigator.pop(context);
+            },
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -60,55 +106,88 @@ class _TabItemState extends State<TabItem> {
               shrinkWrap: true,
               padding: const EdgeInsets.all(16),
               itemBuilder: (context, index) {
-                return Card(
-                  child: Container(
-                    padding: const EdgeInsets.all(12),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          data[index]['nama_barang'].toString(),
-                          style: TextStyle(
-                            fontSize: CustomTheme().fontSize('lg'),
-                            fontWeight: CustomTheme().fontWeight('semibold'),
-                          ),
-                        ),
-                        CustomTheme().vGap('md'),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                return GestureDetector(
+                    onTap: () => _editItem(index),
+                    child: Card(
+                      child: Container(
+                        padding: const EdgeInsets.all(12),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
-                              'Qty',
-                            ),
-                            Text(
-                              '${data[index]['qty']} Pcs',
+                            GestureDetector(
+                              onTap: () => _editItem(index),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    data[index]['nama_barang'].toString(),
+                                    style: TextStyle(
+                                      fontSize: CustomTheme().fontSize('lg'),
+                                      fontWeight:
+                                          CustomTheme().fontWeight('semibold'),
+                                    ),
+                                  ),
+                                  CustomTheme().vGap('md'),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      const Text(
+                                        'Qty',
+                                      ),
+                                      Text(
+                                        '${data[index]['qty']} Pcs',
+                                      ),
+                                    ],
+                                  ),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      const Text(
+                                        'Gd. Sumber',
+                                      ),
+                                      Text(data[index]['nama_gudang_sumber'] ??
+                                          ''),
+                                    ],
+                                  ),
+                                  CustomTheme().vGap('md'),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      const Text(
+                                        'Gd. Tujuan',
+                                      ),
+                                      Text(data[index]['nama_gudang_tujuan'] ??
+                                          ''),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 16),
+// Bottom delete button
+                                  Align(
+                                    alignment: Alignment.centerRight,
+                                    child: ElevatedButton.icon(
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: Colors.red,
+                                        foregroundColor: Colors.white,
+                                      ),
+                                      onPressed: () => _deleteItem(index),
+                                      icon: const Icon(
+                                        Icons.delete,
+                                        color: Colors.white,
+                                      ),
+                                      label: const Text("Hapus"),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ],
                         ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            const Text(
-                              'Gd. Sumber',
-                            ),
-                            Text(data[index]['nama_gudang_sumber'] ?? ''),
-                          ],
-                        ),
-                        CustomTheme().vGap('md'),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            const Text(
-                              'Gd. Tujuan',
-                            ),
-                            Text(data[index]['nama_gudang_tujuan'] ?? ''),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                );
+                      ),
+                    ));
               },
               separatorBuilder: (BuildContext context, int index) {
                 return CustomTheme().vGap('sm');

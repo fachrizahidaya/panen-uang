@@ -10,7 +10,21 @@ import 'package:panen_uang_app/models/persediaan/item.dart';
 import 'package:panen_uang_app/models/persediaan/warehouse.dart';
 
 class FormBarang extends StatefulWidget {
-  const FormBarang({super.key});
+  // ignore: prefer_typing_uninitialized_variables
+  final formData;
+  // ignore: prefer_typing_uninitialized_variables
+  final editBarang;
+  // ignore: prefer_typing_uninitialized_variables
+  final onHandleChangeInput;
+  // ignore: prefer_typing_uninitialized_variables
+  final hitungTotal;
+
+  const FormBarang(
+      {super.key,
+      this.formData,
+      this.editBarang,
+      this.onHandleChangeInput,
+      this.hitungTotal});
 
   @override
   State<FormBarang> createState() => _FormBarangState();
@@ -25,6 +39,7 @@ class _FormBarangState extends State<FormBarang> {
   final TextEditingController _diskonController = TextEditingController();
   final TextEditingController _totalController = TextEditingController();
   final TextEditingController _qtyController = TextEditingController();
+  final TextEditingController _subTotalController = TextEditingController();
 
   late List<dynamic> barangOption = [];
   late List<dynamic> dataViewBarang = [];
@@ -63,6 +78,8 @@ class _FormBarangState extends State<FormBarang> {
       setState(() {
         gudangOption = _gudangService.listOption;
         dataBarang['gudang_id'] = _gudangService.listOption[0]['value'];
+        dataBarang['nama_gudang'] = _gudangService.listOption[0]['label'];
+
         // dataBarang['nama_gudang'] =
         //     _gudangService.listOption[0]['label'].toString() ?? '';
       });
@@ -115,6 +132,19 @@ class _FormBarangState extends State<FormBarang> {
     super.initState();
     _fetchBarangOption();
     _fetchGudangOption();
+
+    if (widget.editBarang != null) {
+      setState(() {
+        dataBarang = widget.editBarang;
+        _fetchFilterBarang(dataBarang['barang_id'].toString());
+        _qtyController.text = dataBarang['qty'].toString();
+        _diskonController.text = dataBarang['diskon'].toString();
+        _totalController.text =
+            Helper().numberFormat(dataBarang['total']).toString();
+        _subTotalController.text =
+            Helper().numberFormat(dataBarang['subtotal']).toString();
+      });
+    }
   }
 
   _selectBarang() {
@@ -151,6 +181,10 @@ class _FormBarangState extends State<FormBarang> {
   Future<void> _submit() async {
     if (_formBarangKey.currentState!.validate()) {
       _formBarangKey.currentState?.save();
+      widget.onHandleChangeInput('total', dataBarang['total']);
+      widget.onHandleChangeInput('subtotal', dataBarang['subtotal']);
+      widget.onHandleChangeInput('diskon', dataBarang['diskon']);
+      widget.hitungTotal();
 
       Navigator.pop(context, dataBarang);
     }
@@ -245,6 +279,12 @@ class _FormBarangState extends State<FormBarang> {
                           () {
                             if (value <= stokTersedia) {
                               dataBarang['qty'] = value;
+                              dataBarang['subtotal'] =
+                                  (value * dataBarang['harga_satuan']);
+                              _subTotalController.text = Helper()
+                                  .numberFormat(
+                                      (value * dataBarang['harga_satuan']))
+                                  .toString();
                               dataBarang['total'] =
                                   (value * dataBarang['harga_satuan']) -
                                       dataBarang['diskon'];
@@ -253,6 +293,7 @@ class _FormBarangState extends State<FormBarang> {
                                       (value * dataBarang['harga_satuan']) -
                                           dataBarang['diskon'])
                                   .toString();
+                              dataBarang['qty'] = value;
                               _qtyController.text = value.toString();
                             } else {
                               _qtyController.text =
@@ -281,6 +322,12 @@ class _FormBarangState extends State<FormBarang> {
                         setState(
                           () {
                             dataBarang['diskon'] = value;
+                            dataBarang['subtotal'] = ((dataBarang['qty'] *
+                                dataBarang['harga_satuan']));
+                            _subTotalController.text = Helper()
+                                .numberFormat((dataBarang['qty'] *
+                                    dataBarang['harga_satuan']))
+                                .toString();
                             dataBarang['total'] = ((dataBarang['qty'] *
                                     dataBarang['harga_satuan']) -
                                 value);

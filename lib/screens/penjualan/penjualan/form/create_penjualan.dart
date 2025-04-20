@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:panen_uang_app/components/popup/error_popup.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/helpers/helper.dart';
@@ -20,7 +21,7 @@ class _CreatePenjualanScreenState extends State<CreatePenjualanScreen> {
   final List<dynamic> _arrBarang = [];
 
   final Map<String, dynamic> _formData = {
-    'tanggal': '',
+    'tanggal': DateFormat('yyyy-MM-dd').format(DateTime.now()),
     'catatan': '',
     'subtotal': 0,
     'diskon': 0,
@@ -75,14 +76,12 @@ class _CreatePenjualanScreenState extends State<CreatePenjualanScreen> {
       num diskon = 0;
       num total = 0;
       // widget.arrBarang.forEach((item, value) {
-      //       print(item['subtotal']),
       //       subtotal += item['subtotal'],
       //       diskon += item['diskon'],
       //       total += item['total'],
       //     });
 
       // for (int i = 0; i < widget.arrBarang.length; i++) {
-      // print(widget.arrBarang[i]);
 
       // subtotal += widget.arrBarang[i]['subtotal'];
       // }
@@ -93,9 +92,9 @@ class _CreatePenjualanScreenState extends State<CreatePenjualanScreen> {
         total += item['total'];
       }
 
-      _formData['subtotal'] += subtotal;
-      _formData['diskon'] += diskon;
-      _formData['total'] += total;
+      _formData['subtotal'] = subtotal;
+      _formData['diskon'] = diskon;
+      _formData['total'] = total;
     });
   }
 
@@ -152,9 +151,11 @@ class _CreatePenjualanScreenState extends State<CreatePenjualanScreen> {
                         formData: _formData,
                         onHandleChangeInput: onHandleChangeInput),
                     TabFormBarang(
-                        formData: _formData,
-                        arrBarang: _arrBarang,
-                        hitungTotal: hitungTotal),
+                      formData: _formData,
+                      arrBarang: _arrBarang,
+                      hitungTotal: hitungTotal,
+                      onHandleChangeInput: onHandleChangeInput,
+                    ),
                   ],
                 ),
               ),

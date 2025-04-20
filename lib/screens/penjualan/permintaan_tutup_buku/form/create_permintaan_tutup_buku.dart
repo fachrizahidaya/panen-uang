@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:panen_uang_app/components/popup/error_popup.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/helpers/helper.dart';
@@ -21,7 +22,7 @@ class _CreatePermintaanTutupBukuScreenState
   late final List<dynamic> _arrPenjualan = [];
 
   final Map<String, dynamic> _formData = {
-    'tanggal': '',
+    'tanggal': DateFormat('yyyy-MM-dd').format(DateTime.now()),
     'catatan': '',
     'total_penjualan': 0,
     'penjualan': [],
@@ -66,6 +67,28 @@ class _CreatePermintaanTutupBukuScreenState
         },
       );
     }
+  }
+
+  void hitungTotal() {
+    setState(() {
+      num total = 0;
+      // widget.arrBarang.forEach((item, value) {
+      //       subtotal += item['subtotal'],
+      //       diskon += item['diskon'],
+      //       total += item['total'],
+      //     });
+
+      // for (int i = 0; i < widget.arrBarang.length; i++) {
+
+      // subtotal += widget.arrBarang[i]['subtotal'];
+      // }
+
+      for (var item in _arrPenjualan) {
+        total += item['total'];
+      }
+
+      _formData['total'] += total;
+    });
   }
 
   @override
@@ -115,7 +138,11 @@ class _CreatePermintaanTutupBukuScreenState
                     TabFormInfo(
                         formData: _formData,
                         onHandleChangeInput: onHandleChangeInput),
-                    TabFormPenjualan(arrPenjualan: _arrPenjualan),
+                    TabFormPenjualan(
+                      arrPenjualan: _arrPenjualan,
+                      hitungTotal: hitungTotal,
+                      onHandleChangeInput: onHandleChangeInput,
+                    ),
                   ],
                 ),
               ),
@@ -137,7 +164,7 @@ class _CreatePermintaanTutupBukuScreenState
                         ),
                       ),
                       Text(
-                        Helper().currencyFormat(_formData['total_penjualan']),
+                        Helper().currencyFormat(_formData['total'] ?? 0),
                         style: TextStyle(
                           fontSize: CustomTheme().fontSize('lg'),
                           fontWeight: CustomTheme().fontWeight('semibold'),

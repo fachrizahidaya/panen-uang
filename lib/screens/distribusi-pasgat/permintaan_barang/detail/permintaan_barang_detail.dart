@@ -137,23 +137,56 @@ class _PermintaanBarangPasgatDetailScreenState
           ),
           actions: [
             data.isNotEmpty &&
-                    _canDelete &&
-                    data[0]['status'] == 'Diproses' &&
-                    data[0]['pasgat_id'].toString() == authUser?.referenceId
+                    data[0]['pasgat_id'].toString() == authUser?.referenceId &&
+                    authUser?.role == 'Pasgat'
                 ? PopupMenuButton<String>(
                     color: Colors.white,
                     menuPadding: const EdgeInsets.all(0),
-                    onSelected: (String value) {
+                    onSelected: (String value) async {
+                      final provider = Provider.of<DistribusiPasgatProvider>(
+                          context,
+                          listen: false);
+                      final id = data[0]['id'];
                       // Handle the selected value from the dropdown
                       if (value == "Delete") {
                         _delete(data[0]['id']);
+                      } else {
+                        try {
+                          showDialog(
+                            context: context,
+                            barrierDismissible: false,
+                            builder: (context) => const ProcessPopup(),
+                          );
+
+                          await provider.downloadAndPrintPdf(
+                              '/permintaan-barang-pasgat', id);
+
+                          // ignore: use_build_context_synchronously
+                          Navigator.pop(context); // close ProcessPopup
+                        } catch (e) {
+                          // ignore: use_build_context_synchronously
+                          Navigator.pop(context); // close ProcessPopup
+                          // ignore: use_build_context_synchronously
+                          showDialog(
+                            context: context,
+                            builder: (context) =>
+                                ErrorPopup(message: e.toString()),
+                          );
+                        }
                       }
                     },
                     itemBuilder: (BuildContext context) {
                       return [
+                        if (_canDelete &&
+                            data[0]['status'] == 'Diproses' &&
+                            authUser?.role == 'Pasgat')
+                          const PopupMenuItem<String>(
+                            value: 'Delete',
+                            child: Text('Delete'),
+                          ),
                         const PopupMenuItem<String>(
-                          value: 'Delete',
-                          child: Text('Delete'),
+                          value: 'Print',
+                          child: Text('Print'),
                         ),
                       ];
                     },

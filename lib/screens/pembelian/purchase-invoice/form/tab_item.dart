@@ -3,6 +3,7 @@ import 'package:panen_uang_app/components/form/form_dropdown.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/helpers/helper.dart';
 import 'package:panen_uang_app/models/pembelian/receive_item_provider.dart';
+import 'package:panen_uang_app/screens/pembelian/purchase-invoice/form/form_item.dart';
 import 'package:panen_uang_app/screens/pembelian/purchase-invoice/form/form_item_receive.dart';
 import 'package:provider/provider.dart';
 
@@ -12,12 +13,17 @@ class TabItem extends StatefulWidget {
   final List<dynamic> arrItem;
   // ignore: prefer_typing_uninitialized_variables
   final onHandleChangeInput;
+  // ignore: prefer_typing_uninitialized_variables
+  final arrItemNotifier;
+  final Function hitungTotal;
 
   const TabItem(
       {super.key,
       required this.arrItem,
       required this.formData,
-      this.onHandleChangeInput});
+      this.onHandleChangeInput,
+      required this.hitungTotal,
+      this.arrItemNotifier});
 
   @override
   State<TabItem> createState() => _TabItemState();
@@ -62,6 +68,11 @@ class _TabItemState extends State<TabItem> {
   }
 
   Future<void> _getPenerimaanPending(penerimaanId) async {
+    final id = int.tryParse(penerimaanId.toString());
+
+    if (id != null && arrSelected.contains(id)) {
+      return;
+    }
     showModalBottomSheet(
       context: context,
       shape: const RoundedRectangleBorder(
@@ -78,18 +89,85 @@ class _TabItemState extends State<TabItem> {
           penerimaanId: penerimaanId.toString(),
           onHandleChangeInput: widget.onHandleChangeInput,
           onAddInput: _addPermintaanSelected,
+          hitungTotal: widget.hitungTotal,
         );
       },
     ).then((value) => value != null
         ? setState(() {
             widget.arrItem.addAll(value);
+            widget.arrItemNotifier.value = List.from(widget.arrItem);
           })
         : null);
+  }
+
+  _editItem(index) {
+    final editItem = widget.arrItem[index];
+
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(16),
+        ),
+      ),
+      enableDrag: true,
+      isDismissible: false,
+      isScrollControlled: true,
+      builder: (BuildContext context) {
+        return FormItem(
+          formData: widget.formData,
+          editBarang: editItem,
+          onHandleChangeInput: widget.onHandleChangeInput,
+          hitungTotal: widget.hitungTotal,
+        );
+      },
+    ).then((value) => value != null
+        ? setState(() {
+            widget.arrItem[index] = value;
+          })
+        : null);
+  }
+
+  void _deleteItem(int index) {
+    final deleteItem = widget.arrItem[index];
+    final referensiId = deleteItem['terima_pembelian_id'];
+
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Hapus Item'),
+        content: const Text('Apakah Anda yakin ingin menghapus item ini?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            onPressed: () {
+              setState(() {
+                widget.arrItem.removeAt(index);
+
+                // Remove referensi_id from arrSelected if it exists
+                if (referensiId != null && arrSelected.contains(referensiId)) {
+                  arrSelected.remove(referensiId);
+                }
+
+                widget.arrItemNotifier.value = List.from(widget.arrItem);
+              });
+
+              Navigator.pop(context);
+            },
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
   void initState() {
     super.initState();
+    // widget.arrItemNotifier.addListener(widget.hitungTotal);
     _getPenerimaanOnprogressOption(widget.formData['pemasok_id']);
   }
 
@@ -122,7 +200,7 @@ class _TabItemState extends State<TabItem> {
                     padding: const EdgeInsets.all(16),
                     itemBuilder: (context, index) {
                       return GestureDetector(
-                        // onTap: () => _editBarang(index),
+                        // onTap: () => _editItem(index),
                         child: Card(
                           child: Container(
                             padding: const EdgeInsets.all(12),
@@ -130,70 +208,111 @@ class _TabItemState extends State<TabItem> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  data[index]['referensi_no'].toString(),
-                                  style: TextStyle(
-                                    fontSize: CustomTheme().fontSize('lg'),
-                                    fontWeight:
-                                        CustomTheme().fontWeight('semibold'),
-                                  ),
-                                ),
-                                Text(
-                                  data[index]['nama_barang'].toString(),
-                                  style: TextStyle(
-                                    fontSize: CustomTheme().fontSize('lg'),
-                                    fontWeight:
-                                        CustomTheme().fontWeight('semibold'),
-                                  ),
-                                ),
-                                CustomTheme().vGap('md'),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    const Text(
-                                      'Qty',
-                                    ),
-                                    Text(
-                                      '${data[index]['qty']} Pcs',
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    const Text(
-                                      'Harga Satuan',
-                                    ),
-                                    Text(
-                                      Helper().currencyFormat(
-                                          data[index]['harga_satuan'] ?? 0),
-                                      style: TextStyle(
-                                        fontSize: CustomTheme().fontSize('lg'),
-                                        fontWeight: CustomTheme()
-                                            .fontWeight('semibold'),
+                                GestureDetector(
+                                  // onTap: () => _editItem(index),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      if (data[index]['terima_pembelian'] !=
+                                          null)
+                                        Text(
+                                          data[index]['terima_pembelian']
+                                              .toString(),
+                                          style: TextStyle(
+                                            fontSize:
+                                                CustomTheme().fontSize('lg'),
+                                            fontWeight: CustomTheme()
+                                                .fontWeight('semibold'),
+                                          ),
+                                        ),
+                                      Text(
+                                        data[index]['nama_barang'].toString(),
+                                        style: TextStyle(
+                                          fontSize:
+                                              CustomTheme().fontSize('lg'),
+                                          fontWeight: CustomTheme()
+                                              .fontWeight('semibold'),
+                                        ),
                                       ),
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    const Text(
-                                      'Total',
-                                    ),
-                                    Text(
-                                      Helper().currencyFormat(
-                                          data[index]['total'] ?? 0),
-                                      style: TextStyle(
-                                        fontSize: CustomTheme().fontSize('lg'),
-                                        fontWeight: CustomTheme()
-                                            .fontWeight('semibold'),
+                                      CustomTheme().vGap('md'),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          const Text(
+                                            'Qty',
+                                          ),
+                                          Text(
+                                            '${data[index]['qty']} Pcs',
+                                          ),
+                                        ],
                                       ),
-                                    ),
-                                  ],
+                                      CustomTheme().vGap('md'),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          const Text(
+                                            'Harga Satuan',
+                                          ),
+                                          Text(
+                                            Helper().currencyFormat(
+                                              num.tryParse(data[index]
+                                                          ['harga_satuan']
+                                                      .toString()) ??
+                                                  0,
+                                            ),
+                                            style: TextStyle(
+                                              fontSize:
+                                                  CustomTheme().fontSize('lg'),
+                                              fontWeight: CustomTheme()
+                                                  .fontWeight('semibold'),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      CustomTheme().vGap('md'),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          const Text(
+                                            'Total',
+                                          ),
+                                          Text(
+                                            Helper().currencyFormat(data[index]
+                                                        ['harga_satuan'] *
+                                                    data[index]['qty'] ??
+                                                0),
+                                            style: TextStyle(
+                                              fontSize:
+                                                  CustomTheme().fontSize('lg'),
+                                              fontWeight: CustomTheme()
+                                                  .fontWeight('semibold'),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 16),
+                                      // Bottom delete button
+                                      Align(
+                                        alignment: Alignment.centerRight,
+                                        child: ElevatedButton.icon(
+                                          style: ElevatedButton.styleFrom(
+                                            backgroundColor: Colors.red,
+                                            foregroundColor: Colors.white,
+                                          ),
+                                          onPressed: () => _deleteItem(index),
+                                          icon: const Icon(
+                                            Icons.delete,
+                                            color: Colors.white,
+                                          ),
+                                          label: const Text("Hapus"),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ],
                             ),

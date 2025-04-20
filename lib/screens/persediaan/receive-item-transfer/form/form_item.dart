@@ -14,8 +14,11 @@ class FormItem extends StatefulWidget {
   final formData;
   // ignore: prefer_typing_uninitialized_variables
   final editBarang;
+  // ignore: prefer_typing_uninitialized_variables
+  final onHandleChangeInput;
 
-  const FormItem({super.key, this.formData, this.editBarang});
+  const FormItem(
+      {super.key, this.formData, this.editBarang, this.onHandleChangeInput});
 
   @override
   State<FormItem> createState() => _FormItemState();
@@ -39,11 +42,13 @@ class _FormItemState extends State<FormItem> {
 
   Map<String, dynamic> dataBarang = {
     'barang': {'id': '', 'nama': ''},
+    'satuan': {'id': '', 'nama': ''},
     'barang_id': '',
     'nama_barang': '',
-    'qty': '',
+    'qty': 0,
+    'qty_terima': 0,
     'pemindahan_barang_id': null,
-    'satuan_id': null,
+    'satuan_id': '',
     'nama_satuan': '',
   };
 
@@ -116,6 +121,14 @@ class _FormItemState extends State<FormItem> {
     super.initState();
     _fetchItemOption();
     _fetchWarehouseOption();
+
+    if (widget.editBarang != null) {
+      setState(() {
+        dataBarang = widget.editBarang;
+        _fetchFilterItem(dataBarang['barang_id'].toString());
+        _qtyController.text = dataBarang['qty'].toString();
+      });
+    }
   }
 
   _selectBarang() {
@@ -264,79 +277,43 @@ class _FormItemState extends State<FormItem> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     ViewText(
-                        viewLabel: 'Stok Tersedia',
-                        viewValue: stokTersedia.toString()),
-                    CustomTheme().vGap('xl'),
-
-                    FormSelect(
-                      label: 'Barang',
-                      onTap: () => _selectBarang(),
-                      selectedLabel: dataBarang['nama_barang'],
-                      selectedValue: dataBarang['barang_id'],
-                      required: false,
+                      viewLabel: 'Barang',
+                      viewValue: widget.editBarang['barang']['nama'],
                     ),
                     CustomTheme().vGap('xl'),
-                    FormDropdown(
-                      label: 'Satuan',
-                      options: satuanBarangOption,
-                      onChange: (value) {
-                        setState(() {
-                          dataBarang['satuan_id'] = value;
-                        });
-                      },
-                      selectedValue: dataBarang['satuan_id'],
+                    ViewText(
+                      viewLabel: 'Satuan',
+                      viewValue: widget.editBarang['satuan']['nama'],
                     ),
-                    // CustomTheme().vGap('xl'),
-                    // FormDropdown(
-                    //   label: 'Tipe Penyesuaian',
-                    //   options: tipeOption,
-                    //   onChange: (value) {
-                    //     setState(() {
-                    //       dataBarang['tipe'] = value;
-                    //     });
-                    //   },
-                    //   selectedValue: dataBarang['Penambahan'],
-                    //   required: true,
+                    CustomTheme().vGap('xl'),
+                    // FormInputNumber(
+                    //   formController: _qtyController,
+                    //   label: 'Qty Kirim',
+                    //   required: false,
+                    //   fieldName: 'qty',
+                    //   onChange: (value) => {},
+                    //   disabled: true,
                     // ),
                     CustomTheme().vGap('xl'),
-                    FormInputNumber(
-                      formController: _qtyController,
-                      label: 'Qty Terima',
-                      required: false,
-                      fieldName: 'qty',
-                      onChange: (value) => {
-                        setState(
-                          () {
-                            if (value <= stokTersedia) {
-                              dataBarang['qty'] = value;
-                              dataBarang['total'] =
-                                  (value * dataBarang['harga_satuan']) -
-                                      dataBarang['diskon'];
-                              _totalController.text = Helper()
-                                  .numberFormat(
-                                      (value * dataBarang['harga_satuan']) -
-                                          dataBarang['diskon'])
-                                  .toString();
-                              _qtyController.text = value.toString();
-                            } else {
-                              _qtyController.text =
-                                  dataBarang['qty'].toString();
-                            }
-                          },
-                        ),
-                      },
-                    ),
-                    // CustomTheme().vGap('xl'),
-                    // FormDropdown(
-                    //   label: 'Gudang',
-                    //   options: gudangOption,
-                    //   onChange: (value) {
-                    //     setState(() {
-                    //       dataBarang['gudang_id'] = value;
-                    //     });
+                    // FormInputNumber(
+                    //   formController: _qtyController,
+                    //   label: 'Qty Terima',
+                    //   required: false,
+                    //   fieldName: 'qty_terima',
+                    //   onChange: (value) => {
+                    //     setState(
+                    //       () {
+                    //         if (value <= stokTersedia) {
+                    //           dataBarang['qty'] = value;
+
+                    //           _qtyController.text = value.toString();
+                    //         } else {
+                    //           _qtyController.text =
+                    //               dataBarang['qty_terima'].toString();
+                    //         }
+                    //       },
+                    //     ),
                     //   },
-                    //   selectedValue: dataBarang['gudang_id'],
-                    //   required: true,
                     // ),
                   ],
                 ),

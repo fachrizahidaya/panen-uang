@@ -184,9 +184,12 @@ class _FormItemDeliveryState extends State<FormItemDelivery> {
                   key: _formPenjualanKey,
                   child: ListView(
                     shrinkWrap: true,
-                    children: listPengirimanPending
-                        .fold<Map<String, List<dynamic>>>({}, (map, item) {
-                          final key = item['referensi_id'].toString();
+                    children: (listPengirimanPending ?? [])
+                        .where((item) => item != null && item is Map)
+                        .fold<Map<String, List<Map<String, dynamic>>>>({},
+                            (map, item) {
+                          final key =
+                              item['referensi_id']?.toString() ?? 'unknown';
                           map[key] = [...(map[key] ?? []), item];
                           return map;
                         })
@@ -208,20 +211,26 @@ class _FormItemDeliveryState extends State<FormItemDelivery> {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          Text(
-                                            groupItems.first['no_referensi'],
-                                            style: TextStyle(
-                                              fontSize:
-                                                  CustomTheme().fontSize('lg'),
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                          ),
+                                          // Text(
+                                          //   groupItems.first['no_referensi'],
+                                          //   style: TextStyle(
+                                          //     fontSize:
+                                          //         CustomTheme().fontSize('lg'),
+                                          //     fontWeight: FontWeight.w600,
+                                          //   ),
+                                          // ),
                                           ...groupItems.map((item) {
+                                            final namaBarang =
+                                                item['nama_barang'] ?? '-';
+                                            final qty = item['qty_kirim'] ?? 0;
+                                            final satuan =
+                                                item['nama_satuan'] ?? '';
                                             return Text(
-                                              "${item['nama_barang']} - ${item['qty_permintaan']} ${item['nama_satuan']}",
+                                              "$namaBarang - $qty $satuan",
                                               style: TextStyle(
-                                                  fontSize: CustomTheme()
-                                                      .fontSize('sm')),
+                                                fontSize: CustomTheme()
+                                                    .fontSize('sm'),
+                                              ),
                                             );
                                           }).toList(),
                                         ],
@@ -232,7 +241,7 @@ class _FormItemDeliveryState extends State<FormItemDelivery> {
                                       onChanged: (value) {
                                         setState(() {
                                           for (var item in groupItems) {
-                                            item['is_checked'] = value;
+                                            item['is_checked'] = value ?? false;
                                           }
                                         });
                                       },
@@ -246,7 +255,8 @@ class _FormItemDeliveryState extends State<FormItemDelivery> {
                         })
                         .toList(),
                   )
-                  // ListView.separated(
+
+                  //     ListView.separated(
                   //   shrinkWrap: true,
                   //   itemCount: listPengirimanPending.length,
                   //   itemBuilder: (context, index) {

@@ -29,6 +29,10 @@ class _FormItemState extends State<FormItem> {
   late int stokTersedia = 0;
 
   Map<String, dynamic> itemData = {
+    'nama_pengiriman': null,
+    'no_pengiriman': null,
+    'pengiriman_barang_kopasgat_id': null,
+    'pengiriman_barang_kopasgat_detail_id': null,
     'barang_id': null,
     'nama_barang': '',
     'qty': 0,
@@ -64,12 +68,22 @@ class _FormItemState extends State<FormItem> {
   @override
   void initState() {
     super.initState();
-    _getGudangTujuanOption();
+    _initializeForm();
 
     if (widget.editBarang != null) {
       setState(() {
         _qtyController.text = widget.editBarang['qty_terima'].toString();
       });
+    }
+  }
+
+  Future<void> _initializeForm() async {
+    await _getGudangTujuanOption();
+
+    if (widget.editBarang != null) {
+      itemData = widget.editBarang;
+      _qtyController.text = itemData['qty_terima'].toString();
+      setState(() {});
     }
   }
 
@@ -151,10 +165,57 @@ class _FormItemState extends State<FormItem> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    ViewText(
-                      viewLabel: 'Barang',
-                      viewValue: widget.editBarang['nama_barang'],
-                    ),
+                    itemData['referensi_id'] != null
+                        ? Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              ViewText(
+                                viewLabel: 'Barang',
+                                viewValue: widget.editBarang['nama_barang'],
+                              ),
+                              CustomTheme().vGap('xl'),
+                              ViewText(
+                                viewLabel: 'Satuan',
+                                viewValue: widget.editBarang['nama_satuan'],
+                              ),
+                              CustomTheme().vGap('xl'),
+                              FormInputNumber(
+                                formController: _qtyController,
+                                label: 'Qty Terima',
+                                required: true,
+                                fieldName: 'qty_terima',
+                                onChange: (value) => {
+                                  setState(
+                                    () {
+                                      if (value <=
+                                          widget.editBarang['qty_kirim']) {
+                                        itemData['qty_terima'] = value;
+
+                                        _qtyController.text = value.toString();
+                                      } else {
+                                        _qtyController.text =
+                                            itemData['qty_terima'].toString();
+                                      }
+                                    },
+                                  ),
+                                },
+                              ),
+                              CustomTheme().vGap('xl'),
+                              FormDropdown(
+                                label: 'Gudang',
+                                options: warehouseOption,
+                                onChange: (value) {
+                                  _selectGudang(value);
+                                },
+                                selectedValue: itemData['gudang_id'],
+                              )
+                            ],
+                          )
+                        : ViewText(
+                            viewLabel: 'Barang',
+                            viewValue: widget.editBarang['nama_barang'],
+                          ),
                     CustomTheme().vGap('xl'),
                     ViewText(
                       viewLabel: 'Satuan',
