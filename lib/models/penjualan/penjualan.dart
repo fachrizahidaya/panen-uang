@@ -205,8 +205,7 @@ class PenjualanService extends ChangeNotifier {
     }
   }
 
-  Future<void> updatePenjualan(int? id, Penjualan updatedPenjualan,
-      ValueNotifier<bool> isLoading) async {
+  Future<void> updatePenjualan(int? id, formData) async {
     if (id == null) {
       throw Exception('Attempt error');
     }
@@ -221,7 +220,7 @@ class PenjualanService extends ChangeNotifier {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json',
         },
-        body: jsonEncode(updatedPenjualan.toJson()),
+        body: jsonEncode(formData),
       );
 
       if (response.statusCode == 200) {

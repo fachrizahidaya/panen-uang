@@ -238,8 +238,10 @@ class _FormItemState extends State<FormItem> {
                     FormSelect(
                       label: 'Barang',
                       onTap: () => _selectBarang(),
-                      selectedLabel: dataBarang['nama_barang'],
-                      selectedValue: dataBarang['barang_id'],
+                      selectedLabel: dataBarang['nama_barang'] ??
+                          dataBarang['barang']['nama'],
+                      selectedValue:
+                          dataBarang['barang_id'] ?? dataBarang['barang']['id'],
                       required: true,
                     ),
                     CustomTheme().vGap('xl'),
@@ -249,9 +251,11 @@ class _FormItemState extends State<FormItem> {
                       onChange: (value) {
                         setState(() {
                           dataBarang['satuan_id'] = value;
+                          dataBarang['satuan']['id'] = value;
                         });
                       },
-                      selectedValue: dataBarang['satuan_id'],
+                      selectedValue:
+                          dataBarang['satuan_id'] ?? dataBarang['satuan']['id'],
                       req: true,
                     ),
                     CustomTheme().vGap('xl'),

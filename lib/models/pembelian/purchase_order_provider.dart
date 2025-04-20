@@ -222,8 +222,7 @@ class PurchaseOrderProviderService extends ChangeNotifier {
     }
   }
 
-  Future<void> updatePurchase(int? id, PurchaseOrderProvider updatedPurchase,
-      ValueNotifier<bool> isLoading) async {
+  Future<void> updatePurchase(int id, formData) async {
     if (id == null) {
       throw Exception('Attempt error');
     }
@@ -238,7 +237,7 @@ class PurchaseOrderProviderService extends ChangeNotifier {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json',
         },
-        body: jsonEncode(updatedPurchase.toJson()),
+        body: jsonEncode(formData),
       );
 
       if (response.statusCode == 200) {

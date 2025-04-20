@@ -131,7 +131,8 @@ class _TabFormBarangState extends State<TabFormBarang> {
                                 ),
                                 CustomTheme().vGap('md'),
                                 Text(
-                                  data[index]['nama_gudang'],
+                                  data[index]['nama_gudang'] ??
+                                      data[index]['gudang']['nama'],
                                 ),
                                 const SizedBox(height: 16),
                                 Align(

@@ -10,6 +10,7 @@ import 'package:panen_uang_app/providers/user_provider.dart';
 import 'package:panen_uang_app/screens/distribusi-kopasgat/request-item/detail/tab_history.dart';
 import 'package:panen_uang_app/screens/distribusi-kopasgat/request-item/detail/tab_information.dart';
 import 'package:panen_uang_app/screens/distribusi-kopasgat/request-item/detail/tab_item_list.dart';
+import 'package:panen_uang_app/screens/distribusi-kopasgat/request-item/form/create_request_item.dart';
 import 'package:provider/provider.dart';
 
 class RequestItemKopasgatDetailScreen extends StatefulWidget {
@@ -32,6 +33,7 @@ class _RequestItemKopasgatDetailScreenState
   final RoleService _roleService = RoleService();
   final RoleCheck _roleCheck = RoleCheck();
   bool _canDelete = false;
+  bool _canUpdate = false;
 
   Future<void> _initializeRoles() async {
     try {
@@ -40,6 +42,7 @@ class _RequestItemKopasgatDetailScreenState
 
       setState(() {
         _canDelete = _roleCheck.checkRole("Permintaan Barang", "delete");
+        _canUpdate = _roleCheck.checkRole("Permintaan Barang", "update");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');
@@ -147,7 +150,7 @@ class _RequestItemKopasgatDetailScreenState
                       // Handle the selected value from the dropdown
                       if (value == "Delete") {
                         _delete(data[0]['id']);
-                      } else {
+                      } else if (value == 'Print') {
                         try {
                           showDialog(
                             context: context,
@@ -170,10 +173,28 @@ class _RequestItemKopasgatDetailScreenState
                                 ErrorPopup(message: e.toString()),
                           );
                         }
+                      } else {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => CreateRequestItemScreen(
+                              existingData: data[0], // pass the entire item
+                            ),
+                          ),
+                        ).then((updated) {
+                          if (updated == true) {
+                            _getDataView(); // refresh the detail view after update
+                          }
+                        });
                       }
                     },
                     itemBuilder: (BuildContext context) {
                       return [
+                        if (_canUpdate && data[0]['status'] == 'Diproses')
+                          const PopupMenuItem<String>(
+                            value: 'Edit',
+                            child: Text('Edit'),
+                          ),
                         if (_canDelete &&
                             data[0]['status'] == 'Diproses' &&
                             authUser?.role == 'Kopasgat')
