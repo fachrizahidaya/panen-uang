@@ -8,7 +8,16 @@ import 'package:provider/provider.dart';
 
 class FormPenjualan extends StatefulWidget {
   final List<dynamic> arrPenjualan;
-  const FormPenjualan({super.key, required this.arrPenjualan});
+  // ignore: prefer_typing_uninitialized_variables
+  final onHandleChangeInput;
+  // ignore: prefer_typing_uninitialized_variables
+  final hitungTotal;
+
+  const FormPenjualan(
+      {super.key,
+      required this.arrPenjualan,
+      this.onHandleChangeInput,
+      this.hitungTotal});
 
   @override
   State<FormPenjualan> createState() => _FormPenjualanState();
@@ -85,8 +94,9 @@ class _FormPenjualanState extends State<FormPenjualan> {
       var selectedPenjualan = listPenjualanOpen.firstWhere(
         (item) => item['is_checked'] == true,
       );
-
       Navigator.pop(context, selectedPenjualan);
+      widget.onHandleChangeInput('total', selectedPenjualan['total']);
+      widget.hitungTotal();
     }
   }
 

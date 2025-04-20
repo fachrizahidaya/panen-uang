@@ -19,6 +19,8 @@ class _CreateReceiveItemTransferScreenState
     extends State<CreateReceiveItemTransferScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey();
 
+  final List<dynamic> _arrItem = [];
+
   final Map<String, dynamic> _formData = {
     'tanggal': DateFormat('yyyy-MM-dd').format(DateTime.now()),
     'catatan': '',
@@ -36,9 +38,10 @@ class _CreateReceiveItemTransferScreenState
 
   Future<void> _submit() async {
     try {
-      if (_formData.isNotEmpty) {
+      if (_arrItem.isNotEmpty) {
         if (_formKey.currentState!.validate()) {
           _formKey.currentState?.save();
+          _formData['barang'] = _arrItem;
 
           await Provider.of<ReceiveItemTransferProviderService>(context,
                   listen: false)
@@ -118,6 +121,8 @@ class _CreateReceiveItemTransferScreenState
                         onHandleChangeInput: onHandleChangeInput),
                     TabItem(
                       formData: _formData,
+                      arrItem: _arrItem,
+                      onHandleChangeInput: onHandleChangeInput,
                     ),
                   ],
                 ),

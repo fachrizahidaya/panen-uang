@@ -24,6 +24,8 @@ class _CreateRequestItemScreenState extends State<CreateRequestItemScreen> {
     'alamat_pengiriman': '',
     'notes': '',
     'barang': [],
+    'kurir_id': null,
+    'kopasgat_id': null,
   };
 
   void onHandleChangeInput(fieldName, value) {
@@ -113,7 +115,10 @@ class _CreateRequestItemScreenState extends State<CreateRequestItemScreen> {
                 formData: _formData,
                 onHandleChangeInput: onHandleChangeInput,
               ),
-              TabItem(arrItem: _arrItem),
+              TabItem(
+                arrItem: _arrItem,
+                formData: _formData,
+              ),
             ],
           ),
         ),

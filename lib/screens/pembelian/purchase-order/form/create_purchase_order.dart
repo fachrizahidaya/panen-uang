@@ -88,9 +88,9 @@ class _CreatePurchaseOrderScreenState extends State<CreatePurchaseOrderScreen> {
         total += item['total'];
       }
 
-      _formData['subtotal'] += subtotal;
-      _formData['diskon'] += diskon;
-      _formData['total'] += total;
+      _formData['subtotal'] = subtotal;
+      _formData['diskon'] = diskon;
+      _formData['total'] = total;
     });
   }
 
@@ -145,6 +145,7 @@ class _CreatePurchaseOrderScreenState extends State<CreatePurchaseOrderScreen> {
                       arrItem: _arrItem,
                       formData: _formData,
                       hitungTotal: hitungTotal,
+                      onHandleChangeInput: onHandleChangeInput,
                     ),
                   ],
                 ),

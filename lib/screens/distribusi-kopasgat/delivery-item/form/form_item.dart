@@ -15,6 +15,7 @@ class FormItem extends StatefulWidget {
   final formData;
   // ignore: prefer_typing_uninitialized_variables
   final editBarang;
+
   const FormItem({super.key, this.formData, this.editBarang});
 
   @override
@@ -141,10 +142,7 @@ class _FormItemState extends State<FormItem> {
   @override
   void initState() {
     super.initState();
-    _fetchItemOption();
-    _getGudangTujuanOption();
-    _getGudangSumberOption();
-    _fetchStokGudangOption();
+    _initializeForm();
 
     if (widget.editBarang != null) {
       setState(() {
@@ -152,6 +150,23 @@ class _FormItemState extends State<FormItem> {
         _fetchFilterItem(itemData['barang_id'].toString());
         _qtyController.text = itemData['qty'].toString();
       });
+    }
+  }
+
+  Future<void> _initializeForm() async {
+    await _fetchItemOption();
+    await _getGudangSumberOption();
+    await _getGudangTujuanOption();
+
+    if (widget.editBarang != null) {
+      itemData = widget.editBarang;
+      _qtyController.text = itemData['qty_permintaan'].toString();
+      _qtyKirimController.text = itemData['qty_kirim'].toString();
+      await _fetchFilterItem(itemData['barang_id'].toString());
+      await _fetchStokGudangOption();
+      setState(() {});
+    } else {
+      await _fetchStokGudangOption();
     }
   }
 
@@ -293,9 +308,9 @@ class _FormItemState extends State<FormItem> {
                                   _selectGudangSumber(value);
                                   _fetchStokGudangOption();
                                 },
-                                selectedValue: null
-                                // itemData['gudang_sumber_id']
-                                ,
+                                selectedValue:
+                                    // null
+                                    itemData['gudang_sumber_id'],
                                 req: true,
                               ),
                               CustomTheme().vGap('xl'),
@@ -376,7 +391,9 @@ class _FormItemState extends State<FormItem> {
                       onChange: (value) {
                         _selectGudangTujuan(value);
                       },
-                      selectedValue: itemData['gudang_tujuan_id'],
+                      selectedValue:
+                          // null
+                          itemData['gudang_tujuan_id'],
                       req: true,
                     ),
                   ],

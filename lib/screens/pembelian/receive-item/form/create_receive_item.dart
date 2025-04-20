@@ -61,7 +61,8 @@ class _CreateReceiveItemScreenState extends State<CreateReceiveItemScreen> {
         // ignore: use_build_context_synchronously
         Navigator.pop(context, true);
       }
-      // } else {
+      // }
+      // else {
       //   showDialog(
       //     context: context,
       //     builder: (context) {

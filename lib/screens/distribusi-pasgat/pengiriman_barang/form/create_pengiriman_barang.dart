@@ -67,35 +67,27 @@ class _CreatePengirimanBarangPasgatScreenState
 
   Future<void> _submit() async {
     try {
-      if (_formKey.currentState!.validate()) {
-        _formKey.currentState?.save();
-        if (_arrBarang.isNotEmpty) {
-          final filtered = _arrBarang
-              .where((element) => element['gudang_sumber_id'] == null);
+      // if (_formKey.currentState!.validate()) {
+      _formKey.currentState?.save();
+      if (_arrBarang.isNotEmpty) {
+        final filtered =
+            _arrBarang.where((element) => element['gudang_sumber_id'] == null);
 
-          if (filtered.isEmpty) {
-            _formData['barang'] = _arrBarang;
+        if (filtered.isEmpty) {
+          _formData['barang'] = _arrBarang;
 
-            await Provider.of<DistribusiPasgatProvider>(context, listen: false)
-                .create('/pengiriman-barang-pasgat', _formData);
+          await Provider.of<DistribusiPasgatProvider>(context, listen: false)
+              .create('/pengiriman-barang-pasgat', _formData);
 
-            // ignore: use_build_context_synchronously
-            Navigator.pop(context, true);
-          } else {
-            showDialog(
-              context: context,
-              builder: (context) {
-                return const ErrorPopup(
-                    message:
-                        "Gudang sumber pada barang harus dipilih terlebih dahulu!");
-              },
-            );
-          }
+          // ignore: use_build_context_synchronously
+          Navigator.pop(context, true);
         } else {
           showDialog(
             context: context,
             builder: (context) {
-              return const ErrorPopup(message: "Barang wajib diisi!");
+              return const ErrorPopup(
+                  message:
+                      "Gudang sumber pada barang harus dipilih terlebih dahulu!");
             },
           );
         }
@@ -103,10 +95,19 @@ class _CreatePengirimanBarangPasgatScreenState
         showDialog(
           context: context,
           builder: (context) {
-            return const ErrorPopup(message: "Form belum lengkap!");
+            return const ErrorPopup(message: "Barang wajib diisi!");
           },
         );
       }
+      // }
+      // else {
+      //   showDialog(
+      //     context: context,
+      //     builder: (context) {
+      //       return const ErrorPopup(message: "Form belum lengkap!");
+      //     },
+      //   );
+      // }
     } catch (e) {
       // ignore: use_build_context_synchronously
       Navigator.pop(context);

@@ -32,17 +32,19 @@ class _FormItemState extends State<FormItem> {
   late int stokTersedia = 0;
 
   Map<String, dynamic> dataBarang = {
-    'barang': {'id': '', 'nama': ''},
-    'barang_id': '',
-    'pesanan_pembelian_id': '',
+    'barang': {'id': null, 'nama': ''},
+    'barang_id': null,
+    'pesanan_pembelian_id': null,
+    'pesanan_pembelian_barang_id': null,
+    'pesanan_pembelian': '',
     'nama_barang': '',
     'qty_pesanan': 0,
     'qty_terima': 0,
-    'satuan': {'id': '', 'nama': ''},
-    'satuan_id': '',
+    'satuan': {'id': null, 'nama': ''},
+    'satuan_id': null,
     'nama_satuan': '',
-    'gudang': {'id': '', 'nama': ''},
-    'gudang_id': '',
+    'gudang': {'id': null, 'nama': ''},
+    'gudang_id': null,
     'nama_gudang': '',
   };
 
@@ -89,15 +91,26 @@ class _FormItemState extends State<FormItem> {
   @override
   void initState() {
     super.initState();
-    _fetchBarangOption();
-    _fetchGudangOption();
+    _initializeForm();
 
     if (widget.editBarang != null) {
       setState(() {
         dataBarang = widget.editBarang;
         _fetchFilterBarang(dataBarang['barang_id'].toString());
-        _qtyController.text = dataBarang['qty'].toString();
+        _qtyController.text = dataBarang['qty_terima'].toString();
       });
+    }
+  }
+
+  Future<void> _initializeForm() async {
+    await _fetchBarangOption();
+    await _fetchGudangOption();
+
+    if (widget.editBarang != null) {
+      dataBarang = widget.editBarang;
+      _qtyController.text = dataBarang['qty_terima'].toString();
+      await _fetchFilterBarang(dataBarang['barang_id'].toString());
+      setState(() {});
     }
   }
 
@@ -116,7 +129,7 @@ class _FormItemState extends State<FormItem> {
         return SelectDialog(
             label: 'Barang',
             options: barangOption,
-            selected: dataBarang['barang']['id'].toString(),
+            selected: dataBarang['barang_id'].toString(),
             handleChangeValue: (e) {
               setState(() {
                 dataBarang['barang_id'] = e['value'].toString();
@@ -145,7 +158,7 @@ class _FormItemState extends State<FormItem> {
         return SelectDialog(
             label: 'Satuan',
             options: satuanBarangOption,
-            selected: dataBarang['satuan']['id'].toString(),
+            selected: dataBarang['satuan_id'].toString(),
             handleChangeValue: (e) {
               setState(() {
                 dataBarang['satuan_id'] = e['value'].toString();
@@ -189,6 +202,7 @@ class _FormItemState extends State<FormItem> {
   Future<void> _submit() async {
     if (_formBarangKey.currentState!.validate()) {
       _formBarangKey.currentState?.save();
+      dataBarang['qty_terima'] = int.tryParse(_qtyController.text) ?? 0;
       Navigator.pop(context, dataBarang);
     }
   }
@@ -248,44 +262,115 @@ class _FormItemState extends State<FormItem> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    FormSelect(
-                      label: 'Barang',
-                      onTap: () => _selectBarang(),
-                      selectedLabel: dataBarang['nama_barang'],
-                      selectedValue: dataBarang['barang_id'],
-                      required: true,
-                    ),
-                    CustomTheme().vGap('xl'),
-                    FormSelect(
-                      label: 'Satuan',
-                      onTap: () => _selectSatuan(),
-                      selectedLabel: dataBarang['satuan']['nama'],
-                      selectedValue: dataBarang['satuan']['id'],
-                      required: true,
-                    ),
-                    CustomTheme().vGap('xl'),
-                    FormInputNumber(
-                      formController: _qtyController,
-                      label: 'Qty Terima',
-                      required: true,
-                      fieldName: 'qty_terima',
-                      onChange: (value) => {
-                        setState(
-                          () {
-                            dataBarang['qty_terima'] = value;
-                            dataBarang['qty_pesanan'] = value;
-                          },
-                        ),
-                      },
-                    ),
-                    CustomTheme().vGap('xl'),
-                    FormSelect(
-                      label: 'Gudang',
-                      onTap: () => _selectGudang(),
-                      selectedLabel: dataBarang['gudang']['nama'],
-                      selectedValue: dataBarang['gudang']['id'],
-                      required: true,
-                    ),
+                    dataBarang['pesanan_pembelian_id'] != null
+                        ? Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              FormSelect(
+                                label: 'Barang',
+                                onTap: () => _selectBarang(),
+                                selectedLabel:
+                                    dataBarang['nama_barang'].toString(),
+                                selectedValue:
+                                    dataBarang['barang_id'].toString(),
+                                required: true,
+                              ),
+                              CustomTheme().vGap('xl'),
+                              FormSelect(
+                                label: 'Satuan',
+                                onTap: () => _selectSatuan(),
+                                selectedLabel:
+                                    dataBarang['nama_satuan'].toString(),
+                                selectedValue:
+                                    dataBarang['satuan_id'].toString(),
+                                required: true,
+                              ),
+                              CustomTheme().vGap('xl'),
+                              FormInputNumber(
+                                formController: _qtyController,
+                                label: 'Qty Terima',
+                                required: true,
+                                fieldName: 'qty_terima',
+                                onChange: (value) => {
+                                  setState(
+                                    () {
+                                      if (value <=
+                                          widget.editBarang['qty_pesanan']) {
+                                        dataBarang['qty_terima'] = value;
+
+                                        _qtyController.text = value.toString();
+                                      } else {
+                                        _qtyController.text =
+                                            dataBarang['qty_terima'].toString();
+                                      }
+                                    },
+                                  ),
+                                },
+                              ),
+                              CustomTheme().vGap('xl'),
+                              FormSelect(
+                                label: 'Gudang',
+                                onTap: () => _selectGudang(),
+                                selectedLabel:
+                                    dataBarang['nama_gudang'].toString(),
+                                selectedValue:
+                                    dataBarang['gudang_id'].toString(),
+                                required: true,
+                              ),
+                            ],
+                          )
+                        : Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              FormSelect(
+                                label: 'Barang',
+                                onTap: () => _selectBarang(),
+                                selectedLabel:
+                                    dataBarang['nama_barang'].toString(),
+                                selectedValue:
+                                    dataBarang['barang_id'].toString(),
+                                required: true,
+                              ),
+                              CustomTheme().vGap('xl'),
+                              FormSelect(
+                                label: 'Satuan',
+                                onTap: () => _selectSatuan(),
+                                selectedLabel:
+                                    dataBarang['nama_satuan'].toString(),
+                                selectedValue:
+                                    dataBarang['satuan_id'].toString(),
+                                required: true,
+                              ),
+                              CustomTheme().vGap('xl'),
+                              FormInputNumber(
+                                formController: _qtyController,
+                                label: 'Qty Terima',
+                                required: true,
+                                fieldName: 'qty_terima',
+                                onChange: (value) => {
+                                  setState(
+                                    () {
+                                      _qtyController.text = value.toString();
+                                      dataBarang['qty_terima'] = value;
+                                      dataBarang['qty_pesanan'] = value;
+                                    },
+                                  ),
+                                },
+                              ),
+                              CustomTheme().vGap('xl'),
+                              FormSelect(
+                                label: 'Gudang',
+                                onTap: () => _selectGudang(),
+                                selectedLabel:
+                                    dataBarang['nama_gudang'].toString(),
+                                selectedValue:
+                                    dataBarang['gudang_id'].toString(),
+                                required: true,
+                              ),
+                            ],
+                          )
                   ],
                 ),
               ),

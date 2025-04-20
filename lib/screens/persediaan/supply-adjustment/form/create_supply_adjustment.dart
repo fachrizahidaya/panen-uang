@@ -119,6 +119,8 @@ class _CreateSupplyAdjustmentScreenState
                         onHandleChangeInput: onHandleChangeInput),
                     TabItem(
                       arrItem: _arrItem,
+                      formData: _formData,
+                      onHandleChangeInput: onHandleChangeInput,
                     ),
                   ],
                 ),

@@ -10,6 +10,8 @@ class TabItem extends StatefulWidget {
   final List<dynamic> arrItem;
   // ignore: prefer_typing_uninitialized_variables
   final formData;
+  final Function hitungTotal;
+
   // ignore: prefer_typing_uninitialized_variables
   final onHandleChangeInput;
 
@@ -17,7 +19,8 @@ class TabItem extends StatefulWidget {
       {super.key,
       required this.arrItem,
       required this.formData,
-      this.onHandleChangeInput});
+      this.onHandleChangeInput,
+      required this.hitungTotal});
 
   @override
   State<TabItem> createState() => _TabItemState();
@@ -63,6 +66,11 @@ class _TabItemState extends State<TabItem> {
   }
 
   Future<void> _getFakturSelected(fakturId) async {
+    final id = int.tryParse(fakturId.toString());
+
+    if (id != null && arrSelected.contains(id)) {
+      return;
+    }
     await Provider.of<PurchaseInvoiceProviderService>(context, listen: false)
         .getDataView(fakturId);
     final result =
@@ -76,8 +84,8 @@ class _TabItemState extends State<TabItem> {
           'nomor': fakturSelected['nomor'],
           'faktur_pembelian_id': fakturSelected['id'],
           'id': fakturSelected['id'],
-          'jumlah_terutang': fakturSelected['terutang'],
-          'jumlah_pembayaran': fakturSelected['dibayar'],
+          'jumlah_terutang': fakturSelected['total'],
+          'jumlah_pembayaran': fakturSelected['total'],
           'diskon': fakturSelected['diskon'],
           'total_pembayaran': fakturSelected['total'],
           'tanggal': fakturSelected['tanggal'],
@@ -86,18 +94,17 @@ class _TabItemState extends State<TabItem> {
         widget.onHandleChangeInput('faktur', listFakturPending);
 
         widget.onHandleChangeInput(
-            'jumlah_pembayaran', fakturSelected['terutang']);
-        widget.onHandleChangeInput(
-            'faktur_dibayar', fakturSelected['terutang']);
+            'jumlah_pembayaran', fakturSelected['total']);
+        widget.onHandleChangeInput('faktur_dibayar', fakturSelected['total']);
         widget.onHandleChangeInput('diskon', fakturSelected['diskon']);
       } else {
-        fakturSelected = [] as Map;
+        fakturSelected = {};
         listFakturPending.add({
           'nomor': fakturSelected['nomor'],
           'faktur_pembelian_id': fakturSelected['id'],
           'id': fakturSelected['id'],
-          'jumlah_terutang': fakturSelected['terutang'],
-          'jumlah_pembayaran': fakturSelected['dibayar'],
+          'jumlah_terutang': fakturSelected['total'],
+          'jumlah_pembayaran': fakturSelected['total'],
           'diskon': fakturSelected['diskon'],
           'total_pembayaran': fakturSelected['total'],
           'tanggal': fakturSelected['tanggal'],
@@ -106,12 +113,12 @@ class _TabItemState extends State<TabItem> {
         widget.onHandleChangeInput('faktur', listFakturPending);
 
         widget.onHandleChangeInput(
-            'jumlah_pembayaran', fakturSelected['terutang']);
-        widget.onHandleChangeInput(
-            'faktur_dibayar', fakturSelected['terutang']);
+            'jumlah_pembayaran', fakturSelected['total']);
+        widget.onHandleChangeInput('faktur_dibayar', fakturSelected['total']);
         widget.onHandleChangeInput('diskon', fakturSelected['diskon']);
       }
     });
+    _addFakturSelected(fakturId);
   }
 
   Future<void> _getFakturPending(fakturId) async {
@@ -165,7 +172,7 @@ class _TabItemState extends State<TabItem> {
   }
 
   _editBarang(index) {
-    final editBarang = widget.arrItem[index];
+    final editBarang = widget.formData['faktur'][index];
 
     showModalBottomSheet(
       context: context,
@@ -178,7 +185,12 @@ class _TabItemState extends State<TabItem> {
       isDismissible: false,
       isScrollControlled: true,
       builder: (BuildContext context) {
-        return FormItem(formData: widget.formData, editBarang: editBarang);
+        return FormItem(
+          formData: widget.formData,
+          editBarang: editBarang,
+          onHandleChangeInput: widget.onHandleChangeInput,
+          hitungTotal: widget.hitungTotal,
+        );
       },
     ).then((value) => value != null
         ? setState(() {
@@ -208,6 +220,40 @@ class _TabItemState extends State<TabItem> {
         : null);
   }
 
+  void _deleteItem(int index) {
+    final deleteItem = widget.arrItem[index];
+    final referensiId = deleteItem['faktur_pembelian_id'];
+
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Hapus Item'),
+        content: const Text('Apakah Anda yakin ingin menghapus item ini?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            onPressed: () {
+              setState(() {
+                widget.arrItem.removeAt(index);
+
+                // Remove referensi_id from arrSelected if it exists
+                if (referensiId != null && arrSelected.contains(referensiId)) {
+                  arrSelected.remove(referensiId);
+                }
+              });
+
+              Navigator.pop(context);
+            },
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -232,7 +278,6 @@ class _TabItemState extends State<TabItem> {
                 _getFakturSelected(value);
               },
               selectedValue: null,
-              req: true,
             ),
           ),
           Expanded(
@@ -245,7 +290,7 @@ class _TabItemState extends State<TabItem> {
                     padding: const EdgeInsets.all(16),
                     itemBuilder: (context, index) {
                       return GestureDetector(
-                        // onTap: () => _editBarang(index),
+                        onTap: () => _editBarang(index),
                         child: Card(
                           child: Container(
                             padding: const EdgeInsets.all(12),
@@ -253,62 +298,92 @@ class _TabItemState extends State<TabItem> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                data[index]['no_referensi'] != null
-                                    ? Text(
-                                        data[index]['no_referensi'].toString(),
+                                GestureDetector(
+                                  onTap: () => _editBarang(index),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      data[index]['nomor'] != null
+                                          ? Text(
+                                              data[index]['nomor'].toString(),
+                                              style: TextStyle(
+                                                fontSize: CustomTheme()
+                                                    .fontSize('lg'),
+                                                fontWeight: CustomTheme()
+                                                    .fontWeight('semibold'),
+                                              ),
+                                            )
+                                          : SizedBox(),
+                                      Text(
+                                        data[index]['nomor'].toString(),
                                         style: TextStyle(
                                           fontSize:
                                               CustomTheme().fontSize('lg'),
                                           fontWeight: CustomTheme()
                                               .fontWeight('semibold'),
                                         ),
-                                      )
-                                    : SizedBox(),
-                                Text(
-                                  data[index]['nomor'].toString(),
-                                  style: TextStyle(
-                                    fontSize: CustomTheme().fontSize('lg'),
-                                    fontWeight:
-                                        CustomTheme().fontWeight('semibold'),
+                                      ),
+                                      CustomTheme().vGap('md'),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          const Text(
+                                            'Jumlah Bayar',
+                                          ),
+                                          Text(
+                                            Helper().currencyFormat(data[index]
+                                                    ['total_pembayaran'] ??
+                                                0),
+                                            style: TextStyle(
+                                              fontSize:
+                                                  CustomTheme().fontSize('lg'),
+                                              fontWeight: CustomTheme()
+                                                  .fontWeight('semibold'),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          const Text(
+                                            'Total Bayar',
+                                          ),
+                                          Text(
+                                            Helper().currencyFormat(data[index]
+                                                    ['total_pembayaran'] ??
+                                                0),
+                                            style: TextStyle(
+                                              fontSize:
+                                                  CustomTheme().fontSize('lg'),
+                                              fontWeight: CustomTheme()
+                                                  .fontWeight('semibold'),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 16),
+                                      // Bottom delete button
+                                      Align(
+                                        alignment: Alignment.centerRight,
+                                        child: ElevatedButton.icon(
+                                          style: ElevatedButton.styleFrom(
+                                            backgroundColor: Colors.red,
+                                            foregroundColor: Colors.white,
+                                          ),
+                                          onPressed: () => _deleteItem(index),
+                                          icon: const Icon(
+                                            Icons.delete,
+                                            color: Colors.white,
+                                          ),
+                                          label: const Text("Hapus"),
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ),
-                                CustomTheme().vGap('md'),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    const Text(
-                                      'Jumlah Bayar',
-                                    ),
-                                    Text(
-                                      Helper().currencyFormat(data[index]
-                                              ['jumlah_pembayaran'] ??
-                                          0),
-                                      style: TextStyle(
-                                        fontSize: CustomTheme().fontSize('lg'),
-                                        fontWeight: CustomTheme()
-                                            .fontWeight('semibold'),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    const Text(
-                                      'Total Bayar',
-                                    ),
-                                    Text(
-                                      Helper().currencyFormat(
-                                          data[index]['total_pembayaran'] ?? 0),
-                                      style: TextStyle(
-                                        fontSize: CustomTheme().fontSize('lg'),
-                                        fontWeight: CustomTheme()
-                                            .fontWeight('semibold'),
-                                      ),
-                                    ),
-                                  ],
                                 ),
                               ],
                             ),

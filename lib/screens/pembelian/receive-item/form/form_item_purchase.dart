@@ -44,8 +44,8 @@ class _FormItemPurchaseState extends State<FormItemPurchase> {
               (open) => open['pesanan_pembelian_id'] == item['id'],
             );
 
-            bool exists = widget.arrPesanan
-                .any((open) => open['referensi_detail_id'] == item['id']);
+            bool exists = widget.arrPesanan.any(
+                (open) => open['pesanan_pembelian_barang_id'] == item['id']);
 
             if (!exists) {
               listPesananPending.add({
@@ -168,7 +168,7 @@ class _FormItemPurchaseState extends State<FormItemPurchase> {
                     shrinkWrap: true,
                     children: listPesananPending
                         .fold<Map<String, List<dynamic>>>({}, (map, item) {
-                          final key = item['referensi_id'].toString();
+                          final key = item['pesanan_pembelian_id'].toString();
                           map[key] = [...(map[key] ?? []), item];
                           return map;
                         })
@@ -191,7 +191,8 @@ class _FormItemPurchaseState extends State<FormItemPurchase> {
                                             CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            groupItems.first['no_referensi'],
+                                            groupItems
+                                                .first['pesanan_pembelian'],
                                             style: TextStyle(
                                               fontSize:
                                                   CustomTheme().fontSize('lg'),
@@ -200,7 +201,7 @@ class _FormItemPurchaseState extends State<FormItemPurchase> {
                                           ),
                                           ...groupItems.map((item) {
                                             return Text(
-                                              "${item['nama_barang']} - ${item['qty_permintaan']} ${item['nama_satuan']}",
+                                              "${item['nama_barang']} - ${item['qty_pesanan']} ${item['nama_satuan']}",
                                               style: TextStyle(
                                                   fontSize: CustomTheme()
                                                       .fontSize('sm')),
@@ -228,7 +229,7 @@ class _FormItemPurchaseState extends State<FormItemPurchase> {
                         })
                         .toList(),
                   )
-                  // ListView.separated(
+                  //     ListView.separated(
                   //   shrinkWrap: true,
                   //   itemCount: listPesananPending.length,
                   //   itemBuilder: (context, index) {

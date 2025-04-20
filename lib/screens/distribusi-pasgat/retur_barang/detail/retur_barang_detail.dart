@@ -136,18 +136,46 @@ class _ReturBarangPasgatDetailScreenState
                 ? PopupMenuButton<String>(
                     color: Colors.white,
                     menuPadding: const EdgeInsets.all(0),
-                    onSelected: (String value) {
+                    onSelected: (String value) async {
+                      final provider = Provider.of<DistribusiPasgatProvider>(
+                          context,
+                          listen: false);
+                      final id = data[0]['id'];
                       // Handle the selected value from the dropdown
                       if (value == "Delete") {
                         _delete(data[0]['id']);
+                      } else {
+                        try {
+                          showDialog(
+                            context: context,
+                            barrierDismissible: false,
+                            builder: (context) => const ProcessPopup(),
+                          );
+
+                          await provider.downloadAndPrintPdf(
+                              '/retur-barang-pasgat', id);
+
+                          // ignore: use_build_context_synchronously
+                          Navigator.pop(context); // close ProcessPopup
+                        } catch (e) {
+                          // ignore: use_build_context_synchronously
+                          Navigator.pop(context); // close ProcessPopup
+                          // ignore: use_build_context_synchronously
+                          showDialog(
+                            context: context,
+                            builder: (context) =>
+                                ErrorPopup(message: e.toString()),
+                          );
+                        }
                       }
                     },
                     itemBuilder: (BuildContext context) {
                       return [
-                        const PopupMenuItem<String>(
-                          value: 'Delete',
-                          child: Text('Delete'),
-                        ),
+                        if (_canDelete && data[0]['closed'] == 0)
+                          const PopupMenuItem<String>(
+                            value: 'Delete',
+                            child: Text('Delete'),
+                          ),
                       ];
                     },
                     icon: const Icon(

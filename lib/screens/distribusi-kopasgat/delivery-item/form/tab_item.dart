@@ -57,6 +57,11 @@ class _TabItemState extends State<TabItem> {
   }
 
   Future<void> _getPermintaanPending(requestId) async {
+    final id = int.tryParse(requestId.toString());
+
+    if (id != null && arrSelected.contains(id)) {
+      return;
+    }
     showModalBottomSheet(
       context: context,
       shape: const RoundedRectangleBorder(
@@ -125,6 +130,39 @@ class _TabItemState extends State<TabItem> {
         : null);
   }
 
+  void _deleteItem(int index) {
+    final deleteItem = widget.arrItem[index];
+    final referensiId = deleteItem['referensi_id'];
+
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Hapus Item'),
+        content: const Text('Apakah Anda yakin ingin menghapus item ini?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            onPressed: () {
+              setState(() {
+                widget.arrItem.removeAt(index);
+
+                // Remove referensi_id from arrSelected if it exists
+                if (referensiId != null && arrSelected.contains(referensiId)) {
+                  arrSelected.remove(referensiId);
+                }
+              });
+              Navigator.pop(context);
+            },
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -148,7 +186,7 @@ class _TabItemState extends State<TabItem> {
                 _getPermintaanPending(value);
               },
               selectedValue: null,
-              req: true,
+              req: false,
             ),
           ),
           Expanded(
@@ -161,73 +199,163 @@ class _TabItemState extends State<TabItem> {
                     padding: const EdgeInsets.all(16),
                     itemBuilder: (context, index) {
                       return GestureDetector(
-                        onTap: () => _editItem(index),
-                        child: Card(
-                          child: Container(
-                            padding: const EdgeInsets.all(12),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                data[index]['no_referensi'] != null
-                                    ? Text(
-                                        data[index]['no_referensi'].toString(),
-                                        style: TextStyle(
-                                          fontSize:
-                                              CustomTheme().fontSize('lg'),
-                                          fontWeight: CustomTheme()
-                                              .fontWeight('semibold'),
+                          onTap: () => _editItem(index),
+                          child: Card(
+                            child: Padding(
+                              padding: const EdgeInsets.all(12),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  // Tap to edit area
+                                  GestureDetector(
+                                    onTap: () => _editItem(index),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        if (data[index]['no_referensi'] != null)
+                                          Text(
+                                            data[index]['no_referensi']
+                                                .toString(),
+                                            style: TextStyle(
+                                              fontSize:
+                                                  CustomTheme().fontSize('lg'),
+                                              fontWeight: CustomTheme()
+                                                  .fontWeight('semibold'),
+                                            ),
+                                          ),
+                                        Text(
+                                          data[index]['nama_barang'].toString(),
+                                          style: TextStyle(
+                                            fontSize:
+                                                CustomTheme().fontSize('lg'),
+                                            fontWeight: CustomTheme()
+                                                .fontWeight('semibold'),
+                                          ),
                                         ),
-                                      )
-                                    : SizedBox(),
-                                Text(
-                                  data[index]['nama_barang'].toString(),
-                                  style: TextStyle(
-                                    fontSize: CustomTheme().fontSize('lg'),
-                                    fontWeight:
-                                        CustomTheme().fontWeight('semibold'),
+                                        CustomTheme().vGap('md'),
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            const Text('Qty Kirim'),
+                                            Text(
+                                                '${data[index]['qty_kirim']} Pcs'),
+                                          ],
+                                        ),
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            const Text('Gd. Sumber'),
+                                            Text(data[index]
+                                                    ['nama_gudang_sumber'] ??
+                                                ''),
+                                          ],
+                                        ),
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            const Text('Gd. Tujuan'),
+                                            Text(data[index]
+                                                    ['nama_gudang_tujuan'] ??
+                                                ''),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                                CustomTheme().vGap('md'),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    const Text(
-                                      'Qty Kirim',
+
+                                  const SizedBox(height: 16),
+
+                                  // Bottom delete button
+                                  Align(
+                                    alignment: Alignment.centerRight,
+                                    child: ElevatedButton.icon(
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: Colors.red,
+                                        foregroundColor: Colors.white,
+                                      ),
+                                      onPressed: () => _deleteItem(index),
+                                      icon: const Icon(
+                                        Icons.delete,
+                                        color: Colors.white,
+                                      ),
+                                      label: const Text("Hapus"),
                                     ),
-                                    Text(
-                                      '${data[index]['qty_kirim']} Pcs',
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    const Text(
-                                      'Gd. Sumber',
-                                    ),
-                                    Text(data[index]['nama_gudang_sumber'] ??
-                                        ''),
-                                  ],
-                                ),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    const Text(
-                                      'Gd. Tujuan',
-                                    ),
-                                    Text(data[index]['nama_gudang_tujuan'] ??
-                                        ''),
-                                  ],
-                                ),
-                              ],
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                        ),
-                      );
+                          )
+
+                          // Card(
+                          //   child: Container(
+                          //     padding: const EdgeInsets.all(12),
+                          //     child: Column(
+                          //       mainAxisAlignment: MainAxisAlignment.start,
+                          //       crossAxisAlignment: CrossAxisAlignment.start,
+                          //       children: [
+                          //         data[index]['no_referensi'] != null
+                          //             ? Text(
+                          //                 data[index]['no_referensi'].toString(),
+                          //                 style: TextStyle(
+                          //                   fontSize:
+                          //                       CustomTheme().fontSize('lg'),
+                          //                   fontWeight: CustomTheme()
+                          //                       .fontWeight('semibold'),
+                          //                 ),
+                          //               )
+                          //             : SizedBox(),
+                          //         Text(
+                          //           data[index]['nama_barang'].toString(),
+                          //           style: TextStyle(
+                          //             fontSize: CustomTheme().fontSize('lg'),
+                          //             fontWeight:
+                          //                 CustomTheme().fontWeight('semibold'),
+                          //           ),
+                          //         ),
+                          //         CustomTheme().vGap('md'),
+                          //         Row(
+                          //           mainAxisAlignment:
+                          //               MainAxisAlignment.spaceBetween,
+                          //           children: [
+                          //             const Text(
+                          //               'Qty Kirim',
+                          //             ),
+                          //             Text(
+                          //               '${data[index]['qty_kirim']} Pcs',
+                          //             ),
+                          //           ],
+                          //         ),
+                          //         Row(
+                          //           mainAxisAlignment:
+                          //               MainAxisAlignment.spaceBetween,
+                          //           children: [
+                          //             const Text(
+                          //               'Gd. Sumber',
+                          //             ),
+                          //             Text(data[index]['nama_gudang_sumber'] ??
+                          //                 ''),
+                          //           ],
+                          //         ),
+                          //         Row(
+                          //           mainAxisAlignment:
+                          //               MainAxisAlignment.spaceBetween,
+                          //           children: [
+                          //             const Text(
+                          //               'Gd. Tujuan',
+                          //             ),
+                          //             Text(data[index]['nama_gudang_tujuan'] ??
+                          //                 ''),
+                          //           ],
+                          //         ),
+                          //       ],
+                          //     ),
+                          //   ),
+                          // ),
+                          );
                     },
                     separatorBuilder: (BuildContext context, int index) {
                       return CustomTheme().vGap('xl');

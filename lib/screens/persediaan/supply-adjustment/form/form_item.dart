@@ -9,8 +9,18 @@ import 'package:panen_uang_app/models/persediaan/item.dart';
 import 'package:panen_uang_app/models/persediaan/warehouse.dart';
 
 class FormItem extends StatefulWidget {
+  // ignore: prefer_typing_uninitialized_variables
+  final formData;
+  // ignore: prefer_typing_uninitialized_variables
+  final editBarang;
+  // ignore: prefer_typing_uninitialized_variables
+  final onHandleChangeInput;
+
   const FormItem({
     super.key,
+    this.formData,
+    this.editBarang,
+    this.onHandleChangeInput,
   });
 
   @override
@@ -100,6 +110,14 @@ class _FormItemState extends State<FormItem> {
     super.initState();
     _fetchItemOption();
     _fetchWarehouseOption();
+
+    if (widget.editBarang != null) {
+      setState(() {
+        dataBarang = widget.editBarang;
+        _fetchFilterItem(dataBarang['barang_id'].toString());
+        _qtyController.text = dataBarang['qty'].toString();
+      });
+    }
   }
 
   _selectBarang() {

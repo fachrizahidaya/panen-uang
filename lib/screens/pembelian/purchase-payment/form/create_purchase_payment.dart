@@ -76,6 +76,24 @@ class _CreatePurchasePaymentScreenState
     }
   }
 
+  void hitungTotal() {
+    setState(() {
+      num subtotal = 0;
+      num diskon = 0;
+      num total = 0;
+
+      for (var item in _arrItem) {
+        subtotal += item['qty'] * item['harga_satuan'];
+        diskon += item['diskon'];
+        total += item['total'];
+      }
+
+      _formData['subtotal'] = subtotal;
+      _formData['diskon'] = diskon;
+      _formData['total'] = total;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
@@ -124,9 +142,11 @@ class _CreatePurchasePaymentScreenState
                         formData: _formData,
                         onHandleChangeInput: onHandleChangeInput),
                     TabItem(
-                        arrItem: _arrItem,
-                        formData: _formData,
-                        onHandleChangeInput: onHandleChangeInput),
+                      arrItem: _arrItem,
+                      formData: _formData,
+                      onHandleChangeInput: onHandleChangeInput,
+                      hitungTotal: hitungTotal,
+                    ),
                   ],
                 ),
               ),

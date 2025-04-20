@@ -138,10 +138,7 @@ class _FormBarangState extends State<FormBarang> {
   @override
   void initState() {
     super.initState();
-    _fetchBarangOption();
-    _getGudangSumberOption();
-    _getGudangTujuanOption();
-    _fetchStokGudangOption();
+    _initializeForm();
 
     if (widget.editBarang != null) {
       setState(() {
@@ -149,6 +146,23 @@ class _FormBarangState extends State<FormBarang> {
         _fetchFilterBarang(dataBarang['barang_id'].toString());
         _qtyController.text = dataBarang['qty'].toString();
       });
+    }
+  }
+
+  Future<void> _initializeForm() async {
+    await _fetchBarangOption();
+    await _getGudangSumberOption();
+    await _getGudangTujuanOption();
+
+    if (widget.editBarang != null) {
+      dataBarang = widget.editBarang;
+      _qtyController.text = dataBarang['qty_permintaan'].toString();
+      _qtyKirimController.text = dataBarang['qty_kirim'].toString();
+      await _fetchFilterBarang(dataBarang['barang_id'].toString());
+      await _fetchStokGudangOption();
+      setState(() {});
+    } else {
+      await _fetchStokGudangOption();
     }
   }
 
@@ -291,9 +305,9 @@ class _FormBarangState extends State<FormBarang> {
                                   _selectGudangSumber(value);
                                   _fetchStokGudangOption();
                                 },
-                                selectedValue: null
-                                // dataBarang['gudang_sumber_id']
-                                ,
+                                selectedValue:
+                                    // null
+                                    dataBarang['gudang_sumber_id'],
                                 req: true,
                               ),
                               CustomTheme().vGap('xl'),

@@ -42,9 +42,6 @@ class _FormItemState extends State<FormItem> {
     'qty': '',
     'satuan_id': null,
     'nama_satuan': '',
-    // 'harga_satuan': 0,
-    // 'diskon': 0,
-    // 'total': 0,
     'gudang_id': null,
     'nama_gudang': '',
   };
@@ -150,7 +147,6 @@ class _FormItemState extends State<FormItem> {
                 _fetchFilterItem(e['value'].toString());
                 _discountController.text = '0';
               });
-              // _fetchStokGudangOption();
             });
       },
     );

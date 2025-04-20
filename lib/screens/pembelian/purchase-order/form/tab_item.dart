@@ -9,12 +9,15 @@ class TabItem extends StatefulWidget {
   // ignore: prefer_typing_uninitialized_variables
   final formData;
   final Function hitungTotal;
+  // ignore: prefer_typing_uninitialized_variables
+  final onHandleChangeInput;
 
   const TabItem(
       {super.key,
       required this.arrItem,
       required this.formData,
-      required this.hitungTotal});
+      required this.hitungTotal,
+      this.onHandleChangeInput});
 
   @override
   State<TabItem> createState() => _TabItemState();
@@ -37,6 +40,8 @@ class _TabItemState extends State<TabItem> {
       builder: (BuildContext context) {
         return FormItem(
           formData: widget.formData,
+          onHandleChangeInput: widget.onHandleChangeInput,
+          hitungTotal: widget.hitungTotal,
         );
       },
     ).then((value) => value != null
@@ -44,6 +49,60 @@ class _TabItemState extends State<TabItem> {
             widget.arrItem.add(value);
           })
         : null);
+  }
+
+  _editItem(index) {
+    final editItem = widget.arrItem[index];
+
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(16),
+        ),
+      ),
+      enableDrag: true,
+      isDismissible: false,
+      isScrollControlled: true,
+      builder: (BuildContext context) {
+        return FormItem(
+          formData: widget.formData,
+          editBarang: editItem,
+          onHandleChangeInput: widget.onHandleChangeInput,
+          hitungTotal: widget.hitungTotal,
+        );
+      },
+    ).then((value) => value != null
+        ? setState(() {
+            widget.arrItem[index] = value;
+          })
+        : null);
+  }
+
+  void _deleteItem(int index) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Hapus Item'),
+        content: const Text('Apakah Anda yakin ingin menghapus item ini?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            onPressed: () {
+              setState(() {
+                widget.arrItem.removeAt(index);
+              });
+              Navigator.pop(context);
+              widget.hitungTotal(); // 🔥 Trigger subtotal/diskon recalculation
+            },
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -64,45 +123,76 @@ class _TabItemState extends State<TabItem> {
               shrinkWrap: true,
               padding: const EdgeInsets.all(16),
               itemBuilder: (context, index) {
-                return Card(
-                  child: Container(
-                    padding: const EdgeInsets.all(12),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          data[index]['nama_barang'].toString(),
-                          style: TextStyle(
-                            fontSize: CustomTheme().fontSize('lg'),
-                            fontWeight: CustomTheme().fontWeight('semibold'),
-                          ),
-                        ),
-                        CustomTheme().vGap('md'),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                return GestureDetector(
+                    onTap: () => _editItem(index),
+                    child: Card(
+                      child: Container(
+                        padding: const EdgeInsets.all(12),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              "${data[index]['qty']} X ${Helper().numberFormat(data[index]['harga_satuan'])}",
-                            ),
-                            Text(
-                              "Dis. ${Helper().numberFormat(data[index]['diskon'])}",
-                            ),
-                            Text(
-                              Helper().numberFormat(data[index]['total']),
-                              style: TextStyle(
-                                fontWeight:
-                                    CustomTheme().fontWeight('semibold'),
+                            GestureDetector(
+                              onTap: () => _editItem(index),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    data[index]['nama_barang'].toString(),
+                                    style: TextStyle(
+                                      fontSize: CustomTheme().fontSize('lg'),
+                                      fontWeight:
+                                          CustomTheme().fontWeight('semibold'),
+                                    ),
+                                  ),
+
+                                  CustomTheme().vGap('md'),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "${data[index]['qty']} X ${Helper().numberFormat(data[index]['harga_satuan'])}",
+                                      ),
+                                      Text(
+                                        "Dis. ${Helper().numberFormat(data[index]['diskon'])}",
+                                      ),
+                                      Text(
+                                        Helper()
+                                            .numberFormat(data[index]['total']),
+                                        style: TextStyle(
+                                          fontWeight: CustomTheme()
+                                              .fontWeight('semibold'),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  CustomTheme().vGap('md'),
+                                  // Bottom delete button
+                                  Align(
+                                    alignment: Alignment.centerRight,
+                                    child: ElevatedButton.icon(
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: Colors.red,
+                                        foregroundColor: Colors.white,
+                                      ),
+                                      onPressed: () => _deleteItem(index),
+                                      icon: const Icon(
+                                        Icons.delete,
+                                        color: Colors.white,
+                                      ),
+                                      label: const Text("Hapus"),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ],
                         ),
-                        CustomTheme().vGap('md'),
-                      ],
-                    ),
-                  ),
-                );
+                      ),
+                    ));
               },
               separatorBuilder: (BuildContext context, int index) {
                 return CustomTheme().vGap('sm');

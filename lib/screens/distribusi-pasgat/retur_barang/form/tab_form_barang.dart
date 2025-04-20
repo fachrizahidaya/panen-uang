@@ -86,6 +86,31 @@ class _TabFormBarangState extends State<TabFormBarang> {
         : null);
   }
 
+  void _deleteItem(int index) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Hapus Item'),
+        content: const Text('Apakah Anda yakin ingin menghapus item ini?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            onPressed: () {
+              setState(() {
+                widget.arrBarang.removeAt(index);
+              });
+              Navigator.pop(context);
+            },
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -114,43 +139,73 @@ class _TabFormBarangState extends State<TabFormBarang> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            data[index]['nama_barang'].toString(),
-                            style: TextStyle(
-                              fontSize: CustomTheme().fontSize('lg'),
-                              fontWeight: CustomTheme().fontWeight('semibold'),
-                            ),
-                          ),
-                          CustomTheme().vGap('md'),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              const Text(
-                                'Qty',
-                              ),
-                              Text(
-                                '${data[index]['qty']} Pcs',
-                              ),
-                            ],
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              const Text(
-                                'Gd. Sumber',
-                              ),
-                              Text(data[index]['nama_gudang_sumber'] ?? ''),
-                            ],
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              const Text(
-                                'Gd. Tujuan',
-                              ),
-                              Text(data[index]['nama_gudang_tujuan'] ?? ''),
-                            ],
-                          ),
+                          GestureDetector(
+                              onTap: () => _editBarang(index),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    data[index]['nama_barang'].toString(),
+                                    style: TextStyle(
+                                      fontSize: CustomTheme().fontSize('lg'),
+                                      fontWeight:
+                                          CustomTheme().fontWeight('semibold'),
+                                    ),
+                                  ),
+                                  CustomTheme().vGap('md'),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      const Text(
+                                        'Qty',
+                                      ),
+                                      Text(
+                                        '${data[index]['qty']} Pcs',
+                                      ),
+                                    ],
+                                  ),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      const Text(
+                                        'Gd. Sumber',
+                                      ),
+                                      Text(data[index]['nama_gudang_sumber'] ??
+                                          ''),
+                                    ],
+                                  ),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      const Text(
+                                        'Gd. Tujuan',
+                                      ),
+                                      Text(data[index]['nama_gudang_tujuan'] ??
+                                          ''),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 16),
+// Bottom delete button
+                                  Align(
+                                    alignment: Alignment.centerRight,
+                                    child: ElevatedButton.icon(
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: Colors.red,
+                                        foregroundColor: Colors.white,
+                                      ),
+                                      onPressed: () => _deleteItem(index),
+                                      icon: const Icon(
+                                        Icons.delete,
+                                        color: Colors.white,
+                                      ),
+                                      label: const Text("Hapus"),
+                                    ),
+                                  ),
+                                ],
+                              )),
                         ],
                       ),
                     ),

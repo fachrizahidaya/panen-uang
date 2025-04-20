@@ -20,6 +20,7 @@ class _CreatePurchaseInvoiceScreenState
     extends State<CreatePurchaseInvoiceScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey();
   final List<dynamic> _arrItem = [];
+  ValueNotifier<List<dynamic>> arrItemNotifier = ValueNotifier([]);
 
   final Map<String, dynamic> _formData = {
     'tanggal': DateFormat('yyyy-MM-dd').format(DateTime.now()),
@@ -80,6 +81,24 @@ class _CreatePurchaseInvoiceScreenState
     }
   }
 
+  void hitungTotal() {
+    setState(() {
+      num subtotal = 0;
+      num diskon = 0;
+      num total = 0;
+
+      for (var item in _arrItem) {
+        subtotal += item['qty'] * item['harga_satuan'];
+        diskon += item['diskon'] ?? 0;
+        total += item['total'] ?? 0;
+      }
+
+      _formData['subtotal'] += subtotal;
+      _formData['diskon'] += diskon;
+      _formData['total'] += total;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
@@ -131,6 +150,8 @@ class _CreatePurchaseInvoiceScreenState
                       arrItem: _arrItem,
                       formData: _formData,
                       onHandleChangeInput: onHandleChangeInput,
+                      hitungTotal: hitungTotal,
+                      arrItemNotifier: arrItemNotifier,
                     ),
                   ],
                 ),

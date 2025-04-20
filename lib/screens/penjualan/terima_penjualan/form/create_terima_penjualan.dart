@@ -74,6 +74,32 @@ class _CreateTerimaPenjualanScreenState
     }
   }
 
+  void hitungTotal() {
+    setState(() {
+      num subtotal = 0;
+      num diskon = 0;
+      num total = 0;
+
+      // Check if diskon has changed
+      if (_formData['diskon'] != 0) {
+        // Only recalculate when discount is non-zero
+        for (var item in _arrPenjualan) {
+          subtotal += item['total_pembayaran'];
+          diskon += item['diskon'];
+          total += item['total_pembayaran'];
+        }
+      } else {
+        // When discount is 0, just sum the total_pembayaran without discount
+        for (var item in _arrPenjualan) {
+          total += item['total_pembayaran'];
+        }
+      }
+
+      _formData['total_pembayaran'] = total;
+      _formData['diskon'] = diskon;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
@@ -123,7 +149,11 @@ class _CreateTerimaPenjualanScreenState
                         arrPenjualan: _arrPenjualan,
                         onHandleChangeInput: onHandleChangeInput),
                     TabFormPenjualan(
-                        formData: _formData, arrPenjualan: _arrPenjualan),
+                      formData: _formData,
+                      arrPenjualan: _arrPenjualan,
+                      hitungTotal: hitungTotal,
+                      onHandleChangeInput: onHandleChangeInput,
+                    ),
                   ],
                 ),
               ),
@@ -145,8 +175,8 @@ class _CreateTerimaPenjualanScreenState
                         ),
                       ),
                       Text(
-                        Helper().currencyFormat(
-                            _formData['penjualan_dibayar'] ?? 0),
+                        Helper()
+                            .currencyFormat(_formData['total_pembayaran'] ?? 0),
                         style: TextStyle(
                           fontSize: CustomTheme().fontSize('lg'),
                           fontWeight: CustomTheme().fontWeight('semibold'),
@@ -186,7 +216,8 @@ class _CreateTerimaPenjualanScreenState
                         ),
                       ),
                       Text(
-                        Helper().currencyFormat(_formData['jumlah_pembayaran']),
+                        Helper()
+                            .currencyFormat(_formData['total_pembayaran'] ?? 0),
                         style: TextStyle(
                           fontSize: CustomTheme().fontSize('lg'),
                           fontWeight: CustomTheme().fontWeight('semibold'),

@@ -66,36 +66,28 @@ class _CreateDeliveryItemScreenState extends State<CreateDeliveryItemScreen> {
 
   Future<void> _submit() async {
     try {
-      if (_formKey.currentState!.validate()) {
-        _formKey.currentState?.save();
-        if (_arrItem.isNotEmpty) {
-          final filtered =
-              _arrItem.where((element) => element['gudang_sumber_id'] == null);
+      // if (_formKey.currentState!.validate()) {
+      _formKey.currentState?.save();
+      if (_arrItem.isNotEmpty) {
+        final filtered =
+            _arrItem.where((element) => element['gudang_sumber_id'] == null);
 
-          if (filtered.isEmpty) {
-            _formData['barang'] = _arrItem;
+        if (filtered.isEmpty) {
+          _formData['barang'] = _arrItem;
 
-            await Provider.of<KopasgatDistributionProvider>(context,
-                    listen: false)
-                .create('/pengiriman-barang-kopasgat', _formData);
+          await Provider.of<KopasgatDistributionProvider>(context,
+                  listen: false)
+              .create('/pengiriman-barang-kopasgat', _formData);
 
-            // ignore: use_build_context_synchronously
-            Navigator.pop(context, true);
-          } else {
-            showDialog(
-              context: context,
-              builder: (context) {
-                return const ErrorPopup(
-                    message:
-                        "Gudang sumber pada barang harus dipilih terlebih dahulu!");
-              },
-            );
-          }
+          // ignore: use_build_context_synchronously
+          Navigator.pop(context, true);
         } else {
           showDialog(
             context: context,
             builder: (context) {
-              return const ErrorPopup(message: "Barang wajib diisi!");
+              return const ErrorPopup(
+                  message:
+                      "Gudang sumber pada barang harus dipilih terlebih dahulu!");
             },
           );
         }
@@ -103,10 +95,19 @@ class _CreateDeliveryItemScreenState extends State<CreateDeliveryItemScreen> {
         showDialog(
           context: context,
           builder: (context) {
-            return const ErrorPopup(message: "Form belum lengkap!");
+            return const ErrorPopup(message: "Barang wajib diisi!");
           },
         );
       }
+      // }
+      // else {
+      showDialog(
+        context: context,
+        builder: (context) {
+          return const ErrorPopup(message: "Form belum lengkap!");
+        },
+      );
+      // }
     } catch (e) {
       // ignore: use_build_context_synchronously
       Navigator.pop(context);

@@ -21,7 +21,7 @@ class _CreateTutupBukuScreenState extends State<CreateTutupBukuScreen> {
   late final List<dynamic> _arrPenjualan = [];
 
   final Map<String, dynamic> _formData = {
-    'tanggal': '',
+    'tanggal': DateFormat('yyyy-MM-dd').format(DateTime.now()),
     'tipe_tutup_buku': 'Periode',
     'mulai_tanggal': '',
     'sampai_tanggal': '',

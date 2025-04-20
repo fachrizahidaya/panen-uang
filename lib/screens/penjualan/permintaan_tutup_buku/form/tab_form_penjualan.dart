@@ -8,10 +8,15 @@ import 'package:panen_uang_app/screens/penjualan/permintaan_tutup_buku/form/form
 
 class TabFormPenjualan extends StatefulWidget {
   final List<dynamic> arrPenjualan;
-  const TabFormPenjualan({
-    super.key,
-    required this.arrPenjualan,
-  });
+  final Function hitungTotal;
+  // ignore: prefer_typing_uninitialized_variables
+  final onHandleChangeInput;
+
+  const TabFormPenjualan(
+      {super.key,
+      required this.arrPenjualan,
+      this.onHandleChangeInput,
+      required this.hitungTotal});
 
   @override
   State<TabFormPenjualan> createState() => _TabFormPenjualanState();
@@ -34,6 +39,8 @@ class _TabFormPenjualanState extends State<TabFormPenjualan> {
       builder: (BuildContext context) {
         return FormPenjualan(
           arrPenjualan: widget.arrPenjualan,
+          onHandleChangeInput: widget.onHandleChangeInput,
+          hitungTotal: widget.hitungTotal,
         );
       },
     ).then((value) => value != null
@@ -81,7 +88,6 @@ class _TabFormPenjualanState extends State<TabFormPenjualan> {
               padding: const EdgeInsets.all(16),
               itemBuilder: (context, index) {
                 return GestureDetector(
-                  onTap: () => _deletePenjualan(index),
                   child: Card(
                     child: Container(
                       padding: const EdgeInsets.all(12),
@@ -89,49 +95,73 @@ class _TabFormPenjualanState extends State<TabFormPenjualan> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Row(
+                          GestureDetector(
+                              child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    data[index]['nomor'].toString(),
+                                    style: const TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  CustomBadge(
+                                    label: data[index]['status'].toString(),
+                                    size: 'xs',
+                                    bgColor: CustomTheme().statusColor(
+                                      data[index]['status'].toString(),
+                                    ),
+                                    textColor: CustomTheme().statusTextColor(
+                                      data[index]['status'].toString(),
+                                    ),
+                                  ),
+                                ],
+                              ),
                               Text(
-                                data[index]['nomor'].toString(),
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
+                                Helper().dateConvert(
+                                  DateTime.parse(
+                                    data[index]['tanggal'].toString(),
+                                  ),
                                 ),
                               ),
-                              CustomBadge(
-                                label: data[index]['status'].toString(),
-                                size: 'xs',
-                                bgColor: CustomTheme().statusColor(
-                                  data[index]['status'].toString(),
+                              const SizedBox(
+                                height: 4,
+                              ),
+                              Container(
+                                alignment: Alignment.centerRight,
+                                child: Text(
+                                  Helper().currencyFormat(data[index]['total']),
+                                  style: const TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                 ),
-                                textColor: CustomTheme().statusTextColor(
-                                  data[index]['status'].toString(),
+                              ),
+                              CustomTheme().vGap('md'),
+                              // Bottom delete button
+                              Align(
+                                alignment: Alignment.centerRight,
+                                child: ElevatedButton.icon(
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: Colors.red,
+                                    foregroundColor: Colors.white,
+                                  ),
+                                  onPressed: () => _deletePenjualan(index),
+                                  icon: const Icon(
+                                    Icons.delete,
+                                    color: Colors.white,
+                                  ),
+                                  label: const Text("Hapus"),
                                 ),
                               ),
                             ],
-                          ),
-                          Text(
-                            Helper().dateConvert(
-                              DateTime.parse(
-                                data[index]['tanggal'].toString(),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(
-                            height: 4,
-                          ),
-                          Container(
-                            alignment: Alignment.centerRight,
-                            child: Text(
-                              Helper().currencyFormat(data[index]['total']),
-                              style: const TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
+                          )),
                         ],
                       ),
                     ),

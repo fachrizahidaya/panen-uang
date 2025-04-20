@@ -57,6 +57,11 @@ class _TabItemState extends State<TabItem> {
   }
 
   Future<void> _getPesananPending(pesananId) async {
+    final id = int.tryParse(pesananId.toString());
+
+    if (id != null && arrSelected.contains(id)) {
+      return;
+    }
     showModalBottomSheet(
       context: context,
       shape: const RoundedRectangleBorder(
@@ -104,6 +109,62 @@ class _TabItemState extends State<TabItem> {
         : null);
   }
 
+  _editItem(index) {
+    final editItem = widget.arrItem[index];
+
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(16),
+        ),
+      ),
+      enableDrag: true,
+      isDismissible: false,
+      isScrollControlled: true,
+      builder: (BuildContext context) {
+        return FormItem(formData: widget.formData, editBarang: editItem);
+      },
+    ).then((value) => value != null
+        ? setState(() {
+            widget.arrItem[index] = value;
+          })
+        : null);
+  }
+
+  void _deleteItem(int index) {
+    final deleteItem = widget.arrItem[index];
+    final referensiId = deleteItem['pesanan_pembelian_id'];
+
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Hapus Item'),
+        content: const Text('Apakah Anda yakin ingin menghapus item ini?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            onPressed: () {
+              setState(() {
+                widget.arrItem.removeAt(index);
+
+                // Remove referensi_id from arrSelected if it exists
+                if (referensiId != null && arrSelected.contains(referensiId)) {
+                  arrSelected.remove(referensiId);
+                }
+              });
+              Navigator.pop(context);
+            },
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -127,6 +188,7 @@ class _TabItemState extends State<TabItem> {
                 _getPesananPending(value);
               },
               selectedValue: null,
+              req: false,
             ),
           ),
           Expanded(
@@ -139,7 +201,7 @@ class _TabItemState extends State<TabItem> {
                     padding: const EdgeInsets.all(16),
                     itemBuilder: (context, index) {
                       return GestureDetector(
-                        // onTap: () => _editBarang(index),
+                        onTap: () => _editItem(index),
                         child: Card(
                           child: Container(
                             padding: const EdgeInsets.all(12),
@@ -147,59 +209,90 @@ class _TabItemState extends State<TabItem> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                data[index]['no_referensi'] != null
-                                    ? Text(
-                                        data[index]['no_referensi'].toString(),
+                                GestureDetector(
+                                  onTap: () => _editItem(index),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      if (data[index]['pesanan_pembelian'] !=
+                                          null)
+                                        Text(
+                                          data[index]['pesanan_pembelian']
+                                              .toString(),
+                                          style: TextStyle(
+                                            fontSize:
+                                                CustomTheme().fontSize('lg'),
+                                            fontWeight: CustomTheme()
+                                                .fontWeight('semibold'),
+                                          ),
+                                        ),
+
+                                      Text(
+                                        data[index]['nama_barang'].toString(),
                                         style: TextStyle(
                                           fontSize:
                                               CustomTheme().fontSize('lg'),
                                           fontWeight: CustomTheme()
                                               .fontWeight('semibold'),
                                         ),
-                                      )
-                                    : SizedBox(),
-                                Text(
-                                  data[index]['nama_barang'].toString(),
-                                  style: TextStyle(
-                                    fontSize: CustomTheme().fontSize('lg'),
-                                    fontWeight:
-                                        CustomTheme().fontWeight('semibold'),
+                                      ),
+                                      CustomTheme().vGap('md'),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          const Text(
+                                            'Qty Pesanan',
+                                          ),
+                                          Text(
+                                            '${data[index]['qty_pesanan'] ?? data[index]['qty_terima']} Pcs',
+                                          ),
+                                        ],
+                                      ),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          const Text(
+                                            'Qty Terima',
+                                          ),
+                                          Text(
+                                            '${data[index]['qty_terima']} Pcs',
+                                          ),
+                                        ],
+                                      ),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          const Text(
+                                            'Gudang',
+                                          ),
+                                          Text(
+                                              data[index]['nama_gudang'] ?? ''),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 16),
+
+                                      // Bottom delete button
+                                      Align(
+                                        alignment: Alignment.centerRight,
+                                        child: ElevatedButton.icon(
+                                          style: ElevatedButton.styleFrom(
+                                            backgroundColor: Colors.red,
+                                            foregroundColor: Colors.white,
+                                          ),
+                                          onPressed: () => _deleteItem(index),
+                                          icon: const Icon(
+                                            Icons.delete,
+                                            color: Colors.white,
+                                          ),
+                                          label: const Text("Hapus"),
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ),
-                                CustomTheme().vGap('md'),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    const Text(
-                                      'Qty Pesanan',
-                                    ),
-                                    Text(
-                                      '${data[index]['qty_pesanan']} Pcs',
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    const Text(
-                                      'Qty Terima',
-                                    ),
-                                    Text(
-                                      '${data[index]['qty_terima']} Pcs',
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    const Text(
-                                      'Gudang',
-                                    ),
-                                    Text(data[index]['nama_gudang'] ?? ''),
-                                  ],
                                 ),
                               ],
                             ),

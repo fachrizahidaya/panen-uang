@@ -9,13 +9,19 @@ class FormItemReceive extends StatefulWidget {
   // ignore: prefer_typing_uninitialized_variables
   final onHandleChangeInput;
   final void Function(String)? onAddInput;
+  // ignore: prefer_typing_uninitialized_variables
+  final hitungTotal;
+  // ignore: prefer_typing_uninitialized_variables
+  final arrItemNotifier;
 
   const FormItemReceive(
       {super.key,
       required this.arrPenerimaan,
       required this.penerimaanId,
       this.onHandleChangeInput,
-      this.onAddInput});
+      this.onAddInput,
+      this.hitungTotal,
+      this.arrItemNotifier});
 
   @override
   State<FormItemReceive> createState() => _FormItemReceiveState();
@@ -39,16 +45,21 @@ class _FormItemReceiveState extends State<FormItemReceive> {
           // ignore: use_build_context_synchronously
           Provider.of<ReceiveItemProviderService>(context, listen: false)
               .dataListOption;
-
       setState(() {
         for (var item in result[0]) {
+          final qty = item['qty_pesanan'] ?? 0;
+          final hargaSatuan = item['satuan_barang']?['harga_satuan'] ?? 0;
+          final diskon = item['diskon'] ?? 0;
+
+          final subtotal = qty * hargaSatuan;
+          final total = subtotal - diskon;
           if (widget.arrPenerimaan.isNotEmpty) {
             var exist = widget.arrPenerimaan.firstWhere(
-              (open) => open['referensi_id'] == item['id'],
+              (open) => open['terima_pembelian_id'] == item['id'],
             );
 
-            bool exists = widget.arrPenerimaan
-                .any((open) => open['referensi_detail_id'] == item['id']);
+            bool exists = widget.arrPenerimaan.any(
+                (open) => open['terima_pembelian_barang_id'] == item['id']);
 
             if (!exists) {
               listPenerimaanPending.add({
@@ -57,17 +68,17 @@ class _FormItemReceiveState extends State<FormItemReceive> {
                 'referensi_dari': 'Terima Pembelian',
                 'barang_id': item['barang_id'],
                 'nama_barang': item['barang']['nama'],
-                'harga_satuan': item['satuan_barang']['harga_satuan'],
+                'harga_satuan': hargaSatuan,
                 'id': item['terima_pembelian_id'],
                 'terima_pembelian_id': item['terima_pembelian_id'],
                 'satuan_id': item['satuan_id'],
                 'nama_satuan': item['satuan']['nama'],
-                'qty': item['qty_pesanan'],
+                'qty': qty,
                 'qty_proses': 0,
-                'diskon': item['pesanan_pembelian_barang']['diskon'],
+                'diskon': diskon,
+                'subtotal': subtotal,
+                'total': total,
                 'sku': item['barang']['sku'],
-                'subtotal': item['pesanan_pembelian_barang']['subtotal'],
-                'total': item['pesanan_pembelian_barang']['total'],
                 'nama_gudang': item['gudang']['nama'],
                 'gudang_id': item['gudang_id'],
                 'is_checked': false,
@@ -80,19 +91,19 @@ class _FormItemReceiveState extends State<FormItemReceive> {
               'referensi_dari': 'Terima Pembelian',
               'barang_id': item['barang_id'],
               'nama_barang': item['barang']['nama'],
-              'harga_satuan': item['satuan_barang']['harga_satuan'],
+              'harga_satuan': hargaSatuan,
               'id': item['terima_pembelian_id'],
               'terima_pembelian_id': item['terima_pembelian_id'],
               'satuan_id': item['satuan_id'],
               'nama_satuan': item['satuan']['nama'],
-              'qty': item['qty_pesanan'],
+              'qty': qty,
               'qty_proses': 0,
-              'diskon': item['pesanan_pembelian_barang']['diskon'],
+              'diskon': diskon,
+              'subtotal': subtotal,
+              'total': total,
               'sku': item['barang']['sku'],
-              'subtotal': item['pesanan_pembelian_barang']['subtotal'],
-              'total': item['pesanan_pembelian_barang']['total'],
-              'gudang_id': item['gudang_id'],
               'nama_gudang': item['gudang']['nama'],
+              'gudang_id': item['gudang_id'],
               'is_checked': false,
             });
           }
@@ -118,12 +129,13 @@ class _FormItemReceiveState extends State<FormItemReceive> {
         if (item['is_checked'] == true) {
           selectedPenjualan.add(item);
         }
-        widget.onHandleChangeInput('subtotal', item['total']);
+        widget.onHandleChangeInput('subtotal', item['subtotal']);
         widget.onHandleChangeInput('total', item['total']);
         widget.onHandleChangeInput('diskon', item['diskon']);
+        widget.hitungTotal();
       }
 
-      if (widget.onHandleChangeInput != null) {
+      if (widget.onAddInput != null) {
         widget.onAddInput!(widget.penerimaanId);
       }
 
@@ -210,7 +222,7 @@ class _FormItemReceiveState extends State<FormItemReceive> {
                                             CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            groupItems.first['no_referensi'],
+                                            groupItems.first['referensi_no'],
                                             style: TextStyle(
                                               fontSize:
                                                   CustomTheme().fontSize('lg'),
@@ -219,7 +231,7 @@ class _FormItemReceiveState extends State<FormItemReceive> {
                                           ),
                                           ...groupItems.map((item) {
                                             return Text(
-                                              "${item['nama_barang']} - ${item['qty_permintaan']} ${item['nama_satuan']}",
+                                              "${item['nama_barang']} - ${item['qty']} ${item['nama_satuan']}",
                                               style: TextStyle(
                                                   fontSize: CustomTheme()
                                                       .fontSize('sm')),
