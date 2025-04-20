@@ -8,7 +8,9 @@ import 'package:panen_uang_app/screens/distribusi-kopasgat/request-item/form/tab
 import 'package:provider/provider.dart';
 
 class CreateRequestItemScreen extends StatefulWidget {
-  const CreateRequestItemScreen({super.key});
+  final Map<String, dynamic>? existingData; // <-- to detect edit mode
+
+  const CreateRequestItemScreen({super.key, this.existingData});
 
   @override
   State<CreateRequestItemScreen> createState() =>
@@ -17,7 +19,7 @@ class CreateRequestItemScreen extends StatefulWidget {
 
 class _CreateRequestItemScreenState extends State<CreateRequestItemScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey();
-  late final List<dynamic> _arrItem = [];
+  List<dynamic> _arrItem = [];
 
   final Map<String, dynamic> _formData = {
     'tanggal': DateFormat('yyyy-MM-dd').format(DateTime.now()),
@@ -34,6 +36,25 @@ class _CreateRequestItemScreenState extends State<CreateRequestItemScreen> {
     });
   }
 
+  @override
+  void initState() {
+    super.initState();
+    if (widget.existingData != null) {
+      _formData['tanggal'] = widget.existingData!['tanggal'] ?? '';
+      _formData['alamat_pengiriman'] =
+          widget.existingData!['alamat_pengiriman'] ?? '';
+      _formData['notes'] = widget.existingData!['notes'] ?? '';
+      _formData['kurir_id'] = widget.existingData!['kurir_id'];
+      _formData['kopasgat_id'] = widget.existingData!['kopasgat_id'];
+      _arrItem = List.from(
+          widget.existingData!['permintaan_barang_kopasgat_detail'] ?? []);
+    } else {
+      _formData['tanggal'] =
+          DateFormat('yyyy-MM-dd').format(DateTime.now()); // default
+      _arrItem = [];
+    }
+  }
+
   Future<void> _submit() async {
     try {
       if (_arrItem.isNotEmpty) {
@@ -41,9 +62,20 @@ class _CreateRequestItemScreenState extends State<CreateRequestItemScreen> {
           _formKey.currentState?.save();
           _formData['barang'] = _arrItem;
 
-          await Provider.of<KopasgatDistributionProvider>(context,
-                  listen: false)
-              .create('/permintaan-barang-kopasgat', _formData);
+          final provider =
+              Provider.of<KopasgatDistributionProvider>(context, listen: false);
+
+          if (widget.existingData != null) {
+            // UPDATE
+            await provider.update(
+              '/permintaan-barang-kopasgat',
+              widget.existingData!['id'], // or your id field name
+              _formData,
+            );
+          } else {
+            // CREATE
+            await provider.create('/permintaan-barang-kopasgat', _formData);
+          }
 
           // ignore: use_build_context_synchronously
           Navigator.pop(context, true);
@@ -57,11 +89,8 @@ class _CreateRequestItemScreenState extends State<CreateRequestItemScreen> {
         );
       }
     } catch (e) {
-      // ignore: use_build_context_synchronously
       Navigator.pop(context);
-      // ignore: use_build_context_synchronously
       showDialog(
-        // ignore: use_build_context_synchronously
         context: context,
         builder: (context) {
           return ErrorPopup(message: e.toString());

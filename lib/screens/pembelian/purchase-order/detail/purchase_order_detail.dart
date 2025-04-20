@@ -10,6 +10,7 @@ import 'package:panen_uang_app/models/pembelian/purchase_order.dart';
 import 'package:panen_uang_app/models/pembelian/purchase_order_provider.dart';
 import 'package:panen_uang_app/screens/pembelian/purchase-order/detail/tab_information.dart';
 import 'package:panen_uang_app/screens/pembelian/purchase-order/detail/tab_item_list.dart';
+import 'package:panen_uang_app/screens/pembelian/purchase-order/form/create_purchase_order.dart';
 import 'package:provider/provider.dart';
 
 class PurchaseOrderDetailScreen extends StatefulWidget {
@@ -29,6 +30,7 @@ class _PurchaseOrderDetailScreenState extends State<PurchaseOrderDetailScreen> {
 
   late List<dynamic> purchaseOrderData = [];
   bool _canDelete = false;
+  bool _canUpdate = false;
 
   Future<void> _initializeRoles() async {
     try {
@@ -37,6 +39,7 @@ class _PurchaseOrderDetailScreenState extends State<PurchaseOrderDetailScreen> {
 
       setState(() {
         _canDelete = _roleCheck.checkRole("Pesanan Pembelian", "delete");
+        _canUpdate = _roleCheck.checkRole("Pesanan Pembelian", "update");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');
@@ -141,7 +144,7 @@ class _PurchaseOrderDetailScreenState extends State<PurchaseOrderDetailScreen> {
                       // Handle the selected value from the dropdown
                       if (value == "Delete") {
                         _delete(data[0]['id']);
-                      } else {
+                      } else if (value == 'Print') {
                         try {
                           showDialog(
                             context: context,
@@ -163,10 +166,28 @@ class _PurchaseOrderDetailScreenState extends State<PurchaseOrderDetailScreen> {
                                 ErrorPopup(message: e.toString()),
                           );
                         }
+                      } else {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => CreatePurchaseOrderScreen(
+                              existingData: data[0], // pass the entire item
+                            ),
+                          ),
+                        ).then((updated) {
+                          if (updated == true) {
+                            _getDataView(); // refresh the detail view after update
+                          }
+                        });
                       }
                     },
                     itemBuilder: (BuildContext context) {
                       return [
+                        if (_canUpdate && data[0]['status'] == 'Diproses')
+                          const PopupMenuItem<String>(
+                            value: 'Edit',
+                            child: Text('Edit'),
+                          ),
                         if (data[0]['status'] == 'Diproses')
                           const PopupMenuItem<String>(
                             value: 'Delete',

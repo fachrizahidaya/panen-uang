@@ -134,7 +134,7 @@ class _TabItemState extends State<TabItem> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                          "Qty: ${data[index]['qty']} ${(data[index]['nama_satuan'])}"),
+                                          "Qty: ${data[index]['qty']} ${(data[index]['nama_satuan'] ?? data[index]['satuan']['nama'])}"),
                                       CustomTheme().vGap('md')
                                     ],
                                   ),

@@ -9,7 +9,9 @@ import 'package:panen_uang_app/screens/pembelian/purchase-order/form/tab_item.da
 import 'package:provider/provider.dart';
 
 class CreatePurchaseOrderScreen extends StatefulWidget {
-  const CreatePurchaseOrderScreen({super.key});
+  final Map<String, dynamic>? existingData; // <-- to detect edit mode
+
+  const CreatePurchaseOrderScreen({super.key, this.existingData});
 
   @override
   State<CreatePurchaseOrderScreen> createState() =>
@@ -18,7 +20,7 @@ class CreatePurchaseOrderScreen extends StatefulWidget {
 
 class _CreatePurchaseOrderScreenState extends State<CreatePurchaseOrderScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey();
-  final List<dynamic> _arrItem = [];
+  List<dynamic> _arrItem = [];
 
   final Map<String, dynamic> _formData = {
     'tanggal': DateFormat('yyyy-MM-dd').format(DateTime.now()),
@@ -40,6 +42,30 @@ class _CreatePurchaseOrderScreenState extends State<CreatePurchaseOrderScreen> {
     });
   }
 
+  @override
+  void initState() {
+    super.initState();
+    print('e: ${widget.existingData}');
+    if (widget.existingData != null) {
+      _formData['pemasok_id'] = widget.existingData!['pemasok_id'] ?? '';
+      _formData['tanggal'] = widget.existingData!['tanggal'] ?? '';
+      _formData['tanggal_pengiriman'] =
+          widget.existingData!['tanggal_pengiriman'] ?? '';
+      _formData['alamat_pengiriman'] =
+          widget.existingData!['alamat_pengiriman'] ?? '';
+      _formData['notes'] = widget.existingData!['notes'] ?? '';
+      _formData['subtotal'] = widget.existingData!['subtotal'] ?? '';
+      _formData['diskon'] = widget.existingData!['diskon'] ?? '';
+      _formData['total'] = widget.existingData!['total'] ?? '';
+      _arrItem =
+          List.from(widget.existingData!['pesanan_pembelian_barang'] ?? []);
+    } else {
+      _formData['tanggal'] =
+          DateFormat('yyyy-MM-dd').format(DateTime.now()); // default
+      _arrItem = [];
+    }
+  }
+
   Future<void> _submit() async {
     try {
       if (_arrItem.isNotEmpty) {
@@ -47,9 +73,17 @@ class _CreatePurchaseOrderScreenState extends State<CreatePurchaseOrderScreen> {
           _formKey.currentState?.save();
           _formData['barang'] = _arrItem;
 
-          await Provider.of<PurchaseOrderProviderService>(context,
-                  listen: false)
-              .addPurchase(_formData);
+          final provider =
+              Provider.of<PurchaseOrderProviderService>(context, listen: false);
+
+          if (widget.existingData != null) {
+            // UPDATE
+            await provider.updatePurchase(
+                widget.existingData!['id'], _formData);
+          } else {
+            // CREATE
+            await provider.addPurchase(_formData);
+          }
 
           // ignore: use_build_context_synchronously
           Navigator.pop(context, true);
@@ -63,11 +97,8 @@ class _CreatePurchaseOrderScreenState extends State<CreatePurchaseOrderScreen> {
         );
       }
     } catch (e) {
-      // ignore: use_build_context_synchronously
       Navigator.pop(context);
-      // ignore: use_build_context_synchronously
       showDialog(
-        // ignore: use_build_context_synchronously
         context: context,
         builder: (context) {
           return ErrorPopup(message: e.toString());

@@ -9,7 +9,9 @@ import 'package:panen_uang_app/screens/penjualan/penjualan/form/tab_form_info.da
 import 'package:provider/provider.dart';
 
 class CreatePenjualanScreen extends StatefulWidget {
-  const CreatePenjualanScreen({super.key});
+  final Map<String, dynamic>? existingData; // <-- to detect edit mode
+
+  const CreatePenjualanScreen({super.key, this.existingData});
 
   @override
   State<CreatePenjualanScreen> createState() => _CreatePenjualanScreenState();
@@ -18,7 +20,7 @@ class CreatePenjualanScreen extends StatefulWidget {
 class _CreatePenjualanScreenState extends State<CreatePenjualanScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey();
   final PenjualanService _penjualanService = PenjualanService();
-  final List<dynamic> _arrBarang = [];
+  List<dynamic> _arrBarang = [];
 
   final Map<String, dynamic> _formData = {
     'tanggal': DateFormat('yyyy-MM-dd').format(DateTime.now()),
@@ -42,8 +44,17 @@ class _CreatePenjualanScreenState extends State<CreatePenjualanScreen> {
           _formKey.currentState?.save();
           _formData['barang'] = _arrBarang;
 
-          await Provider.of<PenjualanService>(context, listen: false)
-              .addPenjualan(_formData);
+          final provider =
+              Provider.of<PenjualanService>(context, listen: false);
+
+          if (widget.existingData != null) {
+            // UPDATE
+            await provider.updatePenjualan(
+                widget.existingData!['id'], _formData);
+          } else {
+            // CREATE
+            await provider.addPenjualan(_formData);
+          }
 
           // ignore: use_build_context_synchronously
           Navigator.pop(context, true);
@@ -57,11 +68,8 @@ class _CreatePenjualanScreenState extends State<CreatePenjualanScreen> {
         );
       }
     } catch (e) {
-      // ignore: use_build_context_synchronously
       Navigator.pop(context);
-      // ignore: use_build_context_synchronously
       showDialog(
-        // ignore: use_build_context_synchronously
         context: context,
         builder: (context) {
           return ErrorPopup(message: e.toString());
@@ -101,6 +109,20 @@ class _CreatePenjualanScreenState extends State<CreatePenjualanScreen> {
   @override
   void initState() {
     super.initState();
+    print('e: ${widget.existingData}');
+    if (widget.existingData != null) {
+      _formData['tanggal'] = widget.existingData!['tanggal'] ?? '';
+      _formData['subtotal'] = widget.existingData!['subtotal'] ?? '';
+      _formData['diskon'] = widget.existingData!['diskon'] ?? '';
+      _formData['total'] = widget.existingData!['total'] ?? '';
+      _formData['notes'] = widget.existingData!['notes'] ?? '';
+      _formData['pasgat_id'] = widget.existingData!['pasgat_id'];
+      _arrBarang = List.from(widget.existingData!['penjualan_barang'] ?? []);
+    } else {
+      _formData['tanggal'] =
+          DateFormat('yyyy-MM-dd').format(DateTime.now()); // default
+      _arrBarang = [];
+    }
   }
 
   @override

@@ -11,7 +11,9 @@ import 'package:panen_uang_app/screens/distribusi-pasgat/permintaan_barang/form/
 import 'package:provider/provider.dart';
 
 class CreatePermintaanBarangPasgatScreen extends StatefulWidget {
-  const CreatePermintaanBarangPasgatScreen({super.key});
+  final Map<String, dynamic>? existingData; // <-- to detect edit mode
+
+  const CreatePermintaanBarangPasgatScreen({super.key, this.existingData});
 
   @override
   State<CreatePermintaanBarangPasgatScreen> createState() =>
@@ -21,9 +23,9 @@ class CreatePermintaanBarangPasgatScreen extends StatefulWidget {
 class _CreatePermintaanBarangPasgatScreenState
     extends State<CreatePermintaanBarangPasgatScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey();
-  late final List<dynamic> _arrBarang = [];
-  late List<dynamic> dataPasgat = [];
-  late List<dynamic> kopasgatOption = [];
+  List<dynamic> _arrBarang = [];
+  List<dynamic> dataPasgat = [];
+  List<dynamic> kopasgatOption = [];
 
   final Map<String, dynamic> _formData = {
     'tanggal': DateFormat('yyyy-MM-dd').format(DateTime.now()),
@@ -67,38 +69,40 @@ class _CreatePermintaanBarangPasgatScreenState
 
   Future<void> _submit() async {
     try {
-      if (_formKey.currentState!.validate()) {
-        _formKey.currentState?.save();
-        if (_arrBarang.isNotEmpty) {
+      if (_arrBarang.isNotEmpty) {
+        if (_formKey.currentState!.validate()) {
+          _formKey.currentState?.save();
           _formData['barang'] = _arrBarang;
 
-          await Provider.of<DistribusiPasgatProvider>(context, listen: false)
-              .create('/permintaan-barang-pasgat', _formData);
+          final provider =
+              Provider.of<DistribusiPasgatProvider>(context, listen: false);
+
+          if (widget.existingData != null) {
+            // UPDATE
+            await provider.update(
+              '/permintaan-barang-pasgat',
+              widget.existingData!['id'], // or your id field name
+              _formData,
+            );
+          } else {
+            // CREATE
+            await provider.create('/permintaan-barang-pasgat', _formData);
+          }
 
           // ignore: use_build_context_synchronously
           Navigator.pop(context, true);
-        } else {
-          showDialog(
-            context: context,
-            builder: (context) {
-              return const ErrorPopup(message: "Barang wajib diisi!");
-            },
-          );
         }
       } else {
         showDialog(
           context: context,
           builder: (context) {
-            return const ErrorPopup(message: "Form belum lengkap!");
+            return const ErrorPopup(message: "Barang wajib diisi!");
           },
         );
       }
     } catch (e) {
-      // ignore: use_build_context_synchronously
       Navigator.pop(context);
-      // ignore: use_build_context_synchronously
       showDialog(
-        // ignore: use_build_context_synchronously
         context: context,
         builder: (context) {
           return ErrorPopup(message: e.toString());
@@ -117,6 +121,21 @@ class _CreatePermintaanBarangPasgatScreenState
     setState(() {
       _formData['pasgat_id'] = authUser?.referenceId;
     });
+
+    if (widget.existingData != null) {
+      _formData['tanggal'] = widget.existingData!['tanggal'] ?? '';
+      _formData['alamat_pengiriman'] =
+          widget.existingData!['alamat_pengiriman'] ?? '';
+      _formData['notes'] = widget.existingData!['notes'] ?? '';
+      _formData['kurir_id'] = widget.existingData!['kurir_id'];
+      _formData['kopasgat_id'] = widget.existingData!['kopasgat_id'];
+      _arrBarang = List.from(
+          widget.existingData!['permintaan_barang_pasgat_detail'] ?? []);
+    } else {
+      _formData['tanggal'] =
+          DateFormat('yyyy-MM-dd').format(DateTime.now()); // default
+      _arrBarang = [];
+    }
   }
 
   @override

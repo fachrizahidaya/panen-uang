@@ -12,6 +12,7 @@ import 'package:panen_uang_app/models/penjualan/penjualan.dart';
 import 'package:panen_uang_app/providers/user_provider.dart';
 import 'package:panen_uang_app/screens/penjualan/penjualan/detail/tab_barang.dart';
 import 'package:panen_uang_app/screens/penjualan/penjualan/detail/tab_detail_penjualan.dart';
+import 'package:panen_uang_app/screens/penjualan/penjualan/form/create_penjualan.dart';
 import 'package:provider/provider.dart';
 
 class PenjualanDetailScreen extends StatefulWidget {
@@ -29,6 +30,7 @@ class _PenjualanDetailScreenState extends State<PenjualanDetailScreen> {
   final PenjualanService _penjualanService = PenjualanService();
   late List<dynamic> dataPenjualan = [];
   bool _canDelete = false;
+  bool _canUpdate = false;
 
   Future<void> _initializeRoles() async {
     try {
@@ -37,6 +39,7 @@ class _PenjualanDetailScreenState extends State<PenjualanDetailScreen> {
 
       setState(() {
         _canDelete = _roleCheck.checkRole("Penjualan", "delete");
+        _canUpdate = _roleCheck.checkRole("Penjualan", "update");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');
@@ -144,7 +147,7 @@ class _PenjualanDetailScreenState extends State<PenjualanDetailScreen> {
                         // Handle the selected value from the dropdown
                         if (value == "Delete") {
                           _delete(data[0]['id']);
-                        } else {
+                        } else if (value == 'Print') {
                           try {
                             showDialog(
                               context: context,
@@ -166,10 +169,29 @@ class _PenjualanDetailScreenState extends State<PenjualanDetailScreen> {
                                   ErrorPopup(message: e.toString()),
                             );
                           }
+                        } else {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => CreatePenjualanScreen(
+                                existingData: data[0], // pass the entire item
+                              ),
+                            ),
+                          ).then((updated) {
+                            if (updated == true) {
+                              _getDataView(); // refresh the detail view after update
+                            }
+                          });
                         }
                       },
                       itemBuilder: (BuildContext context) {
                         return [
+                          if (_canUpdate &&
+                              data[0]['status'] == 'Belum Dibayar')
+                            const PopupMenuItem<String>(
+                              value: 'Edit',
+                              child: Text('Edit'),
+                            ),
                           if (_canDelete &&
                               data[0]['status'] == 'Belum Dibayar' &&
                               data[0]['pasgat_id'].toString() ==

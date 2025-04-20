@@ -138,7 +138,10 @@ class _TabItemState extends State<TabItem> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    data[index]['nama_barang'].toString(),
+                                    data[index]['nama_barang'] != null
+                                        ? data[index]['nama_barang'].toString()
+                                        : data[index]['barang']['nama']
+                                            .toString(),
                                     style: TextStyle(
                                       fontSize: CustomTheme().fontSize('lg'),
                                       fontWeight:
