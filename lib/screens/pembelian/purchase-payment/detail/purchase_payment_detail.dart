@@ -117,7 +117,6 @@ class _PurchasePaymentDetailScreenState
   @override
   Widget build(BuildContext context) {
     final List<dynamic> data = purchasePaymentData;
-    print('d: $data');
 
     return DefaultTabController(
       length: 2,

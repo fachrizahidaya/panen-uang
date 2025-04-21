@@ -21,7 +21,6 @@ class _TabItemListState extends State<TabItemList> {
   @override
   Widget build(BuildContext context) {
     final List<dynamic> data = widget.data[0]['pembayaran_pembelian_faktur'];
-    print('d: $data');
 
     return data.isNotEmpty
         ? ListView.separated(

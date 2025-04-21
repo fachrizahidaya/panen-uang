@@ -36,7 +36,6 @@ class _CreatePurchasePaymentScreenState
   void onHandleChangeInput(fieldName, value) {
     setState(() {
       _formData[fieldName] = value;
-      print('$_formData');
     });
   }
 

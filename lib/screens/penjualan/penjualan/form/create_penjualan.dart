@@ -109,7 +109,6 @@ class _CreatePenjualanScreenState extends State<CreatePenjualanScreen> {
   @override
   void initState() {
     super.initState();
-    print('e: ${widget.existingData}');
     if (widget.existingData != null) {
       _formData['tanggal'] = widget.existingData!['tanggal'] ?? '';
       _formData['subtotal'] = widget.existingData!['subtotal'] ?? '';
