@@ -67,7 +67,9 @@ class _TabDetailState extends State<TabDetail> {
                       CustomTheme().vGap('xl'),
                       ViewText(
                         viewLabel: 'Catatan',
-                        viewValue: data[0]['notes'] ?? "-",
+                        viewValue: data[0]['notes'] != null
+                            ? data[0]['notes'].toString()
+                            : '-',
                       ),
                     ])
               : Container(),

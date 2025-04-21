@@ -101,12 +101,12 @@ class _CreateDeliveryItemScreenState extends State<CreateDeliveryItemScreen> {
       }
       // }
       // else {
-      showDialog(
-        context: context,
-        builder: (context) {
-          return const ErrorPopup(message: "Form belum lengkap!");
-        },
-      );
+      //   showDialog(
+      //     context: context,
+      //     builder: (context) {
+      //       return const ErrorPopup(message: "Form belum lengkap!");
+      //     },
+      //   );
       // }
     } catch (e) {
       // ignore: use_build_context_synchronously

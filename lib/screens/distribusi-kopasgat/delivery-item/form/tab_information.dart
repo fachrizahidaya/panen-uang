@@ -117,6 +117,32 @@ class _TabInformationState extends State<TabInformation> {
     );
   }
 
+  _selectKurir() {
+    showModalBottomSheet(
+      context: context,
+      useSafeArea: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(16),
+        ),
+      ),
+      backgroundColor: Colors.white,
+      isScrollControlled: true,
+      builder: (BuildContext context) {
+        return SelectDialog(
+            label: 'Kurir',
+            options: widget.kurirOption,
+            selected: widget.formData['kurir_id'].toString(),
+            handleChangeValue: (e) {
+              setState(() {
+                widget.formData['kurir_id'] = e['value'].toString();
+                widget.formData['nama_kurir'] = e['label'].toString();
+              });
+            });
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -185,15 +211,22 @@ class _TabInformationState extends State<TabInformation> {
                 required: true,
               ),
               CustomTheme().vGap('xl'),
-              FormDropdown(
+              // FormDropdown(
+              //   label: 'Kurir',
+              //   options: widget.kurirOption,
+              //   onChange: (value) {
+              //     setState(() {
+              //       widget.formData['kurir_id'] = value;
+              //     });
+              //   },
+              //   selectedValue: widget.formData['kurir_id'],
+              // ),
+              FormSelect(
                 label: 'Kurir',
-                options: widget.kurirOption,
-                onChange: (value) {
-                  setState(() {
-                    widget.formData['kurir_id'] = value;
-                  });
-                },
-                selectedValue: widget.formData['kurir_id'],
+                onTap: () => _selectKurir(),
+                selectedLabel: widget.formData['nama_kurir']?.toString() ?? '',
+                selectedValue: widget.formData['kurir_id']?.toString() ?? '',
+                required: true,
               ),
               CustomTheme().vGap('xl'),
               FormGroupTextMultiline(

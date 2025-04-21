@@ -107,6 +107,13 @@ class _CreatePurchaseOrderScreenState extends State<CreatePurchaseOrderScreen> {
     }
   }
 
+  void onItemListChanged(List<dynamic> newItems) {
+    setState(() {
+      _arrItem = newItems;
+      hitungTotal(); // always recalculate when item list changes
+    });
+  }
+
   void hitungTotal() {
     setState(() {
       num subtotal = 0;
@@ -173,11 +180,11 @@ class _CreatePurchaseOrderScreenState extends State<CreatePurchaseOrderScreen> {
                         formData: _formData,
                         onHandleChangeInput: onHandleChangeInput),
                     TabItem(
-                      arrItem: _arrItem,
-                      formData: _formData,
-                      hitungTotal: hitungTotal,
-                      onHandleChangeInput: onHandleChangeInput,
-                    ),
+                        arrItem: _arrItem,
+                        formData: _formData,
+                        hitungTotal: hitungTotal,
+                        onHandleChangeInput: onHandleChangeInput,
+                        onItemListChanged: onItemListChanged),
                   ],
                 ),
               ),

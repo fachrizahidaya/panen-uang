@@ -36,6 +36,7 @@ class _CreatePurchasePaymentScreenState
   void onHandleChangeInput(fieldName, value) {
     setState(() {
       _formData[fieldName] = value;
+      print('$_formData');
     });
   }
 
@@ -44,7 +45,7 @@ class _CreatePurchasePaymentScreenState
       // if (_arrItem.isNotEmpty) {
       if (_formKey.currentState!.validate()) {
         _formKey.currentState?.save();
-        // _formData['barang'] = _arrItem;
+        _formData['faktur'] = _arrItem;
 
         await Provider.of<PurchasePaymentProviderService>(context,
                 listen: false)

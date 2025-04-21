@@ -131,9 +131,7 @@ class _FormBarangState extends State<FormBarang> {
   @override
   void initState() {
     super.initState();
-    _fetchBarangOption();
-    _getGudangSumberOption();
-    _getGudangTujuanOption();
+    _initializeForm();
 
     if (widget.editBarang != null) {
       setState(() {
@@ -144,10 +142,25 @@ class _FormBarangState extends State<FormBarang> {
     }
   }
 
+  Future<void> _initializeForm() async {
+    await _fetchBarangOption();
+    await _getGudangSumberOption();
+    await _getGudangTujuanOption();
+
+    if (widget.editBarang != null) {
+      dataBarang = widget.editBarang;
+      _qtyController.text = dataBarang['qty'].toString();
+      await _fetchFilterBarang(dataBarang['barang_id'].toString());
+      await _fetchStokGudangOption();
+      setState(() {});
+    } else {
+      await _fetchStokGudangOption();
+    }
+  }
+
   @override
   void dispose() {
     // Dispose of the controller to free up resources
-    _qtyController.dispose();
     _qtyController.dispose();
     super.dispose();
   }

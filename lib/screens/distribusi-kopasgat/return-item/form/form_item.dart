@@ -134,13 +134,13 @@ class _FormItemState extends State<FormItem> {
     _fetchItemOption();
     _getGudangSumberOption();
     _getGudangTujuanOption();
-    // _initializeForm();
 
     if (widget.editBarang != null) {
       setState(() {
         itemData = widget.editBarang;
         _fetchFilterItem(itemData['barang_id'].toString());
         _qtyController.text = itemData['qty'].toString();
+        _fetchStokGudangOption();
       });
     }
   }
@@ -160,6 +160,8 @@ class _FormItemState extends State<FormItem> {
 
       // Now safely update UI
       setState(() {});
+    } else {
+      _fetchStokGudangOption();
     }
   }
 

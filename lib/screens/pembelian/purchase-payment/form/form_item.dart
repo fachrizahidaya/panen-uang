@@ -40,6 +40,7 @@ class _FormItemState extends State<FormItem> {
     'faktur_pembelian': '',
     'jumlah_terutang': 0,
     'jumlah_pembayaran': 0,
+    'total_pembayaran': 0,
     'nomor': '',
     'diskon': 0,
     'total': 0,
@@ -86,6 +87,8 @@ class _FormItemState extends State<FormItem> {
   Future<void> _submit() async {
     if (_formBarangKey.currentState!.validate()) {
       _formBarangKey.currentState?.save();
+      widget.onHandleChangeInput(
+          'jumlah_pembayaran', dataBarang['jumlah_pembayaran']);
       widget.onHandleChangeInput(
           'total_pembayaran', dataBarang['total_pembayaran']);
       widget.onHandleChangeInput('subtotal', dataBarang['subtotal']);

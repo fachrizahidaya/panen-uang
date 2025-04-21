@@ -245,15 +245,17 @@ class _FormBarangState extends State<FormBarang> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    ViewText(
-                        viewLabel: 'Stok Tersedia',
-                        viewValue: stokTersedia.toString()),
+                    // ViewText(
+                    //     viewLabel: 'Stok Tersedia',
+                    //     viewValue: stokTersedia.toString()),
                     CustomTheme().vGap('xl'),
                     FormSelect(
                       label: 'Barang',
                       onTap: () => _selectBarang(),
-                      selectedLabel: dataBarang['nama_barang'],
-                      selectedValue: dataBarang['barang_id'],
+                      selectedLabel: dataBarang['nama_barang'] ??
+                          dataBarang['barang']['nama'],
+                      selectedValue:
+                          dataBarang['barang_id'] ?? dataBarang['barang']['id'],
                       required: true,
                     ),
                     CustomTheme().vGap('xl'),
@@ -263,9 +265,11 @@ class _FormBarangState extends State<FormBarang> {
                       onChange: (value) {
                         setState(() {
                           dataBarang['satuan_id'] = value;
+                          dataBarang['barang']['satuan_beli_id'] = value;
                         });
                       },
-                      selectedValue: dataBarang['satuan_id'],
+                      selectedValue: dataBarang['satuan_id'] ??
+                          dataBarang['barang']['satuan_beli_id'],
                       req: true,
                     ),
                     CustomTheme().vGap('xl'),
@@ -277,28 +281,23 @@ class _FormBarangState extends State<FormBarang> {
                       onChange: (value) => {
                         setState(
                           () {
-                            if (value <= stokTersedia) {
-                              dataBarang['qty'] = value;
-                              dataBarang['subtotal'] =
-                                  (value * dataBarang['harga_satuan']);
-                              _subTotalController.text = Helper()
-                                  .numberFormat(
-                                      (value * dataBarang['harga_satuan']))
-                                  .toString();
-                              dataBarang['total'] =
-                                  (value * dataBarang['harga_satuan']) -
-                                      dataBarang['diskon'];
-                              _totalController.text = Helper()
-                                  .numberFormat(
-                                      (value * dataBarang['harga_satuan']) -
-                                          dataBarang['diskon'])
-                                  .toString();
-                              dataBarang['qty'] = value;
-                              _qtyController.text = value.toString();
-                            } else {
-                              _qtyController.text =
-                                  dataBarang['qty'].toString();
-                            }
+                            dataBarang['qty'] = value;
+                            dataBarang['subtotal'] =
+                                (value * dataBarang['harga_satuan']);
+                            _subTotalController.text = Helper()
+                                .numberFormat(
+                                    (value * dataBarang['harga_satuan']))
+                                .toString();
+                            dataBarang['total'] =
+                                (value * dataBarang['harga_satuan']) -
+                                    dataBarang['diskon'];
+                            _totalController.text = Helper()
+                                .numberFormat(
+                                    (value * dataBarang['harga_satuan']) -
+                                        dataBarang['diskon'])
+                                .toString();
+                            dataBarang['qty'] = value;
+                            _qtyController.text = value.toString();
                           },
                         ),
                       },

@@ -172,7 +172,7 @@ class _PurchaseInvoiceDetailScreenState
                     },
                     itemBuilder: (BuildContext context) {
                       return [
-                        if (data[0]['status'] == 'Diterima')
+                        if (data[0]['status'] == 'Belum Dibayar')
                           const PopupMenuItem<String>(
                             value: 'Delete',
                             child: Text('Delete'),
