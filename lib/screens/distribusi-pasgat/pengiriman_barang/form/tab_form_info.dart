@@ -3,6 +3,8 @@ import 'package:intl/intl.dart';
 import 'package:panen_uang_app/components/form/form_dropdown.dart';
 import 'package:panen_uang_app/components/form/form_group.dart';
 import 'package:panen_uang_app/components/form/form_group_text_multiline.dart';
+import 'package:panen_uang_app/components/form/form_select.dart';
+import 'package:panen_uang_app/components/form/select_dialog.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/models/master-data/pasgat.dart';
 import 'package:provider/provider.dart';
@@ -78,6 +80,59 @@ class _TabFormInfoState extends State<TabFormInfo> {
     super.dispose();
   }
 
+  _selectItem() {
+    showModalBottomSheet(
+      context: context,
+      useSafeArea: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(16),
+        ),
+      ),
+      backgroundColor: Colors.white,
+      isScrollControlled: true,
+      builder: (BuildContext context) {
+        return SelectDialog(
+            label: 'Pasgat',
+            options: widget.pasgatOption,
+            selected: widget.formData['pasgat_id'].toString(),
+            handleChangeValue: (e) {
+              setState(() {
+                widget.formData['pasgat_id'] = e['value'].toString();
+                widget.formData['nama_pasgat'] = e['label'].toString();
+              });
+              _getDataPasgat(e['value'].toString());
+            });
+      },
+    );
+  }
+
+  _selectKurir() {
+    showModalBottomSheet(
+      context: context,
+      useSafeArea: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(16),
+        ),
+      ),
+      backgroundColor: Colors.white,
+      isScrollControlled: true,
+      builder: (BuildContext context) {
+        return SelectDialog(
+            label: 'Kurir',
+            options: widget.kurirOption,
+            selected: widget.formData['kurir_id'].toString(),
+            handleChangeValue: (e) {
+              setState(() {
+                widget.formData['kurir_id'] = e['value'].toString();
+                widget.formData['nama_kurir'] = e['label'].toString();
+              });
+            });
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -138,17 +193,24 @@ class _TabFormInfoState extends State<TabFormInfo> {
                 req: true,
               ),
               CustomTheme().vGap('xl'),
-              FormDropdown(
+              // FormDropdown(
+              //   label: 'Pasgat',
+              //   options: widget.pasgatOption,
+              //   onChange: (value) {
+              //     setState(() {
+              //       widget.formData['pasgat_id'] = value;
+              //       _getDataPasgat(value.toString());
+              //     });
+              //   },
+              //   selectedValue: widget.formData['pasgat_id'],
+              //   req: true,
+              // ),
+              FormSelect(
                 label: 'Pasgat',
-                options: widget.pasgatOption,
-                onChange: (value) {
-                  setState(() {
-                    widget.formData['pasgat_id'] = value;
-                    _getDataPasgat(value.toString());
-                  });
-                },
-                selectedValue: widget.formData['pasgat_id'],
-                req: true,
+                onTap: () => _selectItem(),
+                selectedLabel: widget.formData['nama_pasgat']?.toString() ?? '',
+                selectedValue: widget.formData['pasgat_id']?.toString() ?? '',
+                required: true,
               ),
               CustomTheme().vGap('xl'),
               FormGroupTextMultiline(
@@ -224,15 +286,22 @@ class _TabFormInfoState extends State<TabFormInfo> {
                 req: true,
               ),
               CustomTheme().vGap('xl'),
-              FormDropdown(
+              // FormDropdown(
+              //   label: 'Kurir',
+              //   options: widget.kurirOption,
+              //   onChange: (value) {
+              //     setState(() {
+              //       widget.formData['kurir_id'] = value;
+              //     });
+              //   },
+              //   selectedValue: widget.formData['kurir_id'],
+              // ),
+              FormSelect(
                 label: 'Kurir',
-                options: widget.kurirOption,
-                onChange: (value) {
-                  setState(() {
-                    widget.formData['kurir_id'] = value;
-                  });
-                },
-                selectedValue: widget.formData['kurir_id'],
+                onTap: () => _selectKurir(),
+                selectedLabel: widget.formData['nama_kurir']?.toString() ?? '',
+                selectedValue: widget.formData['kurir_id']?.toString() ?? '',
+                required: true,
               ),
               CustomTheme().vGap('xl'),
               FormGroupTextMultiline(

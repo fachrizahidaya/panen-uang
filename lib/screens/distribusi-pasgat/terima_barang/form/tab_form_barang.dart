@@ -32,10 +32,12 @@ class _TabFormBarangState extends State<TabFormBarang> {
         .toList();
   }
 
-  Future<void> _getPengirimanOnprogressOption(kopasgatId) async {
+  Future<void> _getPengirimanOnprogressOption(kopasgatId, pasgatId) async {
     await Provider.of<DistribusiPasgatProvider>(context, listen: false)
-        .getDataListOption('/pengiriman-barang-pasgat/on-progress',
-            {'kopasgat_id': kopasgatId.toString()});
+        .getDataListOption('/pengiriman-barang-pasgat/on-progress', {
+      'kopasgat_id': kopasgatId.toString(),
+      'pasgat_id': pasgatId.toString()
+    });
     // ignore: use_build_context_synchronously
     final result = Provider.of<DistribusiPasgatProvider>(context, listen: false)
         .dataListOption;
@@ -148,7 +150,8 @@ class _TabFormBarangState extends State<TabFormBarang> {
   void initState() {
     super.initState();
 
-    _getPengirimanOnprogressOption(widget.formData['kopasgat_id']);
+    _getPengirimanOnprogressOption(
+        widget.formData['kopasgat_id'], widget.formData['pasgat_id']);
   }
 
   @override

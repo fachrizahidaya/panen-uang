@@ -11,13 +11,16 @@ class TabItem extends StatefulWidget {
   final Function hitungTotal;
   // ignore: prefer_typing_uninitialized_variables
   final onHandleChangeInput;
+  final Function(List<dynamic>) onItemListChanged;
 
-  const TabItem(
-      {super.key,
-      required this.arrItem,
-      required this.formData,
-      required this.hitungTotal,
-      this.onHandleChangeInput});
+  const TabItem({
+    super.key,
+    required this.arrItem,
+    required this.formData,
+    required this.hitungTotal,
+    this.onHandleChangeInput,
+    required this.onItemListChanged,
+  });
 
   @override
   State<TabItem> createState() => _TabItemState();
@@ -47,6 +50,7 @@ class _TabItemState extends State<TabItem> {
     ).then((value) => value != null
         ? setState(() {
             widget.arrItem.add(value);
+            widget.hitungTotal();
           })
         : null);
   }

@@ -63,6 +63,7 @@ class _TabItemState extends State<TabItem> {
     if (id != null && !arrSelected.contains(id)) {
       setState(() {
         arrSelected.add(id);
+        // widget.hitungTotal();
       });
     }
   }

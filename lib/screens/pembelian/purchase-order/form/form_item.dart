@@ -127,7 +127,7 @@ class _FormItemState extends State<FormItem> {
         _subTotalController.text =
             Helper().numberFormat(dataBarang['subtotal']).toString();
       });
-    }
+    } else {}
   }
 
   _selectBarang() {
@@ -251,11 +251,11 @@ class _FormItemState extends State<FormItem> {
                       onChange: (value) {
                         setState(() {
                           dataBarang['satuan_id'] = value;
-                          dataBarang['satuan']['id'] = value;
+                          dataBarang['barang']['satuan_beli_id'] = value;
                         });
                       },
-                      selectedValue:
-                          dataBarang['satuan_id'] ?? dataBarang['satuan']['id'],
+                      selectedValue: dataBarang['satuan_id'] ??
+                          dataBarang['barang']['satuan_beli_id'],
                       req: true,
                     ),
                     CustomTheme().vGap('xl'),

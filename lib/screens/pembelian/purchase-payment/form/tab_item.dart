@@ -195,6 +195,7 @@ class _TabItemState extends State<TabItem> {
     ).then((value) => value != null
         ? setState(() {
             widget.arrItem[index] = value;
+            widget.hitungTotal();
           })
         : null);
   }
@@ -221,7 +222,7 @@ class _TabItemState extends State<TabItem> {
   }
 
   void _deleteItem(int index) {
-    final deleteItem = widget.arrItem[index];
+    final deleteItem = widget.formData['faktur'][index];
     final referensiId = deleteItem['faktur_pembelian_id'];
 
     showDialog(
@@ -237,7 +238,7 @@ class _TabItemState extends State<TabItem> {
           TextButton(
             onPressed: () {
               setState(() {
-                widget.arrItem.removeAt(index);
+                widget.formData['faktur'].removeAt(index);
 
                 // Remove referensi_id from arrSelected if it exists
                 if (referensiId != null && arrSelected.contains(referensiId)) {
@@ -252,6 +253,7 @@ class _TabItemState extends State<TabItem> {
         ],
       ),
     );
+    widget.hitungTotal();
   }
 
   @override

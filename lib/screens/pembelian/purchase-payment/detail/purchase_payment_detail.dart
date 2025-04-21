@@ -117,6 +117,7 @@ class _PurchasePaymentDetailScreenState
   @override
   Widget build(BuildContext context) {
     final List<dynamic> data = purchasePaymentData;
+    print('d: $data');
 
     return DefaultTabController(
       length: 2,
@@ -126,7 +127,7 @@ class _PurchasePaymentDetailScreenState
           bottom: const TabBar(
             tabs: [
               Tab(text: 'Informasi'),
-              Tab(text: 'Daftar Barang'),
+              Tab(text: 'Daftar Faktur'),
             ],
             labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.w400),
           ),

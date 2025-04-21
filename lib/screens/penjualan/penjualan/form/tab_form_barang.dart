@@ -48,6 +48,7 @@ class _TabFormBarangState extends State<TabFormBarang> {
         ? {
             setState(() {
               widget.arrBarang.add(value);
+              widget.hitungTotal();
             }),
           }
         : null);

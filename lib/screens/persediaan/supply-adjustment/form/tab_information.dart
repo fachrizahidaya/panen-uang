@@ -3,6 +3,8 @@ import 'package:intl/intl.dart';
 import 'package:panen_uang_app/components/form/form_dropdown.dart';
 import 'package:panen_uang_app/components/form/form_group.dart';
 import 'package:panen_uang_app/components/form/form_group_text_multiline.dart';
+import 'package:panen_uang_app/components/form/form_select.dart';
+import 'package:panen_uang_app/components/form/select_dialog.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/models/persediaan/user_category.dart';
 
@@ -34,7 +36,12 @@ class _TabInformationState extends State<TabInformation> {
     try {
       await _userCategoryService.getDataOption();
       setState(() {
-        userOption = _userCategoryService.dataListOption;
+        userOption = _userCategoryService.dataListOption
+            .map((item) => {
+                  'label': item['label'],
+                  'value': item['value'].toString(), // force to String
+                })
+            .toList();
       });
     } catch (e) {
       throw Exception("Error fetching user option: $e");
@@ -66,6 +73,32 @@ class _TabInformationState extends State<TabInformation> {
     }
   }
 
+  _selectItem() {
+    showModalBottomSheet(
+      context: context,
+      useSafeArea: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(16),
+        ),
+      ),
+      backgroundColor: Colors.white,
+      isScrollControlled: true,
+      builder: (BuildContext context) {
+        return SelectDialog(
+            label: 'Penanggung Jawab',
+            options: itemOption,
+            selected: widget.formData['user_id'].toString(),
+            handleChangeValue: (e) {
+              setState(() {
+                widget.formData['user_id'] = e['value'].toString();
+                widget.formData['nama_user'] = e['label'].toString();
+              });
+            });
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -75,24 +108,24 @@ class _TabInformationState extends State<TabInformation> {
           padding: CustomTheme().padding('card'),
           child: Column(
             children: [
-              FormDropdown(
-                label: 'Penanggung Jawab',
-                options: userOption,
-                onChange: (value) {
-                  setState(() {
-                    widget.onHandleChangeInput('user_id', value);
-                  });
-                },
-                selectedValue: widget.formData['user_id'],
-                req: true,
-              ),
-              // FormSelect(
+              // FormDropdown(
               //   label: 'Penanggung Jawab',
-              //   onTap: () => _selectItem(),
-              //   selectedLabel: itemData['label'],
-              //   selectedValue: itemData['value'].toString(),
-              //   required: true,
+              //   options: userOption,
+              //   onChange: (value) {
+              //     setState(() {
+              //       widget.onHandleChangeInput('user_id', value);
+              //     });
+              //   },
+              //   selectedValue: widget.formData['user_id'],
+              //   req: true,
               // ),
+              FormSelect(
+                label: 'Penanggung Jawab',
+                onTap: () => _selectItem(),
+                selectedLabel: widget.formData['nama_user']?.toString() ?? '',
+                selectedValue: widget.formData['user_id']?.toString() ?? '',
+                required: true,
+              ),
               CustomTheme().vGap('xl'),
               FormGroup(
                 label: 'Tanggal',

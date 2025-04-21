@@ -3,6 +3,8 @@ import 'package:intl/intl.dart';
 import 'package:panen_uang_app/components/form/form_dropdown.dart';
 import 'package:panen_uang_app/components/form/form_group.dart';
 import 'package:panen_uang_app/components/form/form_group_text_multiline.dart';
+import 'package:panen_uang_app/components/form/form_select.dart';
+import 'package:panen_uang_app/components/form/select_dialog.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/models/persediaan/warehouse.dart';
 
@@ -40,7 +42,12 @@ class _TabInformationState extends State<TabInformation> {
     try {
       await _warehouseService.fetchOption(isInitialLoad: true);
       setState(() {
-        warehouseOption = _warehouseService.listOption;
+        warehouseOption = _warehouseService.listOption
+            .map((item) => {
+                  'label': item['label'],
+                  'value': item['value'].toString(),
+                })
+            .toList();
       });
     } catch (e) {
       throw Exception("Error fetching warehouse option: $e");
@@ -67,6 +74,58 @@ class _TabInformationState extends State<TabInformation> {
     } catch (e) {
       throw Exception("Error fetching barang option: $e");
     }
+  }
+
+  _selectItemWarehouseFrom() {
+    showModalBottomSheet(
+      context: context,
+      useSafeArea: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(16),
+        ),
+      ),
+      backgroundColor: Colors.white,
+      isScrollControlled: true,
+      builder: (BuildContext context) {
+        return SelectDialog(
+            label: 'Gudang Sumber',
+            options: warehouseOption,
+            selected: widget.formData['gudang_sumber_id'].toString(),
+            handleChangeValue: (e) {
+              setState(() {
+                widget.formData['gudang_sumber_id'] = e['value'].toString();
+                widget.formData['nama_gudang_sumber'] = e['label'].toString();
+              });
+            });
+      },
+    );
+  }
+
+  _selectItemWarehouseTo() {
+    showModalBottomSheet(
+      context: context,
+      useSafeArea: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(16),
+        ),
+      ),
+      backgroundColor: Colors.white,
+      isScrollControlled: true,
+      builder: (BuildContext context) {
+        return SelectDialog(
+            label: 'Gudang Tujuan',
+            options: warehouseOption,
+            selected: widget.formData['gudang_tujuan_id'].toString(),
+            handleChangeValue: (e) {
+              setState(() {
+                widget.formData['gudang_tujuan_id'] = e['value'].toString();
+                widget.formData['nama_gudang_tujuan'] = e['label'].toString();
+              });
+            });
+      },
+    );
   }
 
   @override
@@ -145,43 +204,47 @@ class _TabInformationState extends State<TabInformation> {
                 req: true,
               ),
               CustomTheme().vGap('xl'),
-              FormDropdown(
-                label: 'Gudang Sumber',
-                options: warehouseOption,
-                onChange: (value) {
-                  setState(() {
-                    widget.onHandleChangeInput('gudang_sumber_id', value);
-                  });
-                },
-                selectedValue: widget.formData['gudang_sumber_id'],
-                req: true,
-              ),
-              // FormSelect(
+              // FormDropdown(
               //   label: 'Gudang Sumber',
-              //   onTap: () => _selectItemWarehouseFrom(),
-              //   selectedLabel: itemDataWarehouseFrom['label'].toString(),
-              //   selectedValue: itemDataWarehouseFrom['value'].toString(),
-              //   required: true,
+              //   options: warehouseOption,
+              //   onChange: (value) {
+              //     setState(() {
+              //       widget.onHandleChangeInput('gudang_sumber_id', value);
+              //     });
+              //   },
+              //   selectedValue: widget.formData['gudang_sumber_id'],
+              //   req: true,
               // ),
-              CustomTheme().vGap('xl'),
-              FormDropdown(
-                label: 'Gudang Tujuan',
-                options: warehouseOption,
-                onChange: (value) {
-                  setState(() {
-                    widget.onHandleChangeInput('gudang_tujuan_id', value);
-                  });
-                },
-                selectedValue: widget.formData['gudang_tujuan_id'],
-                req: true,
+              FormSelect(
+                label: 'Gudang Sumber',
+                onTap: () => _selectItemWarehouseFrom(),
+                selectedLabel:
+                    widget.formData['nama_gudang_sumber']?.toString() ?? '',
+                selectedValue:
+                    widget.formData['gudang_sumber_id']?.toString() ?? '',
+                required: true,
               ),
-              // FormSelect(
+              CustomTheme().vGap('xl'),
+              // FormDropdown(
               //   label: 'Gudang Tujuan',
-              //   onTap: () => _selectItemWarehouseTo(),
-              //   selectedLabel: itemDataWarehouseTo['label'].toString(),
-              //   selectedValue: itemDataWarehouseTo['value'].toString(),
-              //   required: true,
+              //   options: warehouseOption,
+              //   onChange: (value) {
+              //     setState(() {
+              //       widget.onHandleChangeInput('gudang_tujuan_id', value);
+              //     });
+              //   },
+              //   selectedValue: widget.formData['gudang_tujuan_id'],
+              //   req: true,
               // ),
+              FormSelect(
+                label: 'Gudang Tujuan',
+                onTap: () => _selectItemWarehouseTo(),
+                selectedLabel:
+                    widget.formData['nama_gudang_tujuan']?.toString() ?? '',
+                selectedValue:
+                    widget.formData['gudang_tujuan_id']?.toString() ?? '',
+                required: true,
+              ),
               CustomTheme().vGap('xl'),
               FormGroupTextMultiline(
                 label: 'Catatan',
