@@ -45,6 +45,7 @@ class _CreatePurchaseOrderScreenState extends State<CreatePurchaseOrderScreen> {
   @override
   void initState() {
     super.initState();
+    print('e: ${widget.existingData}');
     if (widget.existingData != null) {
       _formData['pemasok_id'] = widget.existingData!['pemasok_id'] ?? '';
       _formData['tanggal'] = widget.existingData!['tanggal'] ?? '';

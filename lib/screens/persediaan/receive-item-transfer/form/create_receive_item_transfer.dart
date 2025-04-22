@@ -33,31 +33,32 @@ class _CreateReceiveItemTransferScreenState
   void onHandleChangeInput(fieldName, value) {
     setState(() {
       _formData[fieldName] = value;
+      print('f: $_formData');
     });
   }
 
   Future<void> _submit() async {
     try {
-      if (_arrItem.isNotEmpty) {
-        if (_formKey.currentState!.validate()) {
-          _formKey.currentState?.save();
-          _formData['barang'] = _arrItem;
+      // if (_arrItem.isNotEmpty) {
+      if (_formKey.currentState!.validate()) {
+        _formKey.currentState?.save();
+        // _formData['barang'] = _arrItem;
 
-          await Provider.of<ReceiveItemTransferProviderService>(context,
-                  listen: false)
-              .addReceiveItemTransfer(_formData);
+        await Provider.of<ReceiveItemTransferProviderService>(context,
+                listen: false)
+            .addReceiveItemTransfer(_formData);
 
-          // ignore: use_build_context_synchronously
-          Navigator.pop(context, true);
-        }
-      } else {
-        showDialog(
-          context: context,
-          builder: (context) {
-            return const ErrorPopup(message: "Barang wajib diisi!");
-          },
-        );
+        // ignore: use_build_context_synchronously
+        Navigator.pop(context, true);
       }
+      // } else {
+      //   showDialog(
+      //     context: context,
+      //     builder: (context) {
+      //       return const ErrorPopup(message: "Barang wajib diisi!");
+      //     },
+      //   );
+      // }
     } catch (e) {
       // ignore: use_build_context_synchronously
       Navigator.pop(context);

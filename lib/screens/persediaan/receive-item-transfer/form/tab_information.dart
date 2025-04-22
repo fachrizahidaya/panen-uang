@@ -76,6 +76,8 @@ class _TabInformationState extends State<TabInformation> {
         _gudangSumberController.text =
             tempGudangSumber[0]['gudang_sumber']['nama'];
         gudangSumberName = tempGudangSumber[0]['gudang_sumber']['nama'];
+        widget.onHandleChangeInput('gudang_sumber_id',
+            tempGudangSumber[0]['gudang_sumber_id'].toString());
       });
     } catch (e) {
       throw Exception("Error get gudang sumber option: $e");
@@ -99,6 +101,8 @@ class _TabInformationState extends State<TabInformation> {
         _gudangTujuanController.text =
             tempGudangTujuan[0]['gudang_tujuan']['nama'];
         gudangTujuanName = tempGudangTujuan[0]['gudang_tujuan']['nama'];
+        widget.onHandleChangeInput('gudang_tujuan_id',
+            tempGudangTujuan[0]['gudang_tujuan_id'].toString());
       });
     } catch (e) {
       throw Exception("Error get gudang tujuan option: $e");
@@ -194,8 +198,7 @@ class _TabInformationState extends State<TabInformation> {
                   options: pemindahanOption.toSet().toList(),
                   onChange: (value) {
                     setState(() {
-                      widget.onHandleChangeInput(
-                          'pemindahan_barang_id', value.toString());
+                      widget.onHandleChangeInput('pemindahan_barang_id', value);
                       _getBarangOption(value.toString());
                       _getGudangSumberOption(value.toString());
                       _getGudangTujuanOption(value.toString());

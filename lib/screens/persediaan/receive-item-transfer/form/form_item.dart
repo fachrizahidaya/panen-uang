@@ -32,6 +32,7 @@ class _FormItemState extends State<FormItem> {
   final TextEditingController _hargaSatuanController = TextEditingController();
   final TextEditingController _totalController = TextEditingController();
   final TextEditingController _qtyController = TextEditingController();
+  final TextEditingController _qtyTerimaController = TextEditingController();
 
   late List<dynamic> barangOption = [];
   late List<dynamic> dataViewBarang = [];
@@ -127,6 +128,7 @@ class _FormItemState extends State<FormItem> {
         dataBarang = widget.editBarang;
         _fetchFilterItem(dataBarang['barang_id'].toString());
         _qtyController.text = dataBarang['qty'].toString();
+        _qtyTerimaController.text = dataBarang['qty_terima'].toString();
       });
     }
   }
@@ -286,35 +288,35 @@ class _FormItemState extends State<FormItem> {
                       viewValue: widget.editBarang['satuan']['nama'],
                     ),
                     CustomTheme().vGap('xl'),
-                    // FormInputNumber(
-                    //   formController: _qtyController,
-                    //   label: 'Qty Kirim',
-                    //   required: false,
-                    //   fieldName: 'qty',
-                    //   onChange: (value) => {},
-                    //   disabled: true,
-                    // ),
+                    FormInputNumber(
+                      formController: _qtyController,
+                      label: 'Qty Kirim',
+                      required: false,
+                      fieldName: 'qty',
+                      onChange: (value) => {},
+                      disabled: true,
+                    ),
                     CustomTheme().vGap('xl'),
-                    // FormInputNumber(
-                    //   formController: _qtyController,
-                    //   label: 'Qty Terima',
-                    //   required: false,
-                    //   fieldName: 'qty_terima',
-                    //   onChange: (value) => {
-                    //     setState(
-                    //       () {
-                    //         if (value <= stokTersedia) {
-                    //           dataBarang['qty'] = value;
+                    FormInputNumber(
+                      formController: _qtyTerimaController,
+                      label: 'Qty Terima',
+                      required: false,
+                      fieldName: 'qty_terima',
+                      onChange: (value) => {
+                        setState(
+                          () {
+                            if (value <= dataBarang['qty']) {
+                              dataBarang['qty_terima'] = value;
 
-                    //           _qtyController.text = value.toString();
-                    //         } else {
-                    //           _qtyController.text =
-                    //               dataBarang['qty_terima'].toString();
-                    //         }
-                    //       },
-                    //     ),
-                    //   },
-                    // ),
+                              _qtyTerimaController.text = value.toString();
+                            } else {
+                              _qtyTerimaController.text =
+                                  dataBarang['qty_terima'].toString();
+                            }
+                          },
+                        ),
+                      },
+                    ),
                   ],
                 ),
               ),
