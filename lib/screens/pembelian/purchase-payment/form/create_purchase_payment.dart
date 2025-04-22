@@ -44,7 +44,7 @@ class _CreatePurchasePaymentScreenState
       // if (_arrItem.isNotEmpty) {
       if (_formKey.currentState!.validate()) {
         _formKey.currentState?.save();
-        _formData['faktur'] = _arrItem;
+        _formData['barang'] = _arrItem;
 
         await Provider.of<PurchasePaymentProviderService>(context,
                 listen: false)

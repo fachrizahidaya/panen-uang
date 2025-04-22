@@ -33,7 +33,7 @@ class _FormItemState extends State<FormItem> {
   final TextEditingController _totalController = TextEditingController();
 
   Map<String, dynamic> dataBarang = {
-    'barang': {'id': null, 'nama': ''},
+    'faktur': {'id': null, 'nama': ''},
     'referensi_dari': '',
     'faktur_pembelian_id': null,
     'faktur_pembelian_barang_id': null,

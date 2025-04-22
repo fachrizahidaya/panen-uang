@@ -33,7 +33,6 @@ class _CreateReceiveItemTransferScreenState
   void onHandleChangeInput(fieldName, value) {
     setState(() {
       _formData[fieldName] = value;
-      print('f: $_formData');
     });
   }
 
