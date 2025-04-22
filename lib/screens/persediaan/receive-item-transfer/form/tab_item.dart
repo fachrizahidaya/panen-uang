@@ -47,7 +47,6 @@ class _TabItemState extends State<TabItem> {
 
   _editItem(index) {
     final editItem = widget.formData['barang'][index];
-    print('e: $editItem');
 
     showModalBottomSheet(
       context: context,

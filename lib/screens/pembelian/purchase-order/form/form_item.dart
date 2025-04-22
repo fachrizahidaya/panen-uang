@@ -92,8 +92,10 @@ class _FormItemState extends State<FormItem> {
 
       List<dynamic> tempSatuanBarang = [];
       for (var value in _itemService.dataView[0]['satuan_barang']) {
-        tempSatuanBarang.add(
-            {'label': value['satuan']['nama'], 'value': value['satuan_id']});
+        tempSatuanBarang.add({
+          'label': value['satuan']['nama'] ?? value['nama_satuan'],
+          'value': value['satuan_id']
+        });
       }
       setState(() {
         dataViewBarang = _itemService.dataView;
@@ -119,7 +121,9 @@ class _FormItemState extends State<FormItem> {
     if (widget.editBarang != null) {
       setState(() {
         dataBarang = widget.editBarang;
-        _fetchFilterBarang(dataBarang['barang_id'].toString());
+        _fetchFilterBarang(dataBarang['barang_id'] != null
+            ? dataBarang['barang_id'].toString()
+            : dataBarang['barang']['id'].toString());
         _qtyController.text = dataBarang['qty'].toString();
         _diskonController.text = dataBarang['diskon'].toString();
         _totalController.text =

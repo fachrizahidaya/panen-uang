@@ -49,7 +49,7 @@ class _FormItemInvoiceState extends State<FormItemInvoice> {
                 listFakturPending.add({
                   'pembayaran_pembelian_id': item['pembayaran_pembelian_id'],
                   'pengiriman_barang_pasgat_detail_id': item['id'],
-                  'barang_id': item['barang_id'],
+                  'faktur_id': item['faktur_id'],
                   'no_pembayaran': item['pembayaran_pembelian']['nomor'],
                   'sku': item['barang'].sku,
                   'nama_barang': item['barang']['nama'],
@@ -66,7 +66,7 @@ class _FormItemInvoiceState extends State<FormItemInvoice> {
               listFakturPending.add({
                 'pembayaran_pembelian_id': item['pembayaran_pembelian_id'],
                 'pengiriman_barang_pasgat_detail_id': item['id'],
-                'barang_id': item['barang_id'],
+                'faktur_id': item['faktur_id'],
                 'no_pembayaran': item['pembayaran_pembelian']['nomor'],
                 'sku': item['barang']['sku'],
                 'nama_barang': item['barang']['nama'],
