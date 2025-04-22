@@ -80,6 +80,10 @@ class _FormItemState extends State<FormItem> {
         gudangTujuanOption = _gudangTujuanService.listOptionPusat;
         dataBarang['gudang_id'] = _gudangTujuanService.listOption[0]['value'];
         dataBarang['nama_gudang'] = _gudangTujuanService.listOption[0]['label'];
+        widget.formData['gudang']['id'] =
+            _gudangTujuanService.listOption[0]['value'];
+        widget.formData['gudang']['nama'] =
+            _gudangTujuanService.listOption[0]['label'];
       });
     } catch (e) {
       throw Exception("Error get gudang tujuan option: $e");
@@ -123,13 +127,17 @@ class _FormItemState extends State<FormItem> {
         dataBarang = widget.editBarang;
         _fetchFilterBarang(dataBarang['barang_id'] != null
             ? dataBarang['barang_id'].toString()
-            : dataBarang['barang']['id'].toString());
+            : widget.formData['barang']['id']
+                ? widget.formData['barang']['id'].toString()
+                : dataBarang['barang']['id'].toString());
         _qtyController.text = dataBarang['qty'].toString();
         _diskonController.text = dataBarang['diskon'].toString();
-        _totalController.text =
-            Helper().numberFormat(dataBarang['total']).toString();
-        _subTotalController.text =
-            Helper().numberFormat(dataBarang['subtotal']).toString();
+        _totalController.text = Helper()
+            .numberFormat(dataBarang['total'] ?? widget.formData['total'])
+            .toString();
+        _subTotalController.text = Helper()
+            .numberFormat(dataBarang['subtotal'] ?? widget.formData['subtotal'])
+            .toString();
       });
     } else {}
   }
@@ -149,9 +157,15 @@ class _FormItemState extends State<FormItem> {
         return SelectDialog(
             label: 'Barang',
             options: barangOption,
-            selected: dataBarang['barang_id'].toString(),
+            selected: dataBarang['barang_id'] != null
+                ? dataBarang['barang_id'].toString()
+                : widget.formData['barang']['id'].toString(),
             handleChangeValue: (e) {
               setState(() {
+                widget.formData['barang_id'] = e['value'].toString();
+                widget.formData['nama_barang'] = e['label'].toString();
+                widget.formData['barang']['id'] = e['value'].toString();
+                widget.formData['barang']['nama'] = e['label'].toString();
                 dataBarang['barang_id'] = e['value'].toString();
                 dataBarang['nama_barang'] = e['label'].toString();
                 dataBarang['barang']['id'] = e['value'].toString();
@@ -170,6 +184,8 @@ class _FormItemState extends State<FormItem> {
     setState(() {
       dataBarang['gudang_id'] = filtered.first['value'];
       dataBarang['nama_gudang'] = filtered.first['label'];
+      widget.formData['gudang']['id'] = filtered.first['value'];
+      widget.formData['gudang']['nama'] = filtered.first['label'];
     });
   }
 
@@ -243,9 +259,11 @@ class _FormItemState extends State<FormItem> {
                       label: 'Barang',
                       onTap: () => _selectBarang(),
                       selectedLabel: dataBarang['nama_barang'] ??
-                          dataBarang['barang']['nama'],
-                      selectedValue:
-                          dataBarang['barang_id'] ?? dataBarang['barang']['id'],
+                          dataBarang['barang']['nama'] ??
+                          widget.formData['barang_id'].toString(),
+                      selectedValue: dataBarang['barang_id'] ??
+                          dataBarang['barang']['id'] ??
+                          widget.formData['nama_barang'].toString(),
                       required: true,
                     ),
                     CustomTheme().vGap('xl'),

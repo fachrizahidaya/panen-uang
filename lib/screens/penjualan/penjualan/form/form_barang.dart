@@ -79,7 +79,9 @@ class _FormBarangState extends State<FormBarang> {
         gudangOption = _gudangService.listOption;
         dataBarang['gudang_id'] = _gudangService.listOption[0]['value'];
         dataBarang['nama_gudang'] = _gudangService.listOption[0]['label'];
-
+        widget.formData['gudang']['id'] = _gudangService.listOption[0]['value'];
+        widget.formData['gudang']['nama'] =
+            _gudangService.listOption[0]['label'];
         // dataBarang['nama_gudang'] =
         //     _gudangService.listOption[0]['label'].toString() ?? '';
       });
@@ -136,13 +138,19 @@ class _FormBarangState extends State<FormBarang> {
     if (widget.editBarang != null) {
       setState(() {
         dataBarang = widget.editBarang;
-        _fetchFilterBarang(dataBarang['barang_id'].toString());
+        _fetchFilterBarang(dataBarang['barang_id'] != null
+            ? dataBarang['barang_id'].toString()
+            : widget.formData['barang']['id']
+                ? widget.formData['barang']['id'].toString()
+                : dataBarang['barang']['id'].toString());
         _qtyController.text = dataBarang['qty'].toString();
         _diskonController.text = dataBarang['diskon'].toString();
-        _totalController.text =
-            Helper().numberFormat(dataBarang['total']).toString();
-        _subTotalController.text =
-            Helper().numberFormat(dataBarang['subtotal']).toString();
+        _totalController.text = Helper()
+            .numberFormat(dataBarang['total'] ?? widget.formData['total'])
+            .toString();
+        _subTotalController.text = Helper()
+            .numberFormat(dataBarang['subtotal'] ?? widget.formData['subtotal'])
+            .toString();
       });
     }
   }
@@ -162,9 +170,15 @@ class _FormBarangState extends State<FormBarang> {
         return SelectDialog(
             label: 'Barang',
             options: barangOption,
-            selected: dataBarang['barang_id'].toString(),
+            selected: dataBarang['barang_id'] != null
+                ? dataBarang['barang_id'].toString()
+                : widget.formData['barang']['id'].toString(),
             handleChangeValue: (e) {
               setState(() {
+                widget.formData['barang_id'] = e['value'].toString();
+                widget.formData['nama_barang'] = e['label'].toString();
+                widget.formData['barang']['id'] = e['value'].toString();
+                widget.formData['barang']['nama'] = e['label'].toString();
                 dataBarang['barang_id'] = e['value'].toString();
                 dataBarang['nama_barang'] = e['label'].toString();
                 dataBarang['barang']['id'] = e['value'].toString();
@@ -253,9 +267,11 @@ class _FormBarangState extends State<FormBarang> {
                       label: 'Barang',
                       onTap: () => _selectBarang(),
                       selectedLabel: dataBarang['nama_barang'] ??
-                          dataBarang['barang']['nama'],
-                      selectedValue:
-                          dataBarang['barang_id'] ?? dataBarang['barang']['id'],
+                          dataBarang['barang']['nama'] ??
+                          widget.formData['barang']['id'].toString(),
+                      selectedValue: dataBarang['barang_id'] ??
+                          dataBarang['barang']['id'] ??
+                          widget.formData['barang']['nama'].toString(),
                       required: true,
                     ),
                     CustomTheme().vGap('xl'),
