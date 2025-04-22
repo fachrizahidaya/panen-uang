@@ -38,6 +38,7 @@ class _TabItemState extends State<TabItem> {
 
       setState(() {
         widget.formData['barang'] = tempBarang[0]['detail'];
+        widget.onHandleChangeInput('barang', widget.formData['barang']);
       });
     } catch (e) {
       throw Exception("Error get gudang tujuan option: $e");
@@ -45,7 +46,8 @@ class _TabItemState extends State<TabItem> {
   }
 
   _editItem(index) {
-    final editItem = widget.formData['barang'];
+    final editItem = widget.formData['barang'][index];
+    print('e: $editItem');
 
     showModalBottomSheet(
       context: context,
@@ -120,7 +122,11 @@ class _TabItemState extends State<TabItem> {
                                           ),
                                           CustomTheme().vGap('md'),
                                           Text(
-                                            "${data[index]['qty']} ${data[index]['satuan']['nama']}",
+                                            "Qty Kirim: ${data[index]['qty']} ${data[index]['satuan']['nama']}",
+                                          ),
+                                          CustomTheme().vGap('md'),
+                                          Text(
+                                            "Qty Terima: ${data[index]['qty_terima']} ${data[index]['satuan']['nama']}",
                                           ),
                                         ],
                                       )),
