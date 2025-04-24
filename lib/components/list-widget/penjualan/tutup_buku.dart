@@ -481,8 +481,6 @@ class _FormFilterState extends State<FormFilter> {
 
   @override
   Widget build(BuildContext context) {
-    final authUser = Provider.of<UserProvider>(context, listen: false).user;
-
     setState(() {
       dariTanggalInput.text = widget.params['dari_tanggal'] ?? '';
       sampaiTanggalInput.text = widget.params['sampai_tanggal'] ?? '';

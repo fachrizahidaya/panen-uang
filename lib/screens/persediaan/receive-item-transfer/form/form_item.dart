@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:panen_uang_app/components/dataview/view_text.dart';
-import 'package:panen_uang_app/components/form/form_dropdown.dart';
 import 'package:panen_uang_app/components/form/form_input_number.dart';
-import 'package:panen_uang_app/components/form/form_select.dart';
 import 'package:panen_uang_app/components/form/select_dialog.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/helpers/helper.dart';
@@ -30,7 +28,6 @@ class _FormItemState extends State<FormItem> {
   final ItemService _itemService = ItemService();
   final WarehouseService _gudangService = WarehouseService();
   final TextEditingController _hargaSatuanController = TextEditingController();
-  final TextEditingController _totalController = TextEditingController();
   final TextEditingController _qtyController = TextEditingController();
   final TextEditingController _qtyTerimaController = TextEditingController();
 

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:panen_uang_app/components/dataview/view_text.dart';
 import 'package:panen_uang_app/components/form/form_dropdown.dart';
 import 'package:panen_uang_app/components/form/form_input_number.dart';
 import 'package:panen_uang_app/components/form/form_select.dart';

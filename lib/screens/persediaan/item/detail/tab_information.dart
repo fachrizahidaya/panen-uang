@@ -2,12 +2,10 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:panen_uang_app/components/dataview/view_text.dart';
 import 'package:panen_uang_app/components/form/form_dropdown.dart';
 import 'package:panen_uang_app/components/form/form_input_text.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/models/persediaan/category.dart';
-import 'package:panen_uang_app/models/persediaan/unit.dart';
 
 class TabInformation extends StatefulWidget {
   // ignore: prefer_typing_uninitialized_variables

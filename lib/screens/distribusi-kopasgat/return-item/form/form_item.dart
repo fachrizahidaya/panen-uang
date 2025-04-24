@@ -145,26 +145,6 @@ class _FormItemState extends State<FormItem> {
     }
   }
 
-  Future<void> _initializeForm() async {
-    await _fetchItemOption();
-    await _getGudangSumberOption();
-    await _getGudangTujuanOption();
-
-    if (widget.editBarang != null) {
-      itemData = widget.editBarang;
-      _qtyController.text = itemData['qty'].toString();
-
-      // Wait for filter data and stock
-      await _fetchFilterItem(itemData['barang_id'].toString());
-      await _fetchStokGudangOption();
-
-      // Now safely update UI
-      setState(() {});
-    } else {
-      _fetchStokGudangOption();
-    }
-  }
-
   @override
   void dispose() {
     // Dispose of the controller to free up resources

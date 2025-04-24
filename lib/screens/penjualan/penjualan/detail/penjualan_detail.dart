@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:panen_uang_app/components/popup/delete_popup.dart';
 import 'package:panen_uang_app/components/popup/error_popup.dart';
-import 'package:panen_uang_app/components/popup/loading_popup.dart';
 import 'package:panen_uang_app/components/popup/process_popup.dart';
 import 'package:panen_uang_app/components/popup/success_popup.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/helpers/auth/role_check.dart';
 import 'package:panen_uang_app/helpers/helper.dart';
-import 'package:panen_uang_app/models/master-data/user.dart';
 import 'package:panen_uang_app/models/penjualan/penjualan.dart';
 import 'package:panen_uang_app/providers/user_provider.dart';
 import 'package:panen_uang_app/screens/penjualan/penjualan/detail/tab_barang.dart';
@@ -164,6 +162,7 @@ class _PenjualanDetailScreenState extends State<PenjualanDetailScreen> {
                             Navigator.pop(context); // close ProcessPopup
                             // ignore: use_build_context_synchronously
                             showDialog(
+                              // ignore: use_build_context_synchronously
                               context: context,
                               builder: (context) =>
                                   ErrorPopup(message: e.toString()),

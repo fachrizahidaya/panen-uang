@@ -100,8 +100,6 @@ class PermintaanTutupBukuService extends ChangeNotifier {
 
   final bool _isLoading = false;
   final bool _hasMoreData = true;
-  final int _currentPage = 1;
-  final int _itemsPerPage = 20;
   final List<PermintaanTutupBuku> _penjualan = [];
   List<dynamic> _dataList = [];
   final List<dynamic> _dataView = [];

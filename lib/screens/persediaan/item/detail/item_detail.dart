@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/models/persediaan/item_provider.dart';
 import 'package:panen_uang_app/screens/persediaan/item/detail/tab_information.dart';
-import 'package:panen_uang_app/screens/persediaan/item/detail/tab_mutasi.dart';
 import 'package:panen_uang_app/screens/persediaan/item/detail/tab_purchase.dart';
 import 'package:panen_uang_app/screens/persediaan/item/detail/tab_stok.dart';
 import 'package:panen_uang_app/screens/persediaan/item/detail/tab_supply_sales.dart';

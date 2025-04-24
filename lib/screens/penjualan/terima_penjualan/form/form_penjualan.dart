@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:panen_uang_app/components/badge.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/helpers/helper.dart';
 import 'package:panen_uang_app/models/penjualan/penjualan.dart';
