@@ -22,7 +22,7 @@ class UserCategory {
 }
 
 class UserCategoryService extends ChangeNotifier {
-  final String baseUrl = '${dotenv.env['API_URL']}/users';
+  final String baseUrl = '${dotenv.env['API_URL']}/users/option';
 
   bool _isLoading = false;
   bool _hasMoreData = true;
