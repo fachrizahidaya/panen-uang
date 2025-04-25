@@ -223,7 +223,15 @@ class _DynamicFormBottomSheetState extends State<DynamicFormBottomSheet> {
                 items: field.options
                     ?.map((option) => DropdownMenuItem<String>(
                           value: option,
-                          child: Text(option),
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                                maxWidth: 250), // Adjust as needed
+                            child: Text(
+                              option,
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 1,
+                            ),
+                          ),
                         ))
                     .toList(),
                 isDense: true,
