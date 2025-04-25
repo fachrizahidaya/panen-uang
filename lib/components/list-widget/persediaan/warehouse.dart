@@ -169,6 +169,7 @@ class _WarehouseListWidgetState extends State<WarehouseListWidget> {
             fields.every((field) => field.controller.text.trim().isNotEmpty);
 
         if (isValid) {
+          final warehouseName = nameController.text.trim();
           final int? selectedCategoryId = warehouseCategories
               .firstWhere((category) =>
                   category.label ==
@@ -183,7 +184,6 @@ class _WarehouseListWidgetState extends State<WarehouseListWidget> {
                       .firstWhere((field) => field.label == 'User')
                       .selectedValue)
               .value;
-          final warehouseName = nameController.text.trim();
           final warehouseCategory = fields
                   .firstWhere((field) => field.label == 'Kategori Gudang')
                   .selectedValue ??
@@ -192,13 +192,13 @@ class _WarehouseListWidgetState extends State<WarehouseListWidget> {
                   .firstWhere((field) => field.label == 'User')
                   .selectedValue ??
               '';
-
           final newWarehouse = Warehouse(
               name: warehouseName,
               categoryId: selectedCategoryId,
               category: warehouseCategory,
               user: warehouseUser,
               userId: selectedUserId);
+
           try {
             isSubmitting.value = true;
             String? responseMessage;
@@ -308,11 +308,20 @@ class _WarehouseListWidgetState extends State<WarehouseListWidget> {
                           child: GestureDetector(
                             onTap: () => _showWarehouseForm(warehouse),
                             child: CustomCard(
-                                canUpdate: widget.canUpdate,
-                                child: ListTile(
-                                  title: Text(warehouse.name ?? '-'),
-                                  subtitle: Text(warehouse.category ?? '-'),
-                                )),
+                              canUpdate: widget.canUpdate,
+                              child: ListTile(
+                                title: Text(
+                                  warehouse.name ?? '-',
+                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: 1,
+                                ),
+                                subtitle: Text(
+                                  warehouse.category ?? '-',
+                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: 1,
+                                ),
+                              ),
+                            ),
                           ),
                         );
                       } else {
