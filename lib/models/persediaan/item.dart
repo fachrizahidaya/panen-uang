@@ -161,7 +161,7 @@ class ItemService extends ChangeNotifier {
     await fetchItems(isInitialLoad: true);
   }
 
-  Future<void> addItem(Item newItem, ValueNotifier<bool> isLoading) async {
+  Future<void> addItem(formData) async {
     try {
       SharedPreferences prefs = await SharedPreferences.getInstance();
       String? token = prefs.getString('access_token');
@@ -171,7 +171,7 @@ class ItemService extends ChangeNotifier {
             'Authorization': 'Bearer $token',
             'Content-Type': 'application/json'
           },
-          body: jsonEncode(newItem.toJson()));
+          body: jsonEncode(formData));
 
       if (response.statusCode == 200) {
         await refetchItems();
@@ -188,8 +188,7 @@ class ItemService extends ChangeNotifier {
     }
   }
 
-  Future<void> updateItem(
-      int? id, Item updatedItem, ValueNotifier<bool> isLoading) async {
+  Future<void> updateItem(int? id, formData) async {
     if (id == null) {
       throw Exception('Attempt error');
     }
@@ -204,7 +203,7 @@ class ItemService extends ChangeNotifier {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json',
         },
-        body: jsonEncode(updatedItem.toJson()),
+        body: jsonEncode(formData),
       );
 
       if (response.statusCode == 200) {
@@ -222,7 +221,7 @@ class ItemService extends ChangeNotifier {
     }
   }
 
-  Future<void> deleteItem(int? id, ValueNotifier<bool> isLoading) async {
+  Future<void> deleteItem(int? id) async {
     if (id == null) {
       throw Exception('Attempt error');
     }

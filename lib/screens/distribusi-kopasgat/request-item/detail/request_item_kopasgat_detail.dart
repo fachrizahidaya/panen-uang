@@ -130,6 +130,8 @@ class _RequestItemKopasgatDetailScreenState
         appBar: AppBar(
           title: const Text('Permintaan Barang'),
           bottom: const TabBar(
+            isScrollable: true,
+            tabAlignment: TabAlignment.start,
             tabs: [
               Tab(text: 'Informasi'),
               Tab(text: 'Daftar Barang'),
