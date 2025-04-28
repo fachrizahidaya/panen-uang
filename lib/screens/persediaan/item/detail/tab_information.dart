@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:panen_uang_app/components/dataview/view_text.dart';
 import 'package:panen_uang_app/components/form/form_dropdown.dart';
 import 'package:panen_uang_app/components/form/form_input_text.dart';
 import 'package:panen_uang_app/components/theme.dart';
@@ -80,23 +81,23 @@ class _TabInformationState extends State<TabInformation> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                      // ViewText(
-                      //   viewLabel: 'Nama',
-                      //   viewValue: data[0]['nama'].toString(),
-                      // ),
-                      FormInputText(
-                          label: 'Nama',
-                          fieldName: '',
-                          formController: _namaController,
-                          onChange: (value) {
-                            widget.onHandleChangeInput('nama', value);
-                          }),
+                      ViewText(
+                        viewLabel: 'Nama',
+                        viewValue: data[0]['nama'].toString(),
+                      ),
+                      // FormInputText(
+                      //     label: 'Nama',
+                      //     fieldName: '',
+                      //     formController: _namaController,
+                      //     onChange: (value) {
+                      //       widget.onHandleChangeInput('nama', value);
+                      //     }),
                       CustomTheme().vGap('xl'),
-                      // ViewText(
-                      //   viewLabel: 'Kategori',
-                      //   viewValue:
-                      //       data[0]['kategori_barang']['nama'].toString(),
-                      // ),
+                      ViewText(
+                        viewLabel: 'Kategori',
+                        viewValue:
+                            data[0]['kategori_barang']['nama'].toString(),
+                      ),
                       // FormInputText(
                       //     label: 'Kategori',
                       //     fieldName: '',
@@ -105,42 +106,42 @@ class _TabInformationState extends State<TabInformation> {
                       //       widget.onHandleChangeInput(
                       //           'kategori_barang', value);
                       //     }),
-                      FormDropdown(
-                        label: 'Kategori',
-                        options: categoryOption,
-                        onChange: (value) {
-                          setState(() {
-                            widget.onHandleChangeInput(
-                                'kategori_barang_id', value);
-                          });
-                        },
-                        selectedValue: data[0]['kategori_barang_id'],
-                        req: true,
+                      // FormDropdown(
+                      //   label: 'Kategori',
+                      //   options: categoryOption,
+                      //   onChange: (value) {
+                      //     setState(() {
+                      //       widget.onHandleChangeInput(
+                      //           'kategori_barang_id', value);
+                      //     });
+                      //   },
+                      //   selectedValue: data[0]['kategori_barang_id'],
+                      //   req: true,
+                      // ),
+                      CustomTheme().vGap('xl'),
+                      ViewText(
+                        viewLabel: 'SKU',
+                        viewValue: '${data[0]['sku']}',
                       ),
+                      // FormInputText(
+                      //     label: 'SKU',
+                      //     fieldName: '',
+                      //     formController: _skuController,
+                      //     onChange: (value) {
+                      //       widget.onHandleChangeInput('sku', value);
+                      //     }),
                       CustomTheme().vGap('xl'),
-                      // ViewText(
-                      //   viewLabel: 'SKU',
-                      //   viewValue: '${data[0]['sku']}',
-                      // ),
-                      FormInputText(
-                          label: 'SKU',
-                          fieldName: '',
-                          formController: _skuController,
-                          onChange: (value) {
-                            widget.onHandleChangeInput('sku', value);
-                          }),
-                      CustomTheme().vGap('xl'),
-                      // ViewText(
-                      //   viewLabel: 'Barcode',
-                      //   viewValue: '${data[0]['barcode']}',
-                      // ),
-                      FormInputText(
-                          label: 'Barcode',
-                          fieldName: '',
-                          formController: _barcodeController,
-                          onChange: (value) {
-                            widget.onHandleChangeInput('barcode', value);
-                          }),
+                      ViewText(
+                        viewLabel: 'Barcode',
+                        viewValue: '${data[0]['barcode']}',
+                      ),
+                      // FormInputText(
+                      //     label: 'Barcode',
+                      //     fieldName: '',
+                      //     formController: _barcodeController,
+                      //     onChange: (value) {
+                      //       widget.onHandleChangeInput('barcode', value);
+                      //     }),
                       CustomTheme().vGap('xl'),
                       _selectedImage != null
                           ? Image.file(
@@ -150,10 +151,10 @@ class _TabInformationState extends State<TabInformation> {
                               fit: BoxFit.contain,
                             )
                           : const Text("No image"),
-                      TextButton(
-                        onPressed: _pickImage,
-                        child: const Text("Pilih gambar"),
-                      ),
+                      // TextButton(
+                      //   onPressed: _pickImage,
+                      //   child: const Text("Pilih gambar"),
+                      // ),
                     ])
               : Container(),
         ),
