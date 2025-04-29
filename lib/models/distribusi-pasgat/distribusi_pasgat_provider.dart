@@ -52,9 +52,6 @@ class DistribusiPasgatProvider extends ChangeNotifier {
 
   Future<void> downloadAndPrintPdf(String endPoint, int id) async {
     try {
-      SharedPreferences prefs = await SharedPreferences.getInstance();
-      String? token = prefs.getString('access_token').toString();
-
       final url = Uri.parse('https://mjs.tyntech.net/$endPoint/$id/print-pdf');
       final response = await http.get(
         url,

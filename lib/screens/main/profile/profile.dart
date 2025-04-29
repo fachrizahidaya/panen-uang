@@ -20,6 +20,8 @@ class ProfileScreen extends StatefulWidget {
 
 final List<Map<String, String>> menuList = [
   {"title": "Change Password", "onTap": "", "route": ""},
+  {"title": "Privacy Policy", "onTap": "", "route": "/privacy-policy"},
+  {"title": "Terms and Conditions", "onTap": "", "route": "/terms-conditions"},
 ];
 
 class ChangePasswordService extends ChangeNotifier {

@@ -143,9 +143,6 @@ class TutupBukuService extends ChangeNotifier {
 
   Future<void> downloadAndPrintTutupBukuPdf(id) async {
     try {
-      SharedPreferences prefs = await SharedPreferences.getInstance();
-      String? token = prefs.getString('access_token').toString();
-
       final url = Uri.parse('https://mjs.tyntech.net/tutup-buku/$id/print-pdf');
       final response = await http.get(
         url,

@@ -167,9 +167,6 @@ class PurchaseOrderProviderService extends ChangeNotifier {
 
   Future<void> downloadAndPrintPurchaseOrderPdf(id) async {
     try {
-      SharedPreferences prefs = await SharedPreferences.getInstance();
-      String? token = prefs.getString('access_token').toString();
-
       final url =
           Uri.parse('https://mjs.tyntech.net/pesanan-pembelian/$id/print-pdf');
       final response = await http.get(

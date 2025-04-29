@@ -133,9 +133,6 @@ class ItemTransferProviderService extends ChangeNotifier {
 
   Future<void> downloadAndPrintItemTransferPdf(id) async {
     try {
-      SharedPreferences prefs = await SharedPreferences.getInstance();
-      String? token = prefs.getString('access_token').toString();
-
       final url =
           Uri.parse('https://mjs.tyntech.net/pemindahan-barang/$id/print-pdf');
       final response = await http.get(
