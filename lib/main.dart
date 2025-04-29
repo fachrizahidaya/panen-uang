@@ -54,6 +54,8 @@ import 'package:panen_uang_app/screens/distribusi-pasgat/permintaan_barang/permi
 import 'package:panen_uang_app/screens/distribusi-pasgat/retur_barang/retur_barang_pasgat.dart';
 import 'package:panen_uang_app/screens/distribusi-pasgat/terima_barang/terima_barang_pasgat.dart';
 import 'package:panen_uang_app/screens/main/home.dart';
+import 'package:panen_uang_app/screens/main/profile/privacy_policy.dart';
+import 'package:panen_uang_app/screens/main/profile/terms_conditions.dart';
 import 'package:panen_uang_app/screens/master-data/area.dart';
 import 'package:panen_uang_app/screens/master-data/bank.dart';
 import 'package:panen_uang_app/screens/master-data/courier.dart';
@@ -243,6 +245,8 @@ class MyApp extends StatelessWidget {
             const PermintaanTutupBukuScreen(),
         '/tutup-buku': (context) => const TutupBukuScreen(),
         '/panen-uang': (context) => const PanenUangScreen(),
+        '/privacy-policy': (context) => const PrivacyPolicy(),
+        '/terms-conditions': (context) => const TermsConditions(),
       },
     );
   }
