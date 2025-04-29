@@ -152,9 +152,6 @@ class PenjualanService extends ChangeNotifier {
 
   Future<void> downloadAndPrintPenjualanPdf(id) async {
     try {
-      SharedPreferences prefs = await SharedPreferences.getInstance();
-      String? token = prefs.getString('access_token').toString();
-
       final url = Uri.parse('https://mjs.tyntech.net/penjualan/$id/print-pdf');
       final response = await http.get(
         url,
