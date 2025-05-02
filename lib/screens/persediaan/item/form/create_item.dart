@@ -38,6 +38,25 @@ class _CreateItemScreenState extends State<CreateItemScreen> {
     });
   }
 
+  @override
+  void initState() {
+    super.initState();
+    if (widget.existingData != null) {
+      print('e: ${widget.existingData}');
+      _formData['nama'] = widget.existingData!['nama'] ?? '';
+      _formData['sku'] = widget.existingData!['sku'] ?? '';
+      _formData['barcode'] = widget.existingData!['barcode'] ?? '';
+      _formData['harga_beli'] = widget.existingData!['harga_beli'] ?? '';
+      _formData['min_stok'] = widget.existingData!['min_stok'] ?? '';
+      _formData['kategori_barang_id'] =
+          widget.existingData!['kategori_barang_id'];
+      _formData['satuan_beli_id'] = widget.existingData!['satuan_beli_id'];
+      _arrItem = List.from(widget.existingData!['satuan_barang'] ?? []);
+    } else {
+      _arrItem = [];
+    }
+  }
+
   Future<void> _submit() async {
     try {
       if (_arrItem.isNotEmpty) {
@@ -78,17 +97,6 @@ class _CreateItemScreenState extends State<CreateItemScreen> {
           return ErrorPopup(message: e.toString());
         },
       );
-    }
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    if (widget.existingData != null) {
-      _arrItem =
-          List.from(widget.existingData!['pesanan_pembelian_barang'] ?? []);
-    } else {
-      _arrItem = [];
     }
   }
 
