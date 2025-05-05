@@ -42,7 +42,6 @@ class _CreateItemScreenState extends State<CreateItemScreen> {
   void initState() {
     super.initState();
     if (widget.existingData != null) {
-      print('e: ${widget.existingData}');
       _formData['nama'] = widget.existingData!['nama'] ?? '';
       _formData['sku'] = widget.existingData!['sku'] ?? '';
       _formData['barcode'] = widget.existingData!['barcode'] ?? '';
