@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:panen_uang_app/components/popup/error_popup.dart';
 import 'package:panen_uang_app/components/theme.dart';
+import 'package:panen_uang_app/models/persediaan/item.dart';
 import 'package:panen_uang_app/models/persediaan/item_provider.dart';
 import 'package:panen_uang_app/screens/persediaan/item/form/tab_information.dart';
 import 'package:panen_uang_app/screens/persediaan/item/form/tab_purchase.dart';
@@ -8,7 +9,9 @@ import 'package:panen_uang_app/screens/persediaan/item/form/tab_supply_sales.dar
 import 'package:provider/provider.dart';
 
 class CreateItemScreen extends StatefulWidget {
-  const CreateItemScreen({super.key});
+  final Map<String, dynamic>? existingData; // <-- to detect edit mode
+
+  const CreateItemScreen({super.key, this.existingData});
 
   @override
   State<CreateItemScreen> createState() => _CreateItemScreenState();
@@ -16,7 +19,7 @@ class CreateItemScreen extends StatefulWidget {
 
 class _CreateItemScreenState extends State<CreateItemScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey();
-  late final List<dynamic> _arrItem = [];
+  late List<dynamic> _arrItem = [];
 
   final Map<String, dynamic> _formData = {
     'nama': '',
@@ -35,6 +38,24 @@ class _CreateItemScreenState extends State<CreateItemScreen> {
     });
   }
 
+  @override
+  void initState() {
+    super.initState();
+    if (widget.existingData != null) {
+      _formData['nama'] = widget.existingData!['nama'] ?? '';
+      _formData['sku'] = widget.existingData!['sku'] ?? '';
+      _formData['barcode'] = widget.existingData!['barcode'] ?? '';
+      _formData['harga_beli'] = widget.existingData!['harga_beli'] ?? '';
+      _formData['min_stok'] = widget.existingData!['min_stok'] ?? '';
+      _formData['kategori_barang_id'] =
+          widget.existingData!['kategori_barang_id'];
+      _formData['satuan_beli_id'] = widget.existingData!['satuan_beli_id'];
+      _arrItem = List.from(widget.existingData!['satuan_barang'] ?? []);
+    } else {
+      _arrItem = [];
+    }
+  }
+
   Future<void> _submit() async {
     try {
       if (_arrItem.isNotEmpty) {
@@ -42,9 +63,17 @@ class _CreateItemScreenState extends State<CreateItemScreen> {
           _formKey.currentState?.save();
           _formData['satuan_barang'] = _arrItem;
 
+          final provider = Provider.of<ItemService>(context, listen: false);
           await Provider.of<ItemProviderService>(context, listen: false)
               .addItem(_formData);
 
+          if (widget.existingData != null) {
+            // UPDATE
+            await provider.updateItem(widget.existingData!['id'], _formData);
+          } else {
+            // CREATE
+            await provider.addItem(_formData);
+          }
           // ignore: use_build_context_synchronously
           Navigator.pop(context, true);
         }

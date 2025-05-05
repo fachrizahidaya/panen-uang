@@ -145,9 +145,6 @@ class ReceiveItemProviderService extends ChangeNotifier {
 
   Future<void> downloadAndPrintReceiveItemPdf(int id) async {
     try {
-      final SharedPreferences prefs = await SharedPreferences.getInstance();
-      String? token = prefs.getString('access_token').toString();
-
       final url =
           Uri.parse('https://mjs.tyntech.net/terima-pembelian/$id/print-pdf');
       final response = await http.get(

@@ -143,9 +143,6 @@ class PermintaanTutupBukuService extends ChangeNotifier {
 
   Future<void> downloadAndPrintPermintaanTutupBukuPdf(id) async {
     try {
-      SharedPreferences prefs = await SharedPreferences.getInstance();
-      String? token = prefs.getString('access_token').toString();
-
       final url = Uri.parse(
           'https://mjs.tyntech.net/permintaan-tutup-buku/$id/print-pdf');
       final response = await http.get(

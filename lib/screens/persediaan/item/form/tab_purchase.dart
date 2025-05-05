@@ -39,11 +39,12 @@ class _TabPurchaseState extends State<TabPurchase> {
     super.initState();
     _fetchUnitOption();
     if (widget.formData['harga_beli'] != null) {
-      _unitPriceController.text = widget.formData['harga_beli'];
+      _unitPriceController.text =
+          widget.formData['harga_beli'].toString() ?? '';
     }
 
     if (widget.formData['min_stok'] != null) {
-      _stokController.text = widget.formData['min_stok'] ?? '';
+      _stokController.text = widget.formData['min_stok'].toString() ?? '';
     }
   }
 
@@ -64,11 +65,14 @@ class _TabPurchaseState extends State<TabPurchase> {
                     widget.onHandleChangeInput('satuan_beli_id', value);
                   });
                 },
-                selectedValue: widget.formData['value'],
+                selectedValue:
+                    // widget.formData['satuan_beli_id'] ??
+                    widget.formData['value'],
                 req: true,
               ),
               CustomTheme().vGap('xl'),
               FormInputText(
+                formController: _unitPriceController,
                 label: 'Harga Beli',
                 fieldName: '',
                 onChange: (value) {
@@ -80,6 +84,7 @@ class _TabPurchaseState extends State<TabPurchase> {
               ),
               CustomTheme().vGap('xl'),
               FormInputText(
+                formController: _stokController,
                 label: 'Min. Stok',
                 fieldName: '',
                 onChange: (value) {

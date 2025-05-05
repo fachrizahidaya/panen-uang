@@ -8,7 +8,7 @@ import 'package:panen_uang_app/helpers/show_result_dialog.dart';
 import 'package:panen_uang_app/providers/user_provider.dart';
 import 'package:panen_uang_app/screens/main/dashboard/dashboard.dart';
 import 'package:panen_uang_app/screens/main/notification.dart';
-import 'package:panen_uang_app/screens/main/profile.dart';
+import 'package:panen_uang_app/screens/main/profile/profile.dart';
 import 'package:panen_uang_app/screens/main/time.dart';
 import 'package:provider/provider.dart';
 import 'package:http/http.dart' as http;

@@ -70,11 +70,14 @@ class _TabInformationState extends State<TabInformation> {
                     widget.onHandleChangeInput('kategori_barang_id', value);
                   });
                 },
-                selectedValue: widget.formData['value'],
+                selectedValue:
+                    // widget.formData['kategori_barang_id'] ??
+                    widget.formData['value'],
                 req: true,
               ),
               CustomTheme().vGap('xl'),
               FormInputText(
+                formController: _nameController,
                 label: 'Nama',
                 fieldName: '',
                 onChange: (value) {
@@ -86,6 +89,7 @@ class _TabInformationState extends State<TabInformation> {
               ),
               CustomTheme().vGap('xl'),
               FormInputText(
+                formController: _skuController,
                 label: 'SKU',
                 fieldName: '',
                 onChange: (value) {
@@ -97,6 +101,7 @@ class _TabInformationState extends State<TabInformation> {
               ),
               CustomTheme().vGap('xl'),
               FormInputText(
+                formController: _barcodeController,
                 label: 'Barcode',
                 fieldName: '',
                 onChange: (value) {
