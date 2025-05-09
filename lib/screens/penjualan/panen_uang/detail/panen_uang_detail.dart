@@ -7,7 +7,6 @@ import 'package:panen_uang_app/components/popup/process_popup.dart';
 import 'package:panen_uang_app/components/popup/success_popup.dart';
 import 'package:panen_uang_app/helpers/auth/role_check.dart';
 import 'package:panen_uang_app/models/penjualan/panen_uang.dart';
-import 'package:panen_uang_app/providers/user_provider.dart';
 import 'package:panen_uang_app/screens/penjualan/panen_uang/detail/tab_danjen.dart';
 import 'package:panen_uang_app/screens/penjualan/panen_uang/detail/tab_dankopasgat.dart';
 import 'package:panen_uang_app/screens/penjualan/panen_uang/detail/tab_detail.dart';
@@ -29,7 +28,6 @@ class _PanenUangDetailScreenState extends State<PanenUangDetailScreen> {
   final RoleService _roleService = RoleService();
   final RoleCheck _roleCheck = RoleCheck();
 
-  final UserProvider _userProvider = UserProvider();
   final PanenUangService _panenUangService = PanenUangService();
   late List<dynamic> dataView = [];
   bool _canDelete = false;
@@ -138,7 +136,6 @@ class _PanenUangDetailScreenState extends State<PanenUangDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final authUser = Provider.of<UserProvider>(context, listen: false).user;
     final List<dynamic> data = dataView;
 
     return DefaultTabController(

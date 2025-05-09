@@ -3,7 +3,6 @@ import 'package:panen_uang_app/components/popup/delete_popup.dart';
 import 'package:panen_uang_app/components/popup/error_popup.dart';
 import 'package:panen_uang_app/components/popup/process_popup.dart';
 import 'package:panen_uang_app/components/popup/success_popup.dart';
-import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/helpers/auth/role_check.dart';
 import 'package:panen_uang_app/models/persediaan/item.dart';
 import 'package:panen_uang_app/models/persediaan/item_provider.dart';
@@ -29,7 +28,6 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> {
   late List<dynamic> itemData = [];
 
   bool _canDelete = false;
-  bool _canUpdate = false;
 
   Future<void> _initializeRoles() async {
     try {
@@ -38,7 +36,6 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> {
 
       setState(() {
         _canDelete = _roleCheck.checkRole("Barang", "delete");
-        _canUpdate = _roleCheck.checkRole("Barang", "update");
       });
     } catch (e) {
       throw Exception('Error initializing roles: $e');

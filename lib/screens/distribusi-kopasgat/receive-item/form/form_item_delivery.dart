@@ -41,10 +41,10 @@ class _FormItemDeliveryState extends State<FormItemDelivery> {
 
           for (var item in result[0]) {
             if (widget.arrPengiriman.isNotEmpty) {
-              var exist = widget.arrPengiriman.where(
-                (open) =>
-                    open['pengiriman_barang_kopasgat_detail_id'] == item['id'],
-              );
+              // var exist = widget.arrPengiriman.where(
+              //   (open) =>
+              //       open['pengiriman_barang_kopasgat_detail_id'] == item['id'],
+              // );
 
               bool exists = widget.arrPengiriman
                   .any((open) => open['referensi_detail_id'] == item['id']);
@@ -184,7 +184,7 @@ class _FormItemDeliveryState extends State<FormItemDelivery> {
                   key: _formPenjualanKey,
                   child: ListView(
                     shrinkWrap: true,
-                    children: (listPengirimanPending ?? [])
+                    children: (listPengirimanPending)
                         .where((item) => item != null && item is Map)
                         .fold<Map<String, List<Map<String, dynamic>>>>({},
                             (map, item) {
@@ -232,6 +232,7 @@ class _FormItemDeliveryState extends State<FormItemDelivery> {
                                                     .fontSize('sm'),
                                               ),
                                             );
+                                            // ignore: unnecessary_to_list_in_spreads
                                           }).toList(),
                                         ],
                                       ),

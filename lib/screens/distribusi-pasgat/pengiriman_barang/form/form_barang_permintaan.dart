@@ -42,9 +42,9 @@ class _FormBarangPermintaanState extends State<FormBarangPermintaan> {
       setState(() {
         for (var item in result[0]) {
           if (widget.arrPermintaan.isNotEmpty) {
-            var exist = widget.arrPermintaan.firstWhere(
-              (open) => open['referensi_detail_id'] == item['id'],
-            );
+            // var exist = widget.arrPermintaan.firstWhere(
+            //   (open) => open['referensi_detail_id'] == item['id'],
+            // );
 
             bool exists = widget.arrPermintaan
                 .any((open) => open['referensi_detail_id'] == item['id']);
@@ -220,6 +220,7 @@ class _FormBarangPermintaanState extends State<FormBarangPermintaan> {
                                                   fontSize: CustomTheme()
                                                       .fontSize('sm')),
                                             );
+                                            // ignore: unnecessary_to_list_in_spreads
                                           }).toList(),
                                         ],
                                       ),

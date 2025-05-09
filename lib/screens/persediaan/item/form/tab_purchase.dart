@@ -39,12 +39,11 @@ class _TabPurchaseState extends State<TabPurchase> {
     super.initState();
     _fetchUnitOption();
     if (widget.formData['harga_beli'] != null) {
-      _unitPriceController.text =
-          widget.formData['harga_beli'].toString() ?? '';
+      _unitPriceController.text = widget.formData['harga_beli'].toString();
     }
 
     if (widget.formData['min_stok'] != null) {
-      _stokController.text = widget.formData['min_stok'].toString() ?? '';
+      _stokController.text = widget.formData['min_stok'].toString();
     }
   }
 

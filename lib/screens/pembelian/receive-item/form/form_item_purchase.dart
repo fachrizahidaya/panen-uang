@@ -40,9 +40,9 @@ class _FormItemPurchaseState extends State<FormItemPurchase> {
       setState(() {
         for (var item in result[0]) {
           if (widget.arrPesanan.isNotEmpty) {
-            var exist = widget.arrPesanan.firstWhere(
-              (open) => open['pesanan_pembelian_id'] == item['id'],
-            );
+            // var exist = widget.arrPesanan.firstWhere(
+            //   (open) => open['pesanan_pembelian_id'] == item['id'],
+            // );
 
             bool exists = widget.arrPesanan.any(
                 (open) => open['pesanan_pembelian_barang_id'] == item['id']);
@@ -206,6 +206,7 @@ class _FormItemPurchaseState extends State<FormItemPurchase> {
                                                   fontSize: CustomTheme()
                                                       .fontSize('sm')),
                                             );
+                                            // ignore: unnecessary_to_list_in_spreads
                                           }).toList(),
                                         ],
                                       ),

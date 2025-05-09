@@ -98,8 +98,8 @@ class TutupBuku {
 class TutupBukuService extends ChangeNotifier {
   final String baseUrl = '${dotenv.env['API_URL']}/tutup-buku';
 
-  bool _isLoading = false;
-  bool _hasMoreData = true;
+  final bool _isLoading = false;
+  final bool _hasMoreData = true;
   final List<TutupBuku> _penjualan = [];
   List<dynamic> _dataList = [];
   final List<dynamic> _dataView = [];

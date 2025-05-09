@@ -1,10 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:panen_uang_app/components/dataview/view_text.dart';
-import 'package:panen_uang_app/components/form/form_dropdown.dart';
-import 'package:panen_uang_app/components/form/form_input_text.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/models/persediaan/category.dart';
 
@@ -22,7 +19,6 @@ class TabInformation extends StatefulWidget {
 
 class _TabInformationState extends State<TabInformation> {
   final CategoryService _categoryService = CategoryService();
-  final ImagePicker _picker = ImagePicker();
   File? _selectedImage;
 
   final TextEditingController _namaController = TextEditingController();
@@ -43,15 +39,15 @@ class _TabInformationState extends State<TabInformation> {
     }
   }
 
-  Future<void> _pickImage() async {
-    final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
-    if (pickedFile != null) {
-      setState(() {
-        _selectedImage = File(pickedFile.path);
-      });
-      widget.onHandleChangeInput('gambar', pickedFile.path);
-    }
-  }
+  // Future<void> _pickImage() async {
+  //   final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+  //   if (pickedFile != null) {
+  //     setState(() {
+  //       _selectedImage = File(pickedFile.path);
+  //     });
+  //     widget.onHandleChangeInput('gambar', pickedFile.path);
+  //   }
+  // }
 
   @override
   void initState() {

@@ -76,7 +76,7 @@ class _CreateTerimaPenjualanScreenState
 
   void hitungTotal() {
     setState(() {
-      num subtotal = 0;
+      // num subtotal = 0;
       num diskon = 0;
       num total = 0;
 
@@ -84,7 +84,7 @@ class _CreateTerimaPenjualanScreenState
       if (_formData['diskon'] != 0) {
         // Only recalculate when discount is non-zero
         for (var item in _arrPenjualan) {
-          subtotal += item['total_pembayaran'];
+          // subtotal += item['total_pembayaran'];
           diskon += item['diskon'];
           total += item['total_pembayaran'];
         }

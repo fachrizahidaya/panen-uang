@@ -39,9 +39,9 @@ class _FormItemInvoiceState extends State<FormItemInvoice> {
 
           for (var item in result[0]) {
             if (widget.arrFaktur.isNotEmpty) {
-              var exist = widget.arrFaktur.where(
-                (open) => open['pembayaran_pembelian_detail_id'] == item['id'],
-              );
+              // var exist = widget.arrFaktur.where(
+              //   (open) => open['pembayaran_pembelian_detail_id'] == item['id'],
+              // );
               bool exists = widget.arrFaktur
                   .any((open) => open['referensi_detail_id'] == item['id']);
 
@@ -204,6 +204,7 @@ class _FormItemInvoiceState extends State<FormItemInvoice> {
                                                   fontSize: CustomTheme()
                                                       .fontSize('sm')),
                                             );
+                                            // ignore: unnecessary_to_list_in_spreads
                                           }).toList(),
                                         ],
                                       ),

@@ -219,10 +219,6 @@ class PurchaseOrderProviderService extends ChangeNotifier {
   }
 
   Future<void> updatePurchase(int id, formData) async {
-    if (id == null) {
-      throw Exception('Attempt error');
-    }
-
     try {
       SharedPreferences prefs = await SharedPreferences.getInstance();
       String? token = prefs.getString('access_token');

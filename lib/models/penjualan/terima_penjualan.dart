@@ -98,8 +98,8 @@ class TerimaPenjualan {
 class TerimaPenjualanService extends ChangeNotifier {
   final String baseUrl = '${dotenv.env['API_URL']}/terima-penjualan';
 
-  bool _isLoading = false;
-  bool _hasMoreData = true;
+  final bool _isLoading = false;
+  final bool _hasMoreData = true;
   final List<TerimaPenjualan> _penjualan = [];
   List<dynamic> _dataList = [];
   final List<dynamic> _dataView = [];
@@ -141,9 +141,6 @@ class TerimaPenjualanService extends ChangeNotifier {
 
   Future<void> downloadAndPrintTerimaPenjualanPdf(id) async {
     try {
-      SharedPreferences prefs = await SharedPreferences.getInstance();
-      String? token = prefs.getString('access_token').toString();
-
       final url =
           Uri.parse('https://mjs.tyntech.net/terima-penjualan/$id/print-pdf');
       final response = await http.get(

@@ -98,7 +98,7 @@ class Penjualan {
 class PenjualanService extends ChangeNotifier {
   final String baseUrl = '${dotenv.env['API_URL']}/penjualan';
 
-  bool _isLoading = false;
+  final bool _isLoading = false;
   bool _hasMoreData = true;
   final List<Penjualan> _penjualan = [];
   List<dynamic> _dataList = [];

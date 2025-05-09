@@ -115,9 +115,6 @@ class SupplyAdjustmentProviderService extends ChangeNotifier {
 
   Future<void> downloadAndPrintSupplyAdjustmentPdf(id) async {
     try {
-      SharedPreferences prefs = await SharedPreferences.getInstance();
-      String? token = prefs.getString('access_token').toString();
-
       final url = Uri.parse(
           'https://mjs.tyntech.net/penyesuaian-persediaan/$id/print-pdf');
       final response = await http.get(

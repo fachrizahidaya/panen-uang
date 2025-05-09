@@ -42,9 +42,9 @@ class _FormItemRequestState extends State<FormItemRequest> {
       setState(() {
         for (var item in result[0]) {
           if (widget.arrRequest.isNotEmpty) {
-            var exist = widget.arrRequest.firstWhere(
-                (open) => open['referensi_detail_id'] == item['id'],
-                orElse: () => null);
+            // var exist = widget.arrRequest.firstWhere(
+            //     (open) => open['referensi_detail_id'] == item['id'],
+            //     orElse: () => null);
 
             bool exists = widget.arrRequest
                 .any((open) => open['referensi_detail_id'] == item['id']);
@@ -218,6 +218,7 @@ class _FormItemRequestState extends State<FormItemRequest> {
                                                   fontSize: CustomTheme()
                                                       .fontSize('sm')),
                                             );
+                                            // ignore: unnecessary_to_list_in_spreads
                                           }).toList(),
                                         ],
                                       ),
