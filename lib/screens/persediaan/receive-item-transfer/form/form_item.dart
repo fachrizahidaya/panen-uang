@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:panen_uang_app/components/dataview/view_text.dart';
 import 'package:panen_uang_app/components/form/form_input_number.dart';
-import 'package:panen_uang_app/components/form/select_dialog.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/helpers/helper.dart';
 import 'package:panen_uang_app/models/persediaan/item.dart';
@@ -99,20 +98,20 @@ class _FormItemState extends State<FormItem> {
     }
   }
 
-  Future<void> _fetchStokGudangOption() async {
-    try {
-      setState(() {
-        stokTersedia = 0;
-      });
-      await _itemService.fetchStokGudang(dataBarang['barang_id'].toString(),
-          dataBarang['gudang_id'].toString());
-      setState(() {
-        stokTersedia = _itemService.dataStokGudang[0]['total_stok'];
-      });
-    } catch (e) {
-      throw Exception("Error fetching stok gudang: $e");
-    }
-  }
+  // Future<void> _fetchStokGudangOption() async {
+  //   try {
+  //     setState(() {
+  //       stokTersedia = 0;
+  //     });
+  //     await _itemService.fetchStokGudang(dataBarang['barang_id'].toString(),
+  //         dataBarang['gudang_id'].toString());
+  //     setState(() {
+  //       stokTersedia = _itemService.dataStokGudang[0]['total_stok'];
+  //     });
+  //   } catch (e) {
+  //     throw Exception("Error fetching stok gudang: $e");
+  //   }
+  // }
 
   @override
   void initState() {
@@ -130,35 +129,35 @@ class _FormItemState extends State<FormItem> {
     }
   }
 
-  _selectBarang() {
-    showModalBottomSheet(
-      context: context,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(16),
-        ),
-      ),
-      backgroundColor: Colors.white,
-      isScrollControlled: true,
-      builder: (BuildContext context) {
-        return SelectDialog(
-            label: 'Barang',
-            options: barangOption,
-            selected: dataBarang['barang_id'].toString(),
-            handleChangeValue: (e) {
-              setState(() {
-                dataBarang['barang_id'] = e['value'].toString();
-                dataBarang['nama_barang'] = e['label'].toString();
-                dataBarang['barang']['id'] = e['value'].toString();
-                dataBarang['barang']['nama'] = e['label'].toString();
-                _fetchFilterItem(e['value'].toString());
-              });
-              _fetchStokGudangOption();
-            });
-      },
-    );
-  }
+  // _selectBarang() {
+  //   showModalBottomSheet(
+  //     context: context,
+  //     useSafeArea: true,
+  //     shape: const RoundedRectangleBorder(
+  //       borderRadius: BorderRadius.vertical(
+  //         top: Radius.circular(16),
+  //       ),
+  //     ),
+  //     backgroundColor: Colors.white,
+  //     isScrollControlled: true,
+  //     builder: (BuildContext context) {
+  //       return SelectDialog(
+  //           label: 'Barang',
+  //           options: barangOption,
+  //           selected: dataBarang['barang_id'].toString(),
+  //           handleChangeValue: (e) {
+  //             setState(() {
+  //               dataBarang['barang_id'] = e['value'].toString();
+  //               dataBarang['nama_barang'] = e['label'].toString();
+  //               dataBarang['barang']['id'] = e['value'].toString();
+  //               dataBarang['barang']['nama'] = e['label'].toString();
+  //               _fetchFilterItem(e['value'].toString());
+  //             });
+  //             _fetchStokGudangOption();
+  //           });
+  //     },
+  //   );
+  // }
 
   // _selectSatuan() {
   //   showModalBottomSheet(

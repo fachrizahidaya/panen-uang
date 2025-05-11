@@ -5,8 +5,6 @@ import 'package:panen_uang_app/components/button/custom_floating_action_button.d
 import 'package:panen_uang_app/components/custom_description.dart';
 import 'package:panen_uang_app/components/form/form_dropdown.dart';
 import 'package:panen_uang_app/components/form/form_group.dart';
-import 'package:panen_uang_app/components/form/select_dialog.dart';
-import 'package:panen_uang_app/components/popup/error_popup.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/helpers/helper.dart';
 import 'package:panen_uang_app/models/master-data/pasgat.dart';
@@ -148,41 +146,41 @@ class _TutupBukuListWidgetState extends State<TutupBukuListWidget> {
     });
   }
 
-  Future<void> _getPeriodeTerakhir() async {
-    await Provider.of<TutupBukuService>(context, listen: false)
-        .getPeriodeTerakhir('Periode');
+  // Future<void> _getPeriodeTerakhir() async {
+  //   await Provider.of<TutupBukuService>(context, listen: false)
+  //       .getPeriodeTerakhir('Periode');
 
-    final List<dynamic> dataPeriodeTerakhir =
-        // ignore: use_build_context_synchronously
-        Provider.of<TutupBukuService>(context, listen: false)
-            .dataPeriodeTerakhir;
+  //   final List<dynamic> dataPeriodeTerakhir =
+  //       // ignore: use_build_context_synchronously
+  //       Provider.of<TutupBukuService>(context, listen: false)
+  //           .dataPeriodeTerakhir;
 
-    if (dataPeriodeTerakhir.isNotEmpty &&
-        dataPeriodeTerakhir[0]['periode'] != '') {
-      DateTime lastPeriod =
-          DateFormat('yyyy-MM-dd').parse(dataPeriodeTerakhir[0]['periode']);
-      if (lastPeriod.isAfter(DateTime.now())) {
-        showDialog(
-            // ignore: use_build_context_synchronously
-            context: context,
-            builder: (context) {
-              return ErrorPopup(
-                  message:
-                      'Maaf, periode tutup buku masih ada hingga ${DateFormat('dd MMM yyyy').format(lastPeriod)}');
-            });
-      } else {}
-    }
-  }
+  //   if (dataPeriodeTerakhir.isNotEmpty &&
+  //       dataPeriodeTerakhir[0]['periode'] != '') {
+  //     DateTime lastPeriod =
+  //         DateFormat('yyyy-MM-dd').parse(dataPeriodeTerakhir[0]['periode']);
+  //     if (lastPeriod.isAfter(DateTime.now())) {
+  //       showDialog(
+  //           // ignore: use_build_context_synchronously
+  //           context: context,
+  //           builder: (context) {
+  //             return ErrorPopup(
+  //                 message:
+  //                     'Maaf, periode tutup buku masih ada hingga ${DateFormat('dd MMM yyyy').format(lastPeriod)}');
+  //           });
+  //     } else {}
+  //   }
+  // }
 
-  _addTutupBuku() {
-    Navigator.of(context)
-        .push(
-          MaterialPageRoute(
-            builder: (context) => const CreateTutupBukuScreen(),
-          ),
-        )
-        .then((value) => _refetch());
-  }
+  // _addTutupBuku() {
+  //   Navigator.of(context)
+  //       .push(
+  //         MaterialPageRoute(
+  //           builder: (context) => const CreateTutupBukuScreen(),
+  //         ),
+  //       )
+  //       .then((value) => _refetch());
+  // }
 
   @override
   void initState() {
@@ -446,31 +444,31 @@ class _FormFilterState extends State<FormFilter> {
     }
   }
 
-  _selectPeriode() {
-    showModalBottomSheet(
-      context: context,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(16),
-        ),
-      ),
-      backgroundColor: Colors.white,
-      isScrollControlled: true,
-      builder: (BuildContext context) {
-        return SelectDialog(
-            label: 'Pasgat',
-            options: pasgatOption,
-            selected: widget.params['pasgat_id'].toString(),
-            handleChangeValue: (e) {
-              setState(() {
-                widget.onHandleFilter('pasgat_id', e['value']);
-                widget.onHandleFilter('nama_pasgat', e['label'].toString());
-              });
-            });
-      },
-    );
-  }
+  // _selectPeriode() {
+  //   showModalBottomSheet(
+  //     context: context,
+  //     useSafeArea: true,
+  //     shape: const RoundedRectangleBorder(
+  //       borderRadius: BorderRadius.vertical(
+  //         top: Radius.circular(16),
+  //       ),
+  //     ),
+  //     backgroundColor: Colors.white,
+  //     isScrollControlled: true,
+  //     builder: (BuildContext context) {
+  //       return SelectDialog(
+  //           label: 'Pasgat',
+  //           options: pasgatOption,
+  //           selected: widget.params['pasgat_id'].toString(),
+  //           handleChangeValue: (e) {
+  //             setState(() {
+  //               widget.onHandleFilter('pasgat_id', e['value']);
+  //               widget.onHandleFilter('nama_pasgat', e['label'].toString());
+  //             });
+  //           });
+  //     },
+  //   );
+  // }
 
   @override
   void initState() {
