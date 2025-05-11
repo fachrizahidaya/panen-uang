@@ -41,10 +41,10 @@ class _FormBarangPengirimanState extends State<FormBarangPengiriman> {
 
           for (var item in result[0]) {
             if (widget.arrPengiriman.isNotEmpty) {
-              var exist = widget.arrPengiriman.where(
-                (open) =>
-                    open['pengiriman_barang_pasgat_detail_id'] == item['id'],
-              );
+              // var exist = widget.arrPengiriman.where(
+              //   (open) =>
+              //       open['pengiriman_barang_pasgat_detail_id'] == item['id'],
+              // );
 
               bool exists = widget.arrPengiriman
                   .any((open) => open['referensi_detail_id'] == item['id']);

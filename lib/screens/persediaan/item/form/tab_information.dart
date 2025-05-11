@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:panen_uang_app/components/form/form_dropdown.dart';
-import 'package:panen_uang_app/components/form/form_image.dart';
+// import 'package:panen_uang_app/components/form/form_image.dart';
 import 'package:panen_uang_app/components/form/form_input_text.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/models/persediaan/category.dart';
@@ -112,15 +112,15 @@ class _TabInformationState extends State<TabInformation> {
                 },
               ),
               CustomTheme().vGap('xl'),
-              FormImage(
-                fieldName: 'image',
-                required: true,
-                onChange: (fieldName, value) {
-                  setState(() {
-                    widget.onHandleChangeInput('gambar', value);
-                  });
-                },
-              ),
+              // FormImage(
+              //   fieldName: 'image',
+              //   required: true,
+              //   onChange: (fieldName, value) {
+              //     setState(() {
+              //       widget.onHandleChangeInput('gambar', value);
+              //     });
+              //   },
+              // ),
             ],
           ),
         ),

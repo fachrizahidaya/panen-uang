@@ -139,36 +139,38 @@ class _PenjualanDetailScreenState extends State<PenjualanDetailScreen> {
                       color: Colors.white,
                       menuPadding: const EdgeInsets.all(0),
                       onSelected: (String value) async {
-                        final provider = Provider.of<PenjualanService>(context,
-                            listen: false);
-                        final id = data[0]['id'];
+                        // final provider = Provider.of<PenjualanService>(context,
+                        //     listen: false);
+                        // final id = data[0]['id'];
                         // Handle the selected value from the dropdown
                         if (value == "Delete") {
                           _delete(data[0]['id']);
-                        } else if (value == 'Print') {
-                          try {
-                            showDialog(
-                              context: context,
-                              barrierDismissible: false,
-                              builder: (context) => const ProcessPopup(),
-                            );
+                        }
+                        //  else if (value == 'Print') {
+                        //   try {
+                        //     showDialog(
+                        //       context: context,
+                        //       barrierDismissible: false,
+                        //       builder: (context) => const ProcessPopup(),
+                        //     );
 
-                            await provider.downloadAndPrintPenjualanPdf(id);
+                        //     await provider.downloadAndPrintPenjualanPdf(id);
 
-                            // ignore: use_build_context_synchronously
-                            Navigator.pop(context); // close ProcessPopup
-                          } catch (e) {
-                            // ignore: use_build_context_synchronously
-                            Navigator.pop(context); // close ProcessPopup
-                            // ignore: use_build_context_synchronously
-                            showDialog(
-                              // ignore: use_build_context_synchronously
-                              context: context,
-                              builder: (context) =>
-                                  ErrorPopup(message: e.toString()),
-                            );
-                          }
-                        } else {
+                        //     // ignore: use_build_context_synchronously
+                        //     Navigator.pop(context); // close ProcessPopup
+                        //   } catch (e) {
+                        //     // ignore: use_build_context_synchronously
+                        //     Navigator.pop(context); // close ProcessPopup
+                        //     // ignore: use_build_context_synchronously
+                        //     showDialog(
+                        //       // ignore: use_build_context_synchronously
+                        //       context: context,
+                        //       builder: (context) =>
+                        //           ErrorPopup(message: e.toString()),
+                        //     );
+                        //   }
+                        // }
+                        else {
                           Navigator.push(
                             context,
                             MaterialPageRoute(

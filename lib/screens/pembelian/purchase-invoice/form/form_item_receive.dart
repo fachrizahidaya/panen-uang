@@ -54,9 +54,9 @@ class _FormItemReceiveState extends State<FormItemReceive> {
           final subtotal = qty * hargaSatuan;
           final total = subtotal - diskon;
           if (widget.arrPenerimaan.isNotEmpty) {
-            var exist = widget.arrPenerimaan.firstWhere(
-              (open) => open['terima_pembelian_id'] == item['id'],
-            );
+            // var exist = widget.arrPenerimaan.firstWhere(
+            //   (open) => open['terima_pembelian_id'] == item['id'],
+            // );
 
             bool exists = widget.arrPenerimaan.any(
                 (open) => open['terima_pembelian_barang_id'] == item['id']);
@@ -238,6 +238,7 @@ class _FormItemReceiveState extends State<FormItemReceive> {
                                                   fontSize: CustomTheme()
                                                       .fontSize('sm')),
                                             );
+                                            // ignore: unnecessary_to_list_in_spreads
                                           }).toList(),
                                         ],
                                       ),

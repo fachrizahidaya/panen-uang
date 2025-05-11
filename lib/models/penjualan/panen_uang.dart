@@ -95,8 +95,8 @@ class PanenUang {
 class PanenUangService extends ChangeNotifier {
   final String baseUrl = '${dotenv.env['API_URL']}/panen-uang';
 
-  bool _isLoading = false;
-  bool _hasMoreData = true;
+  final bool _isLoading = false;
+  final bool _hasMoreData = true;
   final List<PanenUang> _penjualan = [];
   List<dynamic> _dataList = [];
   final List<dynamic> _dataView = [];

@@ -121,55 +121,55 @@ class _TabItemState extends State<TabItem> {
     _addFakturSelected(fakturId);
   }
 
-  Future<void> _getFakturPending(fakturId) async {
-    try {
-      setState(() {
-        for (var item in fakturOnprogressOption) {
-          if (arrFaktur.isNotEmpty) {
-            var exist = arrFaktur.firstWhere(
-              (open) => open['faktur_pembelian_id'] == item['id'],
-            );
+  // Future<void> _getFakturPending(fakturId) async {
+  //   try {
+  //     setState(() {
+  //       for (var item in fakturOnprogressOption) {
+  //         if (arrFaktur.isNotEmpty) {
+  //           var exist = arrFaktur.firstWhere(
+  //             (open) => open['faktur_pembelian_id'] == item['id'],
+  //           );
 
-            if (exist == null) {
-              listFakturPending.add({
-                'nomor': item['nomor'],
-                'faktur_pembelian_id': item['id'],
-                'id': item['id'],
-                'jumlah_terutang': item['terutang'],
-                'jumlah_pembayaran': item['dibayar'],
-                'diskon': item['diskon'],
-                'total_pembayaran': item['total'],
-                'tanggal': item['tanggal'],
-                'is_checked': true,
-              });
-            }
-            widget.onHandleChangeInput('faktur', listFakturPending);
-            widget.onHandleChangeInput('jumlah_pembayaran', item['terutang']);
-            widget.onHandleChangeInput('faktur_dibayar', item['terutang']);
-            widget.onHandleChangeInput('diskon', item['diskon']);
-          } else {
-            listFakturPending.add({
-              'nomor': item['nomor'],
-              'faktur_pembelian_id': item['id'],
-              'id': item['id'],
-              'jumlah_terutang': item['terutang'],
-              'jumlah_pembayaran': item['dibayar'],
-              'diskon': item['diskon'],
-              'total_pembayaran': item['total'],
-              'tanggal': item['tanggal'],
-              'is_checked': true,
-            });
-            widget.onHandleChangeInput('faktur', listFakturPending);
-            widget.onHandleChangeInput('jumlah_pembayaran', item['terutang']);
-            widget.onHandleChangeInput('faktur_dibayar', item['terutang']);
-            widget.onHandleChangeInput('diskon', item['diskon']);
-          }
-        }
-      });
-    } catch (e) {
-      throw Exception("Error fetching faktur option: $e");
-    }
-  }
+  //           if (exist == null) {
+  //             listFakturPending.add({
+  //               'nomor': item['nomor'],
+  //               'faktur_pembelian_id': item['id'],
+  //               'id': item['id'],
+  //               'jumlah_terutang': item['terutang'],
+  //               'jumlah_pembayaran': item['dibayar'],
+  //               'diskon': item['diskon'],
+  //               'total_pembayaran': item['total'],
+  //               'tanggal': item['tanggal'],
+  //               'is_checked': true,
+  //             });
+  //           }
+  //           widget.onHandleChangeInput('faktur', listFakturPending);
+  //           widget.onHandleChangeInput('jumlah_pembayaran', item['terutang']);
+  //           widget.onHandleChangeInput('faktur_dibayar', item['terutang']);
+  //           widget.onHandleChangeInput('diskon', item['diskon']);
+  //         } else {
+  //           listFakturPending.add({
+  //             'nomor': item['nomor'],
+  //             'faktur_pembelian_id': item['id'],
+  //             'id': item['id'],
+  //             'jumlah_terutang': item['terutang'],
+  //             'jumlah_pembayaran': item['dibayar'],
+  //             'diskon': item['diskon'],
+  //             'total_pembayaran': item['total'],
+  //             'tanggal': item['tanggal'],
+  //             'is_checked': true,
+  //           });
+  //           widget.onHandleChangeInput('faktur', listFakturPending);
+  //           widget.onHandleChangeInput('jumlah_pembayaran', item['terutang']);
+  //           widget.onHandleChangeInput('faktur_dibayar', item['terutang']);
+  //           widget.onHandleChangeInput('diskon', item['diskon']);
+  //         }
+  //       }
+  //     });
+  //   } catch (e) {
+  //     throw Exception("Error fetching faktur option: $e");
+  //   }
+  // }
 
   _editBarang(index) {
     final editBarang = widget.formData['faktur'][index];
@@ -200,26 +200,26 @@ class _TabItemState extends State<TabItem> {
         : null);
   }
 
-  _addItem() {
-    showModalBottomSheet(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(16),
-        ),
-      ),
-      enableDrag: true,
-      isDismissible: false,
-      isScrollControlled: true,
-      builder: (BuildContext context) {
-        return const FormItem();
-      },
-    ).then((value) => value != null
-        ? setState(() {
-            widget.arrItem.add(value);
-          })
-        : null);
-  }
+  // _addItem() {
+  //   showModalBottomSheet(
+  //     context: context,
+  //     shape: const RoundedRectangleBorder(
+  //       borderRadius: BorderRadius.vertical(
+  //         top: Radius.circular(16),
+  //       ),
+  //     ),
+  //     enableDrag: true,
+  //     isDismissible: false,
+  //     isScrollControlled: true,
+  //     builder: (BuildContext context) {
+  //       return const FormItem();
+  //     },
+  //   ).then((value) => value != null
+  //       ? setState(() {
+  //           widget.arrItem.add(value);
+  //         })
+  //       : null);
+  // }
 
   void _deleteItem(int index) {
     final deleteItem = widget.formData['faktur'][index];

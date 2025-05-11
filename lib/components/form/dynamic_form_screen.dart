@@ -1,7 +1,7 @@
-import 'dart:io';
+// import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
+// import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:panen_uang_app/components/button/custom_button.dart';
 import 'package:panen_uang_app/components/button/custom_cancel_button.dart';
@@ -145,7 +145,8 @@ class _DynamicFormScreenState extends State<DynamicFormScreen> {
       case FieldType.switchField:
         return _buildSwitchField(field);
       case FieldType.image:
-        return _buildImageField(context, field);
+        // return _buildImageField(context, field);
+        throw UnimplementedError();
     }
   }
 
@@ -354,51 +355,51 @@ class _DynamicFormScreenState extends State<DynamicFormScreen> {
     );
   }
 
-  Widget _buildImageField(BuildContext context, FormFieldData field) {
-    return StatefulBuilder(
-      builder: (BuildContext context, StateSetter setState) {
-        return Container(
-          padding: const EdgeInsets.only(bottom: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Text(field.label),
-              const SizedBox(height: 8),
-              InkWell(
-                onTap: () async {
-                  final picker = ImagePicker();
-                  final pickedFile =
-                      await picker.pickImage(source: ImageSource.gallery);
-                  if (pickedFile != null) {
-                    setState(() {
-                      field.controller.text = pickedFile.path;
-                    });
-                  }
-                },
-                child: field.controller.text.isEmpty
-                    ? Container(
-                        height: 150,
-                        width: double.infinity,
-                        color: Colors.grey[300],
-                        child: const Icon(Icons.add_a_photo, size: 50),
-                      )
-                    : Image.file(
-                        File(field.controller.text),
-                        height: 150,
-                        width: double.infinity,
-                        fit: BoxFit.cover,
-                      ),
-              ),
-              const SizedBox(height: 8),
-              if (field.isRequired == true)
-                Text(
-                  '${field.label} is required',
-                  style: const TextStyle(color: Colors.red),
-                ),
-            ],
-          ),
-        );
-      },
-    );
-  }
+  // Widget _buildImageField(BuildContext context, FormFieldData field) {
+  //   return StatefulBuilder(
+  //     builder: (BuildContext context, StateSetter setState) {
+  //       return Container(
+  //         padding: const EdgeInsets.only(bottom: 16),
+  //         child: Column(
+  //           crossAxisAlignment: CrossAxisAlignment.start,
+  //           children: [
+  //             // Text(field.label),
+  //             const SizedBox(height: 8),
+  //             InkWell(
+  //               onTap: () async {
+  //                 final picker = ImagePicker();
+  //                 final pickedFile =
+  //                     await picker.pickImage(source: ImageSource.gallery);
+  //                 if (pickedFile != null) {
+  //                   setState(() {
+  //                     field.controller.text = pickedFile.path;
+  //                   });
+  //                 }
+  //               },
+  //               child: field.controller.text.isEmpty
+  //                   ? Container(
+  //                       height: 150,
+  //                       width: double.infinity,
+  //                       color: Colors.grey[300],
+  //                       child: const Icon(Icons.add_a_photo, size: 50),
+  //                     )
+  //                   : Image.file(
+  //                       File(field.controller.text),
+  //                       height: 150,
+  //                       width: double.infinity,
+  //                       fit: BoxFit.cover,
+  //                     ),
+  //             ),
+  //             const SizedBox(height: 8),
+  //             if (field.isRequired == true)
+  //               Text(
+  //                 '${field.label} is required',
+  //                 style: const TextStyle(color: Colors.red),
+  //               ),
+  //           ],
+  //         ),
+  //       );
+  //     },
+  //   );
+  // }
 }

@@ -3,7 +3,6 @@ import 'package:panen_uang_app/components/form/form_dropdown.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/helpers/helper.dart';
 import 'package:panen_uang_app/models/pembelian/receive_item_provider.dart';
-import 'package:panen_uang_app/screens/pembelian/purchase-invoice/form/form_item.dart';
 import 'package:panen_uang_app/screens/pembelian/purchase-invoice/form/form_item_receive.dart';
 import 'package:provider/provider.dart';
 
@@ -101,33 +100,33 @@ class _TabItemState extends State<TabItem> {
         : null);
   }
 
-  _editItem(index) {
-    final editItem = widget.arrItem[index];
+  // _editItem(index) {
+  //   final editItem = widget.arrItem[index];
 
-    showModalBottomSheet(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(16),
-        ),
-      ),
-      enableDrag: true,
-      isDismissible: false,
-      isScrollControlled: true,
-      builder: (BuildContext context) {
-        return FormItem(
-          formData: widget.formData,
-          editBarang: editItem,
-          onHandleChangeInput: widget.onHandleChangeInput,
-          hitungTotal: widget.hitungTotal,
-        );
-      },
-    ).then((value) => value != null
-        ? setState(() {
-            widget.arrItem[index] = value;
-          })
-        : null);
-  }
+  //   showModalBottomSheet(
+  //     context: context,
+  //     shape: const RoundedRectangleBorder(
+  //       borderRadius: BorderRadius.vertical(
+  //         top: Radius.circular(16),
+  //       ),
+  //     ),
+  //     enableDrag: true,
+  //     isDismissible: false,
+  //     isScrollControlled: true,
+  //     builder: (BuildContext context) {
+  //       return FormItem(
+  //         formData: widget.formData,
+  //         editBarang: editItem,
+  //         onHandleChangeInput: widget.onHandleChangeInput,
+  //         hitungTotal: widget.hitungTotal,
+  //       );
+  //     },
+  //   ).then((value) => value != null
+  //       ? setState(() {
+  //           widget.arrItem[index] = value;
+  //         })
+  //       : null);
+  // }
 
   void _deleteItem(int index) {
     final deleteItem = widget.arrItem[index];

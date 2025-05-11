@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'dart:ffi';
-import 'dart:io';
+// import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:printing/printing.dart';
+// import 'package:path_provider/path_provider.dart';
+// import 'package:printing/printing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
@@ -98,8 +98,8 @@ class TerimaPenjualan {
 class TerimaPenjualanService extends ChangeNotifier {
   final String baseUrl = '${dotenv.env['API_URL']}/terima-penjualan';
 
-  bool _isLoading = false;
-  bool _hasMoreData = true;
+  final bool _isLoading = false;
+  final bool _hasMoreData = true;
   final List<TerimaPenjualan> _penjualan = [];
   List<dynamic> _dataList = [];
   final List<dynamic> _dataView = [];
@@ -139,35 +139,32 @@ class TerimaPenjualanService extends ChangeNotifier {
     }
   }
 
-  Future<void> downloadAndPrintTerimaPenjualanPdf(id) async {
-    try {
-      SharedPreferences prefs = await SharedPreferences.getInstance();
-      String? token = prefs.getString('access_token').toString();
+  // Future<void> downloadAndPrintTerimaPenjualanPdf(id) async {
+  //   try {
+  //     final url =
+  //         Uri.parse('https://mjs.tyntech.net/terima-penjualan/$id/print-pdf');
+  //     final response = await http.get(
+  //       url,
+  //       //     headers: {
+  //       //   'Authorization': 'Bearer $token',
+  //       // }
+  //     );
 
-      final url =
-          Uri.parse('https://mjs.tyntech.net/terima-penjualan/$id/print-pdf');
-      final response = await http.get(
-        url,
-        //     headers: {
-        //   'Authorization': 'Bearer $token',
-        // }
-      );
+  //     if (response.statusCode == 200) {
+  //       final dir = await getTemporaryDirectory();
+  //       final filePath = '${dir.path}/terima-penjualan_$id.pdf';
+  //       final file = File(filePath);
+  //       await file.writeAsBytes(response.bodyBytes);
 
-      if (response.statusCode == 200) {
-        final dir = await getTemporaryDirectory();
-        final filePath = '${dir.path}/terima-penjualan_$id.pdf';
-        final file = File(filePath);
-        await file.writeAsBytes(response.bodyBytes);
-
-        // Print or preview the PDF
-        await Printing.layoutPdf(onLayout: (_) => file.readAsBytesSync());
-      } else {
-        throw Exception("Failed to download PDF: ${response.reasonPhrase}");
-      }
-    } catch (e) {
-      throw Exception("Error downloading Receive Item PDF: $e");
-    }
-  }
+  //       // Print or preview the PDF
+  //       await Printing.layoutPdf(onLayout: (_) => file.readAsBytesSync());
+  //     } else {
+  //       throw Exception("Failed to download PDF: ${response.reasonPhrase}");
+  //     }
+  //   } catch (e) {
+  //     throw Exception("Error downloading Receive Item PDF: $e");
+  //   }
+  // }
 
   Future<void> create(formData) async {
     try {
