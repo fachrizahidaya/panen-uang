@@ -141,38 +141,39 @@ class _DeliveryItemKopasgatDetailScreenState
                     color: Colors.white,
                     menuPadding: const EdgeInsets.all(0),
                     onSelected: (String value) async {
-                      final provider =
-                          Provider.of<KopasgatDistributionProvider>(context,
-                              listen: false);
-                      final id = data[0]['id'];
+                      // final provider =
+                      //     Provider.of<KopasgatDistributionProvider>(context,
+                      //         listen: false);
+                      // final id = data[0]['id'];
                       // Handle the selected value from the dropdown
                       if (value == "Delete") {
                         _delete(data[0]['id']);
-                      } else {
-                        try {
-                          showDialog(
-                            context: context,
-                            barrierDismissible: false,
-                            builder: (context) => const ProcessPopup(),
-                          );
-
-                          await provider.downloadAndPrintPdf(
-                              '/pengiriman-barang-kopasgat', id);
-
-                          // ignore: use_build_context_synchronously
-                          Navigator.pop(context); // close ProcessPopup
-                        } catch (e) {
-                          // ignore: use_build_context_synchronously
-                          Navigator.pop(context); // close ProcessPopup
-                          // ignore: use_build_context_synchronously
-                          showDialog(
-                            // ignore: use_build_context_synchronously
-                            context: context,
-                            builder: (context) =>
-                                ErrorPopup(message: e.toString()),
-                          );
-                        }
                       }
+                      // else {
+                      //   try {
+                      //     showDialog(
+                      //       context: context,
+                      //       barrierDismissible: false,
+                      //       builder: (context) => const ProcessPopup(),
+                      //     );
+
+                      //     await provider.downloadAndPrintPdf(
+                      //         '/pengiriman-barang-kopasgat', id);
+
+                      //     // ignore: use_build_context_synchronously
+                      //     Navigator.pop(context); // close ProcessPopup
+                      //   } catch (e) {
+                      //     // ignore: use_build_context_synchronously
+                      //     Navigator.pop(context); // close ProcessPopup
+                      //     // ignore: use_build_context_synchronously
+                      //     showDialog(
+                      //       // ignore: use_build_context_synchronously
+                      //       context: context,
+                      //       builder: (context) =>
+                      //           ErrorPopup(message: e.toString()),
+                      //     );
+                      //   }
+                      // }
                     },
                     itemBuilder: (BuildContext context) {
                       return [
@@ -183,10 +184,10 @@ class _DeliveryItemKopasgatDetailScreenState
                             value: 'Delete',
                             child: Text('Delete'),
                           ),
-                        const PopupMenuItem<String>(
-                          value: 'Print',
-                          child: Text('Print'),
-                        ),
+                        // const PopupMenuItem<String>(
+                        //   value: 'Print',
+                        //   child: Text('Print'),
+                        // ),
                       ];
                     },
                     icon: const Icon(

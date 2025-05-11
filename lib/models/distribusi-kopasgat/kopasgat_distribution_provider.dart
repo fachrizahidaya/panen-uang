@@ -1,10 +1,10 @@
 import 'dart:convert';
-import 'dart:io';
+// import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:printing/printing.dart';
+// import 'package:path_provider/path_provider.dart';
+// import 'package:printing/printing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
@@ -48,31 +48,31 @@ class KopasgatDistributionProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> downloadAndPrintPdf(String endPoint, int id) async {
-    try {
-      final url = Uri.parse('https://mjs.tyntech.net/$endPoint/$id/print-pdf');
-      final response = await http.get(
-        url,
-        // headers: {
-        //   'Authorization': 'Bearer $token',
-        // }
-      );
+  // Future<void> downloadAndPrintPdf(String endPoint, int id) async {
+  //   try {
+  //     final url = Uri.parse('https://mjs.tyntech.net/$endPoint/$id/print-pdf');
+  //     final response = await http.get(
+  //       url,
+  //       // headers: {
+  //       //   'Authorization': 'Bearer $token',
+  //       // }
+  //     );
 
-      if (response.statusCode == 200) {
-        final dir = await getTemporaryDirectory();
-        final filePath = '${dir.path}/$endPoint-$id.pdf';
-        final file = File(filePath);
-        await file.writeAsBytes(response.bodyBytes);
+  //     if (response.statusCode == 200) {
+  //       final dir = await getTemporaryDirectory();
+  //       final filePath = '${dir.path}/$endPoint-$id.pdf';
+  //       final file = File(filePath);
+  //       await file.writeAsBytes(response.bodyBytes);
 
-        // Print or preview the PDF
-        await Printing.layoutPdf(onLayout: (_) => file.readAsBytesSync());
-      } else {
-        throw Exception('Failed to load PDF: ${response.statusCode}');
-      }
-    } catch (e) {
-      throw Exception('Error printing PDF: $e');
-    }
-  }
+  //       // Print or preview the PDF
+  //       await Printing.layoutPdf(onLayout: (_) => file.readAsBytesSync());
+  //     } else {
+  //       throw Exception('Failed to load PDF: ${response.statusCode}');
+  //     }
+  //   } catch (e) {
+  //     throw Exception('Error printing PDF: $e');
+  //   }
+  // }
 
   Future<void> create(String endPoint, formData) async {
     try {
