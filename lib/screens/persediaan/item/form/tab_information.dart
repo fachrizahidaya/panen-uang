@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:panen_uang_app/components/form/form_dropdown.dart';
-// import 'package:panen_uang_app/components/form/form_image.dart';
-import 'package:panen_uang_app/components/form/form_input_text.dart';
+import 'package:panen_uang_app/components/form/form_group_text_multiline.dart';
+import 'package:panen_uang_app/components/form/form_image.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/models/persediaan/category.dart';
 
@@ -45,11 +45,11 @@ class _TabInformationState extends State<TabInformation> {
     }
 
     if (widget.formData['sku'] != null) {
-      _skuController.text = widget.formData['sku'] ?? '';
+      _skuController.text = widget.formData['sku'];
     }
 
     if (widget.formData['barcode'] != null) {
-      _barcodeController.text = widget.formData['barcode'] ?? '';
+      _barcodeController.text = widget.formData['barcode'];
     }
   }
 
@@ -70,57 +70,116 @@ class _TabInformationState extends State<TabInformation> {
                     widget.onHandleChangeInput('kategori_barang_id', value);
                   });
                 },
-                selectedValue:
-                    // widget.formData['kategori_barang_id'] ??
-                    widget.formData['value'],
+                selectedValue: widget.formData['kategori_barang_id'],
                 req: true,
               ),
               CustomTheme().vGap('xl'),
-              FormInputText(
-                formController: _nameController,
-                label: 'Nama',
-                fieldName: '',
-                onChange: (value) {
-                  setState(() {
-                    _nameController.text = value.toString();
-                    widget.onHandleChangeInput('nama', value);
-                  });
-                },
-              ),
-              CustomTheme().vGap('xl'),
-              FormInputText(
-                formController: _skuController,
-                label: 'SKU',
-                fieldName: '',
-                onChange: (value) {
-                  setState(() {
-                    _skuController.text = value.toString();
-                    widget.onHandleChangeInput('sku', value);
-                  });
-                },
-              ),
-              CustomTheme().vGap('xl'),
-              FormInputText(
-                formController: _barcodeController,
-                label: 'Barcode',
-                fieldName: '',
-                onChange: (value) {
-                  setState(() {
-                    _barcodeController.text = value.toString();
-                    widget.onHandleChangeInput('barcode', value);
-                  });
-                },
-              ),
-              CustomTheme().vGap('xl'),
-              // FormImage(
-              //   fieldName: 'image',
-              //   required: true,
-              //   onChange: (fieldName, value) {
+              // FormInputText(
+              //   formController: _nameController,
+              //   label: 'Nama',
+              //   fieldName: widget.formData['nama'],
+              //   req: true,
+              //   onChange: (value) {
               //     setState(() {
-              //       widget.onHandleChangeInput('gambar', value);
+              //       _nameController.text = value.toString();
+              //       widget.onHandleChangeInput('nama', value);
               //     });
               //   },
               // ),
+              FormGroupTextMultiline(
+                label: 'Nama',
+                formControl: TextFormField(
+                  controller: _nameController,
+                  style: const TextStyle(
+                    fontSize: 16,
+                  ),
+                  decoration: CustomTheme().inputDecoration(),
+                  keyboardType: TextInputType.multiline,
+                  minLines: 2,
+                  maxLines: 3,
+                  onChanged: (value) {
+                    setState(() {
+                      _nameController.text = value.toString();
+                      widget.onHandleChangeInput('nama', value);
+                    });
+                  },
+                ),
+                req: true,
+              ),
+              CustomTheme().vGap('xl'),
+              // FormInputText(
+              //   formController: _skuController,
+              //   label: 'SKU',
+              //   fieldName: 'sku',
+              //   onChange: (value) {
+              //     setState(() {
+              //       _skuController.text = value.toString();
+              //       widget.onHandleChangeInput('sku', value);
+              //     });
+              //   },
+              // ),
+              FormGroupTextMultiline(
+                label: 'SKU',
+                formControl: TextFormField(
+                  controller: _skuController,
+                  style: const TextStyle(
+                    fontSize: 16,
+                  ),
+                  decoration: CustomTheme().inputDecoration(),
+                  keyboardType: TextInputType.multiline,
+                  minLines: 2,
+                  maxLines: 3,
+                  onChanged: (value) {
+                    setState(() {
+                      _skuController.text = value.toString();
+                      widget.onHandleChangeInput('sku', value);
+                    });
+                  },
+                ),
+                req: true,
+              ),
+              CustomTheme().vGap('xl'),
+              // FormInputText(
+              //   formController: _barcodeController,
+              //   label: 'Barcode',
+              //   fieldName: 'barcode',
+              //   onChange: (value) {
+              //     setState(() {
+              //       _barcodeController.text = value.toString();
+              //       widget.onHandleChangeInput('barcode', value);
+              //     });
+              //   },
+              // ),
+              FormGroupTextMultiline(
+                label: 'Barcode',
+                formControl: TextFormField(
+                  controller: _barcodeController,
+                  style: const TextStyle(
+                    fontSize: 16,
+                  ),
+                  decoration: CustomTheme().inputDecoration(),
+                  keyboardType: TextInputType.multiline,
+                  minLines: 2,
+                  maxLines: 3,
+                  onChanged: (value) {
+                    setState(() {
+                      _barcodeController.text = value.toString();
+                      widget.onHandleChangeInput('barcode', value);
+                    });
+                  },
+                ),
+                req: true,
+              ),
+              CustomTheme().vGap('xl'),
+              FormImage(
+                fieldName: 'image',
+                required: false,
+                onChange: (fieldName, value) {
+                  setState(() {
+                    widget.onHandleChangeInput('gambar', value);
+                  });
+                },
+              ),
             ],
           ),
         ),

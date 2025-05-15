@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:panen_uang_app/components/form/form_dropdown.dart';
 import 'package:panen_uang_app/components/form/form_input_number.dart';
-import 'package:panen_uang_app/components/form/form_input_text.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/models/persediaan/unit.dart';
 
 class FormSupplySales extends StatefulWidget {
-  const FormSupplySales({super.key});
+  // ignore: prefer_typing_uninitialized_variables
+  final formData;
+  // ignore: prefer_typing_uninitialized_variables
+  final onHandleChangeInput;
+
+  const FormSupplySales({super.key, this.formData, this.onHandleChangeInput});
 
   @override
   State<FormSupplySales> createState() => _FormSupplySalesState();
@@ -128,11 +132,11 @@ class _FormSupplySalesState extends State<FormSupplySales> {
                       onChange: (value) => {},
                     ),
                     CustomTheme().vGap('xl'),
-                    FormInputText(
-                        formController: _konversiController,
-                        label: 'Konversi',
-                        fieldName: 'konversi',
-                        onChange: (value) => {}),
+                    // FormInputText(
+                    //     formController: _konversiController,
+                    //     label: 'Konversi',
+                    //     fieldName: 'konversi',
+                    //     onChange: (value) => {}),
                   ],
                 ),
               ),
