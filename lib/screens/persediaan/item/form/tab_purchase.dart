@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:panen_uang_app/components/form/form_dropdown.dart';
-import 'package:panen_uang_app/components/form/form_input_text.dart';
+import 'package:panen_uang_app/components/form/form_group_text_multiline.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/models/persediaan/unit.dart';
 
@@ -64,34 +64,72 @@ class _TabPurchaseState extends State<TabPurchase> {
                     widget.onHandleChangeInput('satuan_beli_id', value);
                   });
                 },
-                selectedValue:
-                    // widget.formData['satuan_beli_id'] ??
-                    widget.formData['value'],
+                selectedValue: widget.formData['satuan_beli_id'],
                 req: true,
               ),
               CustomTheme().vGap('xl'),
-              FormInputText(
-                formController: _unitPriceController,
+              // FormInputText(
+              //   formController: _unitPriceController,
+              //   label: 'Harga Beli',
+              //   fieldName: '',
+              //   onChange: (value) {
+              //     setState(() {
+              //       _unitPriceController.text = value.toString();
+              //       widget.onHandleChangeInput('harga_beli', value);
+              //     });
+              //   },
+              // ),
+              FormGroupTextMultiline(
                 label: 'Harga Beli',
-                fieldName: '',
-                onChange: (value) {
-                  setState(() {
-                    _unitPriceController.text = value.toString();
-                    widget.onHandleChangeInput('harga_beli', value);
-                  });
-                },
+                formControl: TextFormField(
+                  controller: _unitPriceController,
+                  style: const TextStyle(
+                    fontSize: 16,
+                  ),
+                  decoration: CustomTheme().inputDecoration(),
+                  keyboardType: TextInputType.multiline,
+                  minLines: 1,
+                  maxLines: 2,
+                  onChanged: (value) {
+                    setState(() {
+                      _unitPriceController.text = value.toString();
+                      widget.onHandleChangeInput('harga_beli', value);
+                    });
+                  },
+                ),
+                req: true,
               ),
               CustomTheme().vGap('xl'),
-              FormInputText(
-                formController: _stokController,
-                label: 'Min. Stok',
-                fieldName: '',
-                onChange: (value) {
-                  setState(() {
-                    _stokController.text = value.toString();
-                    widget.onHandleChangeInput('min_stok', value);
-                  });
-                },
+              // FormInputText(
+              //   formController: _stokController,
+              //   label: 'Min. Stok',
+              //   fieldName: '',
+              //   onChange: (value) {
+              //     setState(() {
+              //       _stokController.text = value.toString();
+              //       widget.onHandleChangeInput('min_stok', value);
+              //     });
+              //   },
+              // ),
+              FormGroupTextMultiline(
+                label: 'Stok',
+                formControl: TextFormField(
+                  controller: _stokController,
+                  style: const TextStyle(
+                    fontSize: 16,
+                  ),
+                  decoration: CustomTheme().inputDecoration(),
+                  keyboardType: TextInputType.multiline,
+                  minLines: 1,
+                  maxLines: 2,
+                  onChanged: (value) {
+                    setState(() {
+                      _stokController.text = value.toString();
+                      widget.onHandleChangeInput('min_stok', value);
+                    });
+                  },
+                ),
+                req: true,
               ),
             ],
           ),

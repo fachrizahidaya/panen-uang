@@ -23,12 +23,13 @@ class _CreateItemScreenState extends State<CreateItemScreen> {
 
   final Map<String, dynamic> _formData = {
     'nama': '',
-    'kategori_barang_id': '',
+    'kategori_barang_id': null,
     'sku': '',
     'barcode': '',
-    'satuan_beli_id': '',
+    'satuan_beli_id': null,
     'harga_beli': '',
     'min_stok': '',
+    'gambar': '',
     'satuan_barang': [],
   };
 

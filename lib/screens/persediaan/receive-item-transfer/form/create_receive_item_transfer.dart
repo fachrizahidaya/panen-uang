@@ -26,7 +26,7 @@ class _CreateReceiveItemTransferScreenState
     'catatan': '',
     'gudang_sumber_id': null,
     'gudang_tujuan_id': null,
-    'pemindahan_barang_id': 0,
+    'pemindahan_barang_id': null,
     'barang': [],
   };
 

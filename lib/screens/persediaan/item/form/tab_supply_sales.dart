@@ -6,8 +6,16 @@ import 'package:panen_uang_app/screens/persediaan/item/form/form_supply_sales.da
 
 class TabSupplySales extends StatefulWidget {
   final List<dynamic> arrItem;
+  // ignore: prefer_typing_uninitialized_variables
+  final formData;
+  // ignore: prefer_typing_uninitialized_variables
+  final onHandleChangeInput;
 
-  const TabSupplySales({super.key, required this.arrItem});
+  const TabSupplySales(
+      {super.key,
+      required this.arrItem,
+      this.formData,
+      this.onHandleChangeInput});
 
   @override
   State<TabSupplySales> createState() => _TabSupplySalesState();
@@ -30,7 +38,10 @@ class _TabSupplySalesState extends State<TabSupplySales> {
       isDismissible: false,
       isScrollControlled: true,
       builder: (BuildContext context) {
-        return const FormSupplySales();
+        return FormSupplySales(
+          formData: widget.formData,
+          onHandleChangeInput: widget.onHandleChangeInput,
+        );
       },
     ).then((value) => value != null
         ? setState(() {
@@ -77,16 +88,16 @@ class _TabSupplySalesState extends State<TabSupplySales> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              Helper()
-                                  .numberFormat(data[index]['harga_setoran']),
+                              Helper().numberFormat(
+                                  data[index]['harga_setoran'] ?? 0),
                               style: TextStyle(
                                 fontWeight:
                                     CustomTheme().fontWeight('semibold'),
                               ),
                             ),
-                            Text(
-                              (data[index]['konversi']),
-                            ),
+                            // Text(
+                            //   (data[index]['konversi']),
+                            // ),
                           ],
                         ),
                         CustomTheme().vGap('md'),
