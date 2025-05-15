@@ -6,7 +6,6 @@ import 'package:panen_uang_app/components/form/form_group_text_multiline.dart';
 import 'package:panen_uang_app/components/form/form_input_text.dart';
 import 'package:panen_uang_app/components/theme.dart';
 import 'package:panen_uang_app/models/persediaan/item_transfer_provider.dart';
-import 'package:provider/provider.dart';
 
 class TabInformation extends StatefulWidget {
   // ignore: prefer_typing_uninitialized_variables
@@ -20,37 +19,44 @@ class TabInformation extends StatefulWidget {
 }
 
 class _TabInformationState extends State<TabInformation> {
+  final ItemTransferProviderService _itemTransferService =
+      ItemTransferProviderService();
   final TextEditingController _dateController = TextEditingController();
   final TextEditingController _noteController = TextEditingController();
   final TextEditingController _gudangSumberController = TextEditingController();
   final TextEditingController _gudangTujuanController = TextEditingController();
 
-  List<dynamic> pemindahanOption = [];
+  late List<dynamic> pemindahanOption = [];
   late String gudangSumberName = '';
   late String gudangTujuanName = '';
 
   Future<void> _getPemindahan() async {
-    await Provider.of<ItemTransferProviderService>(context, listen: false)
-        .getDataOption();
-    final result =
-        // ignore: use_build_context_synchronously
-        Provider.of<ItemTransferProviderService>(context, listen: false)
-            .dataListOption;
-
-    setState(() {
-      pemindahanOption = result;
-    });
+    try {
+      // final result =
+      //     // ignore: use_build_context_synchronously
+      //     Provider.of<ItemTransferProviderService>(context, listen: false)
+      //         .dataListOption;
+      await _itemTransferService.getDataOption();
+      setState(() {
+        pemindahanOption = _itemTransferService.dataListOption;
+      });
+    } catch (e) {
+      throw Exception("Error fetching item transfer option: $e");
+    }
   }
 
   Future<void> _getBarangOption(pemindahanId) async {
     try {
-      await Provider.of<ItemTransferProviderService>(context, listen: false)
-          .getDataView(pemindahanId.toString());
+      // await Provider.of<ItemTransferProviderService>(context, listen: false)
+      //     .getDataView(pemindahanId.toString());
+
+      await _itemTransferService.getDataView(pemindahanId);
 
       final List<dynamic> tempBarang =
           // ignore: use_build_context_synchronously
-          Provider.of<ItemTransferProviderService>(context, listen: false)
-              .dataView;
+          _itemTransferService.dataView;
+      // Provider.of<ItemTransferProviderService>(context, listen: false)
+      //     .dataView;
 
       setState(() {
         widget.formData['barang'] = tempBarang[0]['detail'];
@@ -62,13 +68,16 @@ class _TabInformationState extends State<TabInformation> {
 
   Future<void> _getGudangSumberOption(pemindahanId) async {
     try {
-      await Provider.of<ItemTransferProviderService>(context, listen: false)
-          .getDataView(pemindahanId.toString());
+      // await Provider.of<ItemTransferProviderService>(context, listen: false)
+      //     .getDataView(pemindahanId.toString());
+
+      await _itemTransferService.getDataView(pemindahanId);
 
       final List<dynamic> tempGudangSumber =
           // ignore: use_build_context_synchronously
-          Provider.of<ItemTransferProviderService>(context, listen: false)
-              .dataView;
+          _itemTransferService.dataView;
+      // Provider.of<ItemTransferProviderService>(context, listen: false)
+      //     .dataView;
 
       setState(() {
         widget.formData['gudang_sumber_id'] =
@@ -86,13 +95,16 @@ class _TabInformationState extends State<TabInformation> {
 
   Future<void> _getGudangTujuanOption(pemindahanId) async {
     try {
-      await Provider.of<ItemTransferProviderService>(context, listen: false)
-          .getDataView(pemindahanId.toString());
+      // await Provider.of<ItemTransferProviderService>(context, listen: false)
+      //     .getDataView(pemindahanId.toString());
+
+      await _itemTransferService.getDataView(pemindahanId);
 
       final List<dynamic> tempGudangTujuan =
           // ignore: use_build_context_synchronously
-          Provider.of<ItemTransferProviderService>(context, listen: false)
-              .dataView;
+          _itemTransferService.dataView;
+      // Provider.of<ItemTransferProviderService>(context, listen: false)
+      //     .dataView;
 
       setState(() {
         widget.formData['gudang_tujuan_id'] =
@@ -120,16 +132,22 @@ class _TabInformationState extends State<TabInformation> {
     if (widget.formData['catatan'] != null) {
       _noteController.text = widget.formData['catatan'] ?? '';
     }
-    if (widget.formData['gudang_sumber_id'] != null) {
-      _gudangSumberController.text = widget.formData['gudang_sumber_id'] ?? '';
-    }
-    if (widget.formData['gudang_tujuan_id'] != null) {
-      _gudangTujuanController.text = widget.formData['gudang_tujuan_id'] ?? '';
-    }
+    // if (widget.formData['gudang_sumber_id'] != null) {
+    //   _gudangSumberController.text = widget.formData['gudang_sumber_id'] ?? '';
+    // }
+    // if (widget.formData['gudang_tujuan_id'] != null) {
+    //   _gudangTujuanController.text = widget.formData['gudang_tujuan_id'] ?? '';
+    // }
 
-    _getGudangSumberOption(widget.formData['gudang_sumber_id']);
-    _getGudangTujuanOption(widget.formData['gudang_tujuan_id']);
-    _getBarangOption(widget.formData['detail']);
+    // _getGudangSumberOption(widget.formData['gudang_sumber_id']);
+    // _getGudangTujuanOption(widget.formData['gudang_tujuan_id']);
+    // _getBarangOption(widget.formData['detail']);
+    if (widget.formData['pemindahan_barang_id'] != null) {
+      String id = widget.formData['pemindahan_barang_id'].toString();
+      _getBarangOption(id);
+      _getGudangSumberOption(id);
+      _getGudangTujuanOption(id);
+    }
   }
 
   @override
@@ -195,7 +213,7 @@ class _TabInformationState extends State<TabInformation> {
               CustomTheme().vGap('xl'),
               FormDropdown(
                   label: 'Pemindahan',
-                  options: pemindahanOption.toSet().toList(),
+                  options: pemindahanOption,
                   onChange: (value) {
                     setState(() {
                       widget.onHandleChangeInput('pemindahan_barang_id', value);
@@ -204,10 +222,7 @@ class _TabInformationState extends State<TabInformation> {
                       _getGudangTujuanOption(value.toString());
                     });
                   },
-                  selectedValue: pemindahanOption
-                          .contains(widget.formData['pemindahan_barang_id'])
-                      ? widget.formData['pemindahan_barang_id']
-                      : null,
+                  selectedValue: widget.formData['pemindahan_barang_id'],
                   req: true),
               CustomTheme().vGap('xl'),
               FormInputText(
