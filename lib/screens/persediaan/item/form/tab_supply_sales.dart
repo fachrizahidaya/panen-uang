@@ -76,7 +76,10 @@ class _TabSupplySalesState extends State<TabSupplySales> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          data[index]['satuan']['nama'].toString(),
+                          // data[index]['satuan']['nama']
+                          //     ? data[index]['satuan']['nama'].toString()
+                          //     :
+                          data[index]['nama_satuan'].toString(),
                           style: TextStyle(
                             fontSize: CustomTheme().fontSize('lg'),
                             fontWeight: CustomTheme().fontWeight('semibold'),
@@ -89,7 +92,7 @@ class _TabSupplySalesState extends State<TabSupplySales> {
                           children: [
                             Text(
                               Helper().numberFormat(
-                                  data[index]['harga_setoran'] ?? 0),
+                                  data[index]['harga_satuan'] ?? 0),
                               style: TextStyle(
                                 fontWeight:
                                     CustomTheme().fontWeight('semibold'),
