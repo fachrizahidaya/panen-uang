@@ -162,7 +162,8 @@ class _PanenUangListWidgetState extends State<PanenUangListWidget> {
       body: Column(
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            color: const Color(0xFFEBEBEB),
+            padding: const EdgeInsets.all(8),
             child: Stack(
               alignment: Alignment.centerRight,
               children: [
@@ -221,6 +222,8 @@ class _PanenUangListWidgetState extends State<PanenUangListWidget> {
             ),
           ),
           Expanded(
+              child: Container(
+            color: const Color(0xFFEBEBEB),
             child: _firstLoading
                 ? const Center(
                     child: CircularProgressIndicator(),
@@ -238,7 +241,7 @@ class _PanenUangListWidgetState extends State<PanenUangListWidget> {
                         child: ListView.separated(
                           shrinkWrap: true,
                           physics: const AlwaysScrollableScrollPhysics(),
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsets.all(8),
                           controller: _scrollController,
                           itemCount: _hasMore
                               ? _dataList.length + 1
@@ -321,7 +324,7 @@ class _PanenUangListWidgetState extends State<PanenUangListWidget> {
                           },
                         ),
                       ),
-          ),
+          )),
         ],
       ),
     );

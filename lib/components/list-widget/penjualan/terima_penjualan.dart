@@ -171,7 +171,8 @@ class _TerimaPenjualanListWidgetState extends State<TerimaPenjualanListWidget> {
       body: Column(
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            color: const Color(0xFFEBEBEB),
+            padding: const EdgeInsets.all(8),
             child: Stack(
               alignment: Alignment.centerRight,
               children: [
@@ -230,6 +231,8 @@ class _TerimaPenjualanListWidgetState extends State<TerimaPenjualanListWidget> {
             ),
           ),
           Expanded(
+              child: Container(
+            color: const Color(0xFFEBEBEB),
             child: _firstLoading
                 ? const Center(
                     child: CircularProgressIndicator(),
@@ -247,7 +250,7 @@ class _TerimaPenjualanListWidgetState extends State<TerimaPenjualanListWidget> {
                         child: ListView.separated(
                           shrinkWrap: true,
                           physics: const AlwaysScrollableScrollPhysics(),
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsets.all(8),
                           controller: _scrollController,
                           itemCount: _hasMore
                               ? _dataList.length + 1
@@ -343,7 +346,7 @@ class _TerimaPenjualanListWidgetState extends State<TerimaPenjualanListWidget> {
                           },
                         ),
                       ),
-          ),
+          )),
         ],
       ),
       floatingActionButton: Visibility(
