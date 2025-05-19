@@ -172,7 +172,7 @@ class MyApp extends StatelessWidget {
         bottomSheetTheme: const BottomSheetThemeData(
           backgroundColor: Colors.white,
         ),
-        scaffoldBackgroundColor: const Color(0xFFEBEBEB),
+        scaffoldBackgroundColor: Colors.white,
         cardTheme: const CardTheme(
           color: Colors.white,
           shape: RoundedRectangleBorder(

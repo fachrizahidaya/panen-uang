@@ -191,7 +191,7 @@ class _PurchaseOrderListWidgetState extends State<PurchaseOrderListWidget> {
       body: Column(
         children: [
           Container(
-              color: Colors.white,
+              color: const Color(0xFFEBEBEB),
               padding: const EdgeInsets.all(8),
               child: Stack(
                 alignment: Alignment.centerRight,
@@ -251,6 +251,8 @@ class _PurchaseOrderListWidgetState extends State<PurchaseOrderListWidget> {
                 ],
               )),
           Expanded(
+              child: Container(
+            color: const Color(0xFFEBEBEB),
             child: _firstLoading
                 ? const Center(
                     child: CircularProgressIndicator(),
@@ -268,7 +270,7 @@ class _PurchaseOrderListWidgetState extends State<PurchaseOrderListWidget> {
                         child: ListView.separated(
                           shrinkWrap: true,
                           physics: const AlwaysScrollableScrollPhysics(),
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsets.all(8),
                           controller: _scrollController,
                           itemCount: _hasMore
                               ? _dataList.length + 1
@@ -371,7 +373,7 @@ class _PurchaseOrderListWidgetState extends State<PurchaseOrderListWidget> {
                           },
                         ),
                       ),
-          ),
+          )),
         ],
       ),
       floatingActionButton: Visibility(

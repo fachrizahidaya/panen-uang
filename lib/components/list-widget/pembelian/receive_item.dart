@@ -184,7 +184,7 @@ class _ReceiveItemListWidgetState extends State<ReceiveItemListWidget> {
       body: Column(
         children: [
           Container(
-              color: Colors.white,
+              color: const Color(0xFFEBEBEB),
               padding: const EdgeInsets.all(8),
               child: Stack(
                 alignment: Alignment.centerRight,
@@ -244,6 +244,8 @@ class _ReceiveItemListWidgetState extends State<ReceiveItemListWidget> {
                 ],
               )),
           Expanded(
+              child: Container(
+            color: const Color(0xFFEBEBEB),
             child: _firstLoading
                 ? const Center(
                     child: CircularProgressIndicator(),
@@ -261,7 +263,7 @@ class _ReceiveItemListWidgetState extends State<ReceiveItemListWidget> {
                         child: ListView.separated(
                           shrinkWrap: true,
                           physics: const AlwaysScrollableScrollPhysics(),
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsets.all(8),
                           controller: _scrollController,
                           itemCount: _hasMore
                               ? _dataList.length + 1
@@ -346,7 +348,7 @@ class _ReceiveItemListWidgetState extends State<ReceiveItemListWidget> {
                           },
                         ),
                       ),
-          ),
+          )),
         ],
       ),
       floatingActionButton: Visibility(

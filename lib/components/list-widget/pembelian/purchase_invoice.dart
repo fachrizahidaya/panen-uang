@@ -192,7 +192,7 @@ class _PurchaseInvoiceListWidgetState extends State<PurchaseInvoiceListWidget> {
       body: Column(
         children: [
           Container(
-              color: Colors.white,
+              color: const Color(0xFFEBEBEB),
               padding: const EdgeInsets.all(8),
               child: Stack(
                 alignment: Alignment.centerRight,
@@ -252,6 +252,8 @@ class _PurchaseInvoiceListWidgetState extends State<PurchaseInvoiceListWidget> {
                 ],
               )),
           Expanded(
+              child: Container(
+            color: const Color(0xFFEBEBEB),
             child: _firstLoading
                 ? const Center(
                     child: CircularProgressIndicator(),
@@ -269,7 +271,7 @@ class _PurchaseInvoiceListWidgetState extends State<PurchaseInvoiceListWidget> {
                         child: ListView.separated(
                           shrinkWrap: true,
                           physics: const AlwaysScrollableScrollPhysics(),
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsets.all(8),
                           controller: _scrollController,
                           itemCount: _hasMore
                               ? _dataList.length + 1
@@ -378,7 +380,7 @@ class _PurchaseInvoiceListWidgetState extends State<PurchaseInvoiceListWidget> {
                           },
                         ),
                       ),
-          ),
+          )),
         ],
       ),
       floatingActionButton: Visibility(

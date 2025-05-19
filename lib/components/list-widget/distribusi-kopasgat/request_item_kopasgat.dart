@@ -175,7 +175,7 @@ class _RequestItemKopasgatListWidgetState
       body: Column(
         children: [
           Container(
-              color: Colors.white,
+              color: const Color(0xFFEBEBEB),
               padding: const EdgeInsets.all(8),
               child: Stack(
                 alignment: Alignment.centerRight,
@@ -235,6 +235,8 @@ class _RequestItemKopasgatListWidgetState
                 ],
               )),
           Expanded(
+              child: Container(
+            color: const Color(0xFFEBEBEB),
             child: _firstLoading
                 ? const Center(
                     child: CircularProgressIndicator(),
@@ -252,7 +254,7 @@ class _RequestItemKopasgatListWidgetState
                         child: ListView.separated(
                           shrinkWrap: true,
                           physics: const AlwaysScrollableScrollPhysics(),
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsets.all(8),
                           controller: _scrollController,
                           itemCount: _hasMore
                               ? _dataList.length + 1
@@ -336,7 +338,7 @@ class _RequestItemKopasgatListWidgetState
                           },
                         ),
                       ),
-          ),
+          )),
         ],
       ),
       floatingActionButton: Visibility(

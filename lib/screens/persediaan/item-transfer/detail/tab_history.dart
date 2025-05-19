@@ -22,46 +22,48 @@ class _TabHistoryState extends State<TabHistory> {
   Widget build(BuildContext context) {
     final List<dynamic> data = widget.data[0]['terima'];
 
-    return data.isNotEmpty
-        ? ListView.separated(
-            scrollDirection: Axis.vertical,
-            physics: const AlwaysScrollableScrollPhysics(),
-            itemCount: data.length,
-            shrinkWrap: true,
-            padding: const EdgeInsets.all(16),
-            itemBuilder: (context, index) {
-              return CustomCard(
-                child: Container(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Container(
+        color: const Color(0xFFEBEBEB),
+        child: data.isNotEmpty
+            ? ListView.separated(
+                scrollDirection: Axis.vertical,
+                physics: const AlwaysScrollableScrollPhysics(),
+                itemCount: data.length,
+                shrinkWrap: true,
+                padding: const EdgeInsets.all(16),
+                itemBuilder: (context, index) {
+                  return CustomCard(
+                    child: Container(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            "${data[index]['terima_pemindahan_barang']['nomor']}",
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "${data[index]['terima_pemindahan_barang']['nomor']}",
+                              ),
+                              Text(
+                                "${data[index]['terima_pemindahan_barang']['tanggal']}",
+                              ),
+                              Text(
+                                "${data[index]['terima_pemindahan_barang']['catatan']}",
+                              ),
+                            ],
                           ),
-                          Text(
-                            "${data[index]['terima_pemindahan_barang']['tanggal']}",
-                          ),
-                          Text(
-                            "${data[index]['terima_pemindahan_barang']['catatan']}",
-                          ),
+                          CustomTheme().vGap('md'),
                         ],
                       ),
-                      CustomTheme().vGap('md'),
-                    ],
-                  ),
-                ),
-              );
-            },
-            separatorBuilder: (BuildContext context, int index) {
-              return CustomTheme().vGap('xl');
-            },
-          )
-        : const Center(child: Text('No Data'));
+                    ),
+                  );
+                },
+                separatorBuilder: (BuildContext context, int index) {
+                  return CustomTheme().vGap('xl');
+                },
+              )
+            : const Center(child: Text('No Data')));
   }
 }
