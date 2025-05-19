@@ -55,6 +55,7 @@ class _TabDetailState extends State<TabDetail> {
     final List<dynamic> data = widget.data;
 
     return Scaffold(
+      backgroundColor: const Color(0xFFEBEBEB),
       body: SizedBox(
         width: MediaQuery.of(context).size.width,
         child: SingleChildScrollView(

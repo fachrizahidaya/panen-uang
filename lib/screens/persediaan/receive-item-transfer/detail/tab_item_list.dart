@@ -22,44 +22,46 @@ class _TabItemListState extends State<TabItemList> {
     final List<dynamic> data =
         widget.data[0]['terima_pemindahan_barang_detail'];
 
-    return data.isNotEmpty
-        ? ListView.separated(
-            scrollDirection: Axis.vertical,
-            physics: const AlwaysScrollableScrollPhysics(),
-            itemCount: data.length,
-            shrinkWrap: true,
-            padding: const EdgeInsets.all(16),
-            itemBuilder: (context, index) {
-              return Card(
-                child: Container(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        data[index]['barang']['nama'].toString(),
-                        style: TextStyle(
-                          fontSize: CustomTheme().fontSize('lg'),
-                          fontWeight: CustomTheme().fontWeight('semibold'),
-                        ),
+    return Container(
+        color: const Color(0xFFEBEBEB),
+        child: data.isNotEmpty
+            ? ListView.separated(
+                scrollDirection: Axis.vertical,
+                physics: const AlwaysScrollableScrollPhysics(),
+                itemCount: data.length,
+                shrinkWrap: true,
+                padding: const EdgeInsets.all(16),
+                itemBuilder: (context, index) {
+                  return Card(
+                    child: Container(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            data[index]['barang']['nama'].toString(),
+                            style: TextStyle(
+                              fontSize: CustomTheme().fontSize('lg'),
+                              fontWeight: CustomTheme().fontWeight('semibold'),
+                            ),
+                          ),
+                          CustomTheme().vGap('md'),
+                          Text(
+                            "Qty: ${data[index]['qty']} ${data[index]['satuan']['nama']}",
+                          ),
+                          Text(
+                            "Qty Terima: ${data[index]['pemindahan_barang_detail']['qty_terima']} ${data[index]['satuan']['nama']}",
+                          ),
+                        ],
                       ),
-                      CustomTheme().vGap('md'),
-                      Text(
-                        "Qty: ${data[index]['qty']} ${data[index]['satuan']['nama']}",
-                      ),
-                      Text(
-                        "Qty Terima: ${data[index]['pemindahan_barang_detail']['qty_terima']} ${data[index]['satuan']['nama']}",
-                      ),
-                    ],
-                  ),
-                ),
-              );
-            },
-            separatorBuilder: (BuildContext context, int index) {
-              return CustomTheme().vGap('xl');
-            },
-          )
-        : const Center(child: Text('No Data'));
+                    ),
+                  );
+                },
+                separatorBuilder: (BuildContext context, int index) {
+                  return CustomTheme().vGap('xl');
+                },
+              )
+            : const Center(child: Text('No Data')));
   }
 }

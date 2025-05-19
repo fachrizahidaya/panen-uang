@@ -24,48 +24,51 @@ class _TabInformationState extends State<TabInformation> {
   Widget build(BuildContext context) {
     final data = widget.data;
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: CustomCard(
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          child: data.isNotEmpty
-              ? Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                      ViewText(
-                        viewLabel: 'No. Pemindahan',
-                        viewValue: data[0]['nomor'].toString(),
-                      ),
-                      CustomTheme().vGap('xl'),
-                      ViewText(
-                        viewLabel: 'Tanggal Pemindahan',
-                        viewValue: Helper().dateConvert(
-                          DateTime.parse(data[0]['tanggal']),
-                        ),
-                      ),
-                      CustomTheme().vGap('xl'),
-                      ViewText(
-                        viewLabel: 'Gudang Sumber',
-                        viewValue: '${data[0]['gudang_sumber']['nama']}',
-                      ),
-                      CustomTheme().vGap('xl'),
-                      ViewText(
-                        viewLabel: 'Gudang Tujuan',
-                        viewValue: data[0]['gudang_tujuan']['nama'].toString(),
-                      ),
-                      CustomTheme().vGap('xl'),
-                      ViewText(
-                        viewLabel: 'Catatan',
-                        viewValue: data[0]['notes'] != null
-                            ? data[0]['notes'].toString()
-                            : '-',
-                      ),
-                    ])
-              : Container(),
-        ),
-      ),
-    );
+    return Container(
+        color: const Color(0xFFEBEBEB),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: CustomCard(
+            child: Container(
+              padding: const EdgeInsets.all(12),
+              child: data.isNotEmpty
+                  ? Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                          ViewText(
+                            viewLabel: 'No. Pemindahan',
+                            viewValue: data[0]['nomor'].toString(),
+                          ),
+                          CustomTheme().vGap('xl'),
+                          ViewText(
+                            viewLabel: 'Tanggal Pemindahan',
+                            viewValue: Helper().dateConvert(
+                              DateTime.parse(data[0]['tanggal']),
+                            ),
+                          ),
+                          CustomTheme().vGap('xl'),
+                          ViewText(
+                            viewLabel: 'Gudang Sumber',
+                            viewValue: '${data[0]['gudang_sumber']['nama']}',
+                          ),
+                          CustomTheme().vGap('xl'),
+                          ViewText(
+                            viewLabel: 'Gudang Tujuan',
+                            viewValue:
+                                data[0]['gudang_tujuan']['nama'].toString(),
+                          ),
+                          CustomTheme().vGap('xl'),
+                          ViewText(
+                            viewLabel: 'Catatan',
+                            viewValue: data[0]['notes'] != null
+                                ? data[0]['notes'].toString()
+                                : '-',
+                          ),
+                        ])
+                  : Container(),
+            ),
+          ),
+        ));
   }
 }

@@ -179,7 +179,7 @@ class _ReturnItemKopasgatListWidgetState
       body: Column(
         children: [
           Container(
-              color: Colors.white,
+              color: const Color(0xFFEBEBEB),
               padding: const EdgeInsets.all(8),
               child: Stack(
                 alignment: Alignment.centerRight,
@@ -239,6 +239,8 @@ class _ReturnItemKopasgatListWidgetState
                 ],
               )),
           Expanded(
+              child: Container(
+            color: const Color(0xFFEBEBEB),
             child: _firstLoading
                 ? const Center(
                     child: CircularProgressIndicator(),
@@ -326,7 +328,7 @@ class _ReturnItemKopasgatListWidgetState
                           },
                         ),
                       ),
-          ),
+          )),
         ],
       ),
       floatingActionButton: Visibility(
