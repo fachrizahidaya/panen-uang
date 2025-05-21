@@ -100,106 +100,110 @@ class _TabInformationState extends State<TabInformation> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Card(
-        child: Container(
-          padding: CustomTheme().padding('card'),
-          child: Column(
-            children: [
-              // FormDropdown(
-              //   label: 'Penanggung Jawab',
-              //   options: userOption,
-              //   onChange: (value) {
-              //     setState(() {
-              //       widget.onHandleChangeInput('user_id', value);
-              //     });
-              //   },
-              //   selectedValue: widget.formData['user_id'],
-              //   req: true,
-              // ),
-              FormSelect(
-                label: 'Penanggung Jawab',
-                onTap: () => _selectItem(),
-                selectedLabel: widget.formData['nama_user']?.toString() ?? '',
-                selectedValue: widget.formData['user_id']?.toString() ?? '',
-                required: true,
-              ),
-              CustomTheme().vGap('xl'),
-              FormGroup(
-                label: 'Tanggal',
-                formControl: TextFormField(
-                  controller: _dateController,
-                  style: const TextStyle(
-                    fontSize: 16,
+    return Container(
+        color: const Color(0xFFEBEBEB),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Card(
+            child: Container(
+              padding: CustomTheme().padding('card'),
+              child: Column(
+                children: [
+                  // FormDropdown(
+                  //   label: 'Penanggung Jawab',
+                  //   options: userOption,
+                  //   onChange: (value) {
+                  //     setState(() {
+                  //       widget.onHandleChangeInput('user_id', value);
+                  //     });
+                  //   },
+                  //   selectedValue: widget.formData['user_id'],
+                  //   req: true,
+                  // ),
+                  FormSelect(
+                    label: 'Penanggung Jawab',
+                    onTap: () => _selectItem(),
+                    selectedLabel:
+                        widget.formData['nama_user']?.toString() ?? '',
+                    selectedValue: widget.formData['user_id']?.toString() ?? '',
+                    required: true,
                   ),
-                  decoration: CustomTheme().inputDateDecoration(),
-                  keyboardType: TextInputType.datetime,
-                  readOnly:
-                      true, //set it true, so that user will not able to edit text
-                  onTap: () async {
-                    DateTime? pickedDate = await showDatePicker(
-                      context: context,
-                      initialDate: DateTime.now(),
-                      firstDate: DateTime(2020),
-                      lastDate: DateTime(2101),
-                      builder: (context, child) {
-                        return Theme(
-                          data: ThemeData.light().copyWith(
-                            colorScheme: ColorScheme.light(
-                              primary:
-                                  CustomTheme().colors('base'), // <-- SEE HERE
-                              onPrimary: Colors.white, // <-- SEE HERE
-                              onSurface: Colors.black87, // <-- SEE HERE
-                            ),
-                          ),
-                          child: child!,
+                  CustomTheme().vGap('xl'),
+                  FormGroup(
+                    label: 'Tanggal',
+                    formControl: TextFormField(
+                      controller: _dateController,
+                      style: const TextStyle(
+                        fontSize: 16,
+                      ),
+                      decoration: CustomTheme().inputDateDecoration(),
+                      keyboardType: TextInputType.datetime,
+                      readOnly:
+                          true, //set it true, so that user will not able to edit text
+                      onTap: () async {
+                        DateTime? pickedDate = await showDatePicker(
+                          context: context,
+                          initialDate: DateTime.now(),
+                          firstDate: DateTime(2020),
+                          lastDate: DateTime(2101),
+                          builder: (context, child) {
+                            return Theme(
+                              data: ThemeData.light().copyWith(
+                                colorScheme: ColorScheme.light(
+                                  primary: CustomTheme()
+                                      .colors('base'), // <-- SEE HERE
+                                  onPrimary: Colors.white, // <-- SEE HERE
+                                  onSurface: Colors.black87, // <-- SEE HERE
+                                ),
+                              ),
+                              child: child!,
+                            );
+                          },
                         );
-                      },
-                    );
 
-                    if (pickedDate != null) {
-                      String formattedDate =
-                          DateFormat('yyyy-MM-dd').format(pickedDate);
-                      setState(() {
-                        _dateController.text = formattedDate;
-                        widget.onHandleChangeInput('tanggal', formattedDate);
-                      });
-                    }
-                  },
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Tanggal is required';
-                    }
-                    return null;
-                  },
-                ),
-                req: true,
-              ),
-              CustomTheme().vGap('xl'),
-              FormGroupTextMultiline(
-                label: 'Catatan',
-                formControl: TextFormField(
-                  controller: _noteController,
-                  style: const TextStyle(
-                    fontSize: 16,
+                        if (pickedDate != null) {
+                          String formattedDate =
+                              DateFormat('yyyy-MM-dd').format(pickedDate);
+                          setState(() {
+                            _dateController.text = formattedDate;
+                            widget.onHandleChangeInput(
+                                'tanggal', formattedDate);
+                          });
+                        }
+                      },
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Tanggal is required';
+                        }
+                        return null;
+                      },
+                    ),
+                    req: true,
                   ),
-                  decoration: CustomTheme().inputDecoration(),
-                  keyboardType: TextInputType.multiline,
-                  minLines: 4,
-                  maxLines: 8,
-                  onChanged: (value) {
-                    setState(() {
-                      _noteController.text = value.toString();
-                      widget.onHandleChangeInput('catatan', value);
-                    });
-                  },
-                ),
+                  CustomTheme().vGap('xl'),
+                  FormGroupTextMultiline(
+                    label: 'Catatan',
+                    formControl: TextFormField(
+                      controller: _noteController,
+                      style: const TextStyle(
+                        fontSize: 16,
+                      ),
+                      decoration: CustomTheme().inputDecoration(),
+                      keyboardType: TextInputType.multiline,
+                      minLines: 4,
+                      maxLines: 8,
+                      onChanged: (value) {
+                        setState(() {
+                          _noteController.text = value.toString();
+                          widget.onHandleChangeInput('catatan', value);
+                        });
+                      },
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
-    );
+        ));
   }
 }

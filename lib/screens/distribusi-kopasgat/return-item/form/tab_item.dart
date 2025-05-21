@@ -98,6 +98,7 @@ class _TabItemState extends State<TabItem> {
     final List<dynamic> data = widget.arrItem;
 
     return Scaffold(
+      backgroundColor: const Color(0xFFEBEBEB),
       body: data.isNotEmpty
           ? ListView.separated(
               scrollDirection: Axis.vertical,
