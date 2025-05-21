@@ -158,191 +158,195 @@ class _TabFormInfoState extends State<TabFormInfo> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Card(
-        child: Container(
-          padding: CustomTheme().padding('card'),
-          child: Column(
-            children: [
-              FormGroup(
-                label: 'Tgl. Proses Tutup Buku',
-                formControl: TextFormField(
-                  controller: _tanggalController,
-                  style: const TextStyle(
-                    fontSize: 16,
-                  ),
-                  decoration: CustomTheme().inputDateDecoration(),
-                  keyboardType: TextInputType.datetime,
-                  readOnly: true,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Tgl. Proses Tutup Buku is required';
-                    }
-                    return null;
-                  },
-                ),
-                req: true,
-              ),
-              CustomTheme().vGap('xl'),
-              FormDropdown(
-                label: 'Tutup Buku Berdasarkan',
-                options: tipeTutupBukuOption,
-                onChange: (value) {
-                  setState(() {
-                    widget.formData['tipe_tutup_buku'] = value;
-                    if (value == 'Periode') {
-                      _getPenjualanOpen();
-                    } else {
-                      _getPermintaanTutupBukuOpen();
-                    }
-                  });
-                },
-                selectedValue: widget.formData['tipe_tutup_buku'],
-                req: true,
-              ),
-              CustomTheme().vGap('xl'),
-              FormGroup(
-                label: 'Periode Penjualan Dari',
-                formControl: TextFormField(
-                  controller: _mulaiTanggalController,
-                  style: const TextStyle(
-                    fontSize: 16,
-                  ),
-                  decoration: CustomTheme().inputDateDecoration(),
-                  keyboardType: TextInputType.datetime,
-                  readOnly: true,
-                  onTap: () async {
-                    DateTime? pickedDate = await showDatePicker(
-                      context: context,
-                      initialDate: DateFormat('yyyy-MM-dd')
-                          .parse(_mulaiTanggalController.text),
-                      firstDate: dataPeriodeTerakhir.isNotEmpty
-                          ? DateFormat('yyyy-MM-dd')
-                              .parse(_mulaiTanggalController.text)
-                          : DateTime(2024),
-                      lastDate: DateFormat('yyyy-MM-dd')
-                          .parse(_sampaiTanggalController.text),
-                      builder: (context, child) {
-                        return Theme(
-                          data: ThemeData.light().copyWith(
-                            colorScheme: ColorScheme.light(
-                              primary: CustomTheme().colors('base'),
-                              onPrimary: Colors.white,
-                              onSurface: Colors.black87,
-                            ),
-                          ),
-                          child: child!,
-                        );
+    return Container(
+        color: const Color(0xFFEBEBEB),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Card(
+            child: Container(
+              padding: CustomTheme().padding('card'),
+              child: Column(
+                children: [
+                  FormGroup(
+                    label: 'Tgl. Proses Tutup Buku',
+                    formControl: TextFormField(
+                      controller: _tanggalController,
+                      style: const TextStyle(
+                        fontSize: 16,
+                      ),
+                      decoration: CustomTheme().inputDateDecoration(),
+                      keyboardType: TextInputType.datetime,
+                      readOnly: true,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Tgl. Proses Tutup Buku is required';
+                        }
+                        return null;
                       },
-                    );
-
-                    if (pickedDate != null) {
-                      String formattedDate =
-                          DateFormat('yyyy-MM-dd').format(pickedDate);
+                    ),
+                    req: true,
+                  ),
+                  CustomTheme().vGap('xl'),
+                  FormDropdown(
+                    label: 'Tutup Buku Berdasarkan',
+                    options: tipeTutupBukuOption,
+                    onChange: (value) {
                       setState(() {
-                        _mulaiTanggalController.text = formattedDate;
-                        widget.onHandleChangeInput(
-                            'mulai_tanggal', formattedDate);
-
-                        if (widget.formData['tipe_tutup_buku'] == 'Periode') {
+                        widget.formData['tipe_tutup_buku'] = value;
+                        if (value == 'Periode') {
                           _getPenjualanOpen();
                         } else {
                           _getPermintaanTutupBukuOpen();
                         }
                       });
-                    }
-                  },
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Tanggal is required';
-                    }
-                    return null;
-                  },
-                ),
-                req: true,
-              ),
-              CustomTheme().vGap('xl'),
-              FormGroup(
-                label: 'Periode Penjualan Sampai',
-                formControl: TextFormField(
-                  controller: _sampaiTanggalController,
-                  style: const TextStyle(
-                    fontSize: 16,
+                    },
+                    selectedValue: widget.formData['tipe_tutup_buku'],
+                    req: true,
                   ),
-                  decoration: CustomTheme().inputDateDecoration(),
-                  keyboardType: TextInputType.datetime,
-                  readOnly: true,
-                  onTap: () async {
-                    DateTime? pickedDate = await showDatePicker(
-                      context: context,
-                      initialDate: DateFormat('yyyy-MM-dd')
-                          .parse(_sampaiTanggalController.text),
-                      firstDate: DateFormat('yyyy-MM-dd')
-                          .parse(_mulaiTanggalController.text),
-                      lastDate: DateTime.now(),
-                      builder: (context, child) {
-                        return Theme(
-                          data: ThemeData.light().copyWith(
-                            colorScheme: ColorScheme.light(
-                              primary: CustomTheme().colors('base'),
-                              onPrimary: Colors.white,
-                              onSurface: Colors.black87,
-                            ),
-                          ),
-                          child: child!,
+                  CustomTheme().vGap('xl'),
+                  FormGroup(
+                    label: 'Periode Penjualan Dari',
+                    formControl: TextFormField(
+                      controller: _mulaiTanggalController,
+                      style: const TextStyle(
+                        fontSize: 16,
+                      ),
+                      decoration: CustomTheme().inputDateDecoration(),
+                      keyboardType: TextInputType.datetime,
+                      readOnly: true,
+                      onTap: () async {
+                        DateTime? pickedDate = await showDatePicker(
+                          context: context,
+                          initialDate: DateFormat('yyyy-MM-dd')
+                              .parse(_mulaiTanggalController.text),
+                          firstDate: dataPeriodeTerakhir.isNotEmpty
+                              ? DateFormat('yyyy-MM-dd')
+                                  .parse(_mulaiTanggalController.text)
+                              : DateTime(2024),
+                          lastDate: DateFormat('yyyy-MM-dd')
+                              .parse(_sampaiTanggalController.text),
+                          builder: (context, child) {
+                            return Theme(
+                              data: ThemeData.light().copyWith(
+                                colorScheme: ColorScheme.light(
+                                  primary: CustomTheme().colors('base'),
+                                  onPrimary: Colors.white,
+                                  onSurface: Colors.black87,
+                                ),
+                              ),
+                              child: child!,
+                            );
+                          },
                         );
-                      },
-                    );
 
-                    if (pickedDate != null) {
-                      String formattedDate =
-                          DateFormat('yyyy-MM-dd').format(pickedDate);
-                      setState(() {
-                        _sampaiTanggalController.text = formattedDate;
-                        widget.onHandleChangeInput(
-                            'sampai_tanggal', formattedDate);
-                        if (widget.formData['tipe_tutup_buku'] == 'Periode') {
-                          _getPenjualanOpen();
-                        } else {
-                          _getPermintaanTutupBukuOpen();
+                        if (pickedDate != null) {
+                          String formattedDate =
+                              DateFormat('yyyy-MM-dd').format(pickedDate);
+                          setState(() {
+                            _mulaiTanggalController.text = formattedDate;
+                            widget.onHandleChangeInput(
+                                'mulai_tanggal', formattedDate);
+
+                            if (widget.formData['tipe_tutup_buku'] ==
+                                'Periode') {
+                              _getPenjualanOpen();
+                            } else {
+                              _getPermintaanTutupBukuOpen();
+                            }
+                          });
                         }
-                      });
-                    }
-                  },
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Tanggal is required';
-                    }
-                    return null;
-                  },
-                ),
-                req: true,
-              ),
-              CustomTheme().vGap('xl'),
-              FormGroupTextMultiline(
-                label: 'Catatan',
-                formControl: TextFormField(
-                  controller: _catatanController,
-                  style: const TextStyle(
-                    fontSize: 16,
+                      },
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Tanggal is required';
+                        }
+                        return null;
+                      },
+                    ),
+                    req: true,
                   ),
-                  decoration: CustomTheme().inputDecoration(),
-                  keyboardType: TextInputType.multiline,
-                  minLines: 4,
-                  maxLines: 8,
-                  onChanged: (value) {
-                    setState(() {
-                      _catatanController.text = value.toString();
-                      widget.onHandleChangeInput('notes', value);
-                    });
-                  },
-                ),
+                  CustomTheme().vGap('xl'),
+                  FormGroup(
+                    label: 'Periode Penjualan Sampai',
+                    formControl: TextFormField(
+                      controller: _sampaiTanggalController,
+                      style: const TextStyle(
+                        fontSize: 16,
+                      ),
+                      decoration: CustomTheme().inputDateDecoration(),
+                      keyboardType: TextInputType.datetime,
+                      readOnly: true,
+                      onTap: () async {
+                        DateTime? pickedDate = await showDatePicker(
+                          context: context,
+                          initialDate: DateFormat('yyyy-MM-dd')
+                              .parse(_sampaiTanggalController.text),
+                          firstDate: DateFormat('yyyy-MM-dd')
+                              .parse(_mulaiTanggalController.text),
+                          lastDate: DateTime.now(),
+                          builder: (context, child) {
+                            return Theme(
+                              data: ThemeData.light().copyWith(
+                                colorScheme: ColorScheme.light(
+                                  primary: CustomTheme().colors('base'),
+                                  onPrimary: Colors.white,
+                                  onSurface: Colors.black87,
+                                ),
+                              ),
+                              child: child!,
+                            );
+                          },
+                        );
+
+                        if (pickedDate != null) {
+                          String formattedDate =
+                              DateFormat('yyyy-MM-dd').format(pickedDate);
+                          setState(() {
+                            _sampaiTanggalController.text = formattedDate;
+                            widget.onHandleChangeInput(
+                                'sampai_tanggal', formattedDate);
+                            if (widget.formData['tipe_tutup_buku'] ==
+                                'Periode') {
+                              _getPenjualanOpen();
+                            } else {
+                              _getPermintaanTutupBukuOpen();
+                            }
+                          });
+                        }
+                      },
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Tanggal is required';
+                        }
+                        return null;
+                      },
+                    ),
+                    req: true,
+                  ),
+                  CustomTheme().vGap('xl'),
+                  FormGroupTextMultiline(
+                    label: 'Catatan',
+                    formControl: TextFormField(
+                      controller: _catatanController,
+                      style: const TextStyle(
+                        fontSize: 16,
+                      ),
+                      decoration: CustomTheme().inputDecoration(),
+                      keyboardType: TextInputType.multiline,
+                      minLines: 4,
+                      maxLines: 8,
+                      onChanged: (value) {
+                        setState(() {
+                          _catatanController.text = value.toString();
+                          widget.onHandleChangeInput('notes', value);
+                        });
+                      },
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
-    );
+        ));
   }
 }

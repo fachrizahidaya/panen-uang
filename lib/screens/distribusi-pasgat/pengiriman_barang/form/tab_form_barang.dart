@@ -178,6 +178,7 @@ class _TabFormBarangState extends State<TabFormBarang> {
   Widget build(BuildContext context) {
     final List<dynamic> data = widget.arrBarang;
     return Scaffold(
+      backgroundColor: const Color(0xFFEBEBEB),
       body: Column(
         children: [
           Container(
