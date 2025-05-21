@@ -129,137 +129,145 @@ class _TabFormInfoState extends State<TabFormInfo> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Card(
-        child: Container(
-          padding: CustomTheme().padding('card'),
-          child: Column(
-            children: [
-              FormGroup(
-                label: 'Tanggal',
-                formControl: TextFormField(
-                  controller: _tanggalController,
-                  style: const TextStyle(
-                    fontSize: 16,
-                  ),
-                  decoration: CustomTheme().inputDateDecoration(),
-                  keyboardType: TextInputType.datetime,
-                  readOnly:
-                      true, //set it true, so that user will not able to edit text
-                  onTap: () async {
-                    DateTime? pickedDate = await showDatePicker(
-                      context: context,
-                      initialDate: DateTime.now(),
-                      firstDate: DateTime(2020),
-                      lastDate: DateTime(2101),
-                      builder: (context, child) {
-                        return Theme(
-                          data: ThemeData.light().copyWith(
-                            colorScheme: ColorScheme.light(
-                              primary:
-                                  CustomTheme().colors('base'), // <-- SEE HERE
-                              onPrimary: Colors.white, // <-- SEE HERE
-                              onSurface: Colors.black87, // <-- SEE HERE
-                            ),
-                          ),
-                          child: child!,
+    return Container(
+        color: const Color(0xFFEBEBEB),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Card(
+            child: Container(
+              padding: CustomTheme().padding('card'),
+              child: Column(
+                children: [
+                  FormGroup(
+                    label: 'Tanggal',
+                    formControl: TextFormField(
+                      controller: _tanggalController,
+                      style: const TextStyle(
+                        fontSize: 16,
+                      ),
+                      decoration: CustomTheme().inputDateDecoration(),
+                      keyboardType: TextInputType.datetime,
+                      readOnly:
+                          true, //set it true, so that user will not able to edit text
+                      onTap: () async {
+                        DateTime? pickedDate = await showDatePicker(
+                          context: context,
+                          initialDate: DateTime.now(),
+                          firstDate: DateTime(2020),
+                          lastDate: DateTime(2101),
+                          builder: (context, child) {
+                            return Theme(
+                              data: ThemeData.light().copyWith(
+                                colorScheme: ColorScheme.light(
+                                  primary: CustomTheme()
+                                      .colors('base'), // <-- SEE HERE
+                                  onPrimary: Colors.white, // <-- SEE HERE
+                                  onSurface: Colors.black87, // <-- SEE HERE
+                                ),
+                              ),
+                              child: child!,
+                            );
+                          },
                         );
+
+                        if (pickedDate != null) {
+                          String formattedDate =
+                              DateFormat('yyyy-MM-dd').format(pickedDate);
+                          setState(() {
+                            _tanggalController.text = formattedDate;
+                            widget.onHandleChangeInput(
+                                'tanggal', formattedDate);
+                          });
+                        }
                       },
-                    );
-
-                    if (pickedDate != null) {
-                      String formattedDate =
-                          DateFormat('yyyy-MM-dd').format(pickedDate);
-                      setState(() {
-                        _tanggalController.text = formattedDate;
-                        widget.onHandleChangeInput('tanggal', formattedDate);
-                      });
-                    }
-                  },
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Tanggal is required';
-                    }
-                    return null;
-                  },
-                ),
-                req: true,
-              ),
-              CustomTheme().vGap('xl'),
-              // FormDropdown(
-              //   label: 'Pasgat',
-              //   options: widget.pasgatOption,
-              //   onChange: (value) {
-              //     setState(() {
-              //       widget.formData['pasgat_id'] = value;
-              //       _getDataPasgat(value.toString());
-              //     });
-              //   },
-              //   selectedValue: widget.formData['pasgat_id'],
-              //   req: true,
-              // ),
-              FormSelect(
-                label: 'Pasgat',
-                onTap: () => _selectItem(),
-                selectedLabel: widget.formData['nama_pasgat']?.toString() ?? '',
-                selectedValue: widget.formData['pasgat_id']?.toString() ?? '',
-                required: true,
-              ),
-              CustomTheme().vGap('xl'),
-              FormGroupTextMultiline(
-                label: 'Alamat Pengiriman',
-                formControl: TextFormField(
-                  controller: _alamatPengirimanController,
-                  style: const TextStyle(
-                    fontSize: 16,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Tanggal is required';
+                        }
+                        return null;
+                      },
+                    ),
+                    req: true,
                   ),
-                  decoration: CustomTheme().inputDecoration(),
-                  keyboardType: TextInputType.multiline,
-                  minLines: 4,
-                  maxLines: 8,
-                  onChanged: (value) {
-                    setState(() {
-                      _alamatPengirimanController.text = value.toString();
-                      widget.onHandleChangeInput('alamat_pengiriman', value);
-                    });
-                  },
-                ),
-                req: true,
-              ),
-
-              CustomTheme().vGap('xl'),
-              FormSelect(
-                label: 'Kurir',
-                onTap: () => _selectKurir(),
-                selectedLabel: widget.formData['nama_kurir']?.toString() ?? '',
-                selectedValue: widget.formData['kurir_id']?.toString() ?? '',
-                required: true,
-              ),
-              CustomTheme().vGap('xl'),
-              FormGroupTextMultiline(
-                label: 'Catatan',
-                formControl: TextFormField(
-                  controller: _catatanController,
-                  style: const TextStyle(
-                    fontSize: 16,
+                  CustomTheme().vGap('xl'),
+                  // FormDropdown(
+                  //   label: 'Pasgat',
+                  //   options: widget.pasgatOption,
+                  //   onChange: (value) {
+                  //     setState(() {
+                  //       widget.formData['pasgat_id'] = value;
+                  //       _getDataPasgat(value.toString());
+                  //     });
+                  //   },
+                  //   selectedValue: widget.formData['pasgat_id'],
+                  //   req: true,
+                  // ),
+                  FormSelect(
+                    label: 'Pasgat',
+                    onTap: () => _selectItem(),
+                    selectedLabel:
+                        widget.formData['nama_pasgat']?.toString() ?? '',
+                    selectedValue:
+                        widget.formData['pasgat_id']?.toString() ?? '',
+                    required: true,
                   ),
-                  decoration: CustomTheme().inputDecoration(),
-                  keyboardType: TextInputType.multiline,
-                  minLines: 4,
-                  maxLines: 8,
-                  onChanged: (value) {
-                    setState(() {
-                      _catatanController.text = value.toString();
-                      widget.onHandleChangeInput('notes', value);
-                    });
-                  },
-                ),
+                  CustomTheme().vGap('xl'),
+                  FormGroupTextMultiline(
+                    label: 'Alamat Pengiriman',
+                    formControl: TextFormField(
+                      controller: _alamatPengirimanController,
+                      style: const TextStyle(
+                        fontSize: 16,
+                      ),
+                      decoration: CustomTheme().inputDecoration(),
+                      keyboardType: TextInputType.multiline,
+                      minLines: 4,
+                      maxLines: 8,
+                      onChanged: (value) {
+                        setState(() {
+                          _alamatPengirimanController.text = value.toString();
+                          widget.onHandleChangeInput(
+                              'alamat_pengiriman', value);
+                        });
+                      },
+                    ),
+                    req: true,
+                  ),
+
+                  CustomTheme().vGap('xl'),
+                  FormSelect(
+                    label: 'Kurir',
+                    onTap: () => _selectKurir(),
+                    selectedLabel:
+                        widget.formData['nama_kurir']?.toString() ?? '',
+                    selectedValue:
+                        widget.formData['kurir_id']?.toString() ?? '',
+                    required: true,
+                  ),
+                  CustomTheme().vGap('xl'),
+                  FormGroupTextMultiline(
+                    label: 'Catatan',
+                    formControl: TextFormField(
+                      controller: _catatanController,
+                      style: const TextStyle(
+                        fontSize: 16,
+                      ),
+                      decoration: CustomTheme().inputDecoration(),
+                      keyboardType: TextInputType.multiline,
+                      minLines: 4,
+                      maxLines: 8,
+                      onChanged: (value) {
+                        setState(() {
+                          _catatanController.text = value.toString();
+                          widget.onHandleChangeInput('notes', value);
+                        });
+                      },
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
-    );
+        ));
   }
 }

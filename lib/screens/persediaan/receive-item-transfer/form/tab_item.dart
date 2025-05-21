@@ -83,6 +83,7 @@ class _TabItemState extends State<TabItem> {
     final List<dynamic> data = widget.formData['barang'];
 
     return Scaffold(
+      backgroundColor: const Color(0xFFEBEBEB),
       body: Column(
         children: [
           Expanded(

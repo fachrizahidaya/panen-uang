@@ -118,6 +118,7 @@ class _TabFormBarangState extends State<TabFormBarang> {
     final List<dynamic> data = widget.arrBarang;
 
     return Scaffold(
+      backgroundColor: const Color(0xFFEBEBEB),
       body: data.isNotEmpty
           ? ListView.separated(
               scrollDirection: Axis.vertical,

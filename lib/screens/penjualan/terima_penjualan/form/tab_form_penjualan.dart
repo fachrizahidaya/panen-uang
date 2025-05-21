@@ -109,6 +109,7 @@ class _TabFormPenjualanState extends State<TabFormPenjualan> {
     final List<dynamic> data = widget.arrPenjualan;
 
     return Scaffold(
+      backgroundColor: const Color(0xFFEBEBEB),
       body: data.isNotEmpty
           ? ListView.separated(
               scrollDirection: Axis.vertical,
