@@ -50,104 +50,106 @@ class _TabPurchaseState extends State<TabPurchase> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Card(
-        child: Container(
-          padding: CustomTheme().padding('card'),
-          child: Column(
-            children: [
-              FormDropdown(
-                label: 'Satuan',
-                options: unitOption,
-                onChange: (value) {
-                  setState(() {
-                    widget.onHandleChangeInput('satuan_beli_id', value);
-                  });
-                },
-                selectedValue: widget.formData['satuan_beli_id'],
-                req: true,
-              ),
-              CustomTheme().vGap('xl'),
-              // FormInputText(
-              //   formController: _unitPriceController,
-              //   label: 'Harga Beli',
-              //   fieldName: '',
-              //   onChange: (value) {
-              //     setState(() {
-              //       _unitPriceController.text = value.toString();
-              //       widget.onHandleChangeInput('harga_beli', value);
-              //     });
-              //   },
-              // ),
-              // FormGroupTextMultiline(
-              //   label: 'Harga Beli',
-              //   formControl: TextFormField(
-              //     controller: _unitPriceController,
-              //     style: const TextStyle(
-              //       fontSize: 16,
-              //     ),
-              //     decoration: CustomTheme().inputDecoration(),
-              //     keyboardType: TextInputType.multiline,
-              //     minLines: 1,
-              //     maxLines: 2,
-              //     onChanged: (value) {
-              //       setState(() {
-              //         _unitPriceController.text = value.toString();
-              //         widget.onHandleChangeInput('harga_beli', value);
-              //       });
-              //     },
-              //   ),
-              //   req: true,
-              // ),
-              FormInputNumber(
-                formController: _unitPriceController,
-                label: 'Harga Beli',
-                required: true,
-                fieldName: 'harga_beli',
-                onChange: (value) => {
-                  setState(() {
-                    _unitPriceController.text = value.toString();
-                    widget.onHandleChangeInput('harga_beli', value);
-                  })
-                },
-              ),
-              CustomTheme().vGap('xl'),
-              // FormInputText(
-              //   formController: _stokController,
-              //   label: 'Min. Stok',
-              //   fieldName: '',
-              //   onChange: (value) {
-              //     setState(() {
-              //       _stokController.text = value.toString();
-              //       widget.onHandleChangeInput('min_stok', value);
-              //     });
-              //   },
-              // ),
-              FormGroupTextMultiline(
-                label: 'Stok',
-                formControl: TextFormField(
-                  controller: _stokController,
-                  style: const TextStyle(
-                    fontSize: 16,
+    return Container(
+        color: const Color(0xFFEBEBEB),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Card(
+            child: Container(
+              padding: CustomTheme().padding('card'),
+              child: Column(
+                children: [
+                  FormDropdown(
+                    label: 'Satuan',
+                    options: unitOption,
+                    onChange: (value) {
+                      setState(() {
+                        widget.onHandleChangeInput('satuan_beli_id', value);
+                      });
+                    },
+                    selectedValue: widget.formData['satuan_beli_id'],
+                    req: true,
                   ),
-                  decoration: CustomTheme().inputDecoration(),
-                  keyboardType: TextInputType.multiline,
-                  minLines: 1,
-                  maxLines: 2,
-                  onChanged: (value) {
-                    setState(() {
-                      _stokController.text = value.toString();
-                      widget.onHandleChangeInput('min_stok', value);
-                    });
-                  },
-                ),
-                req: true,
+                  CustomTheme().vGap('xl'),
+                  // FormInputText(
+                  //   formController: _unitPriceController,
+                  //   label: 'Harga Beli',
+                  //   fieldName: '',
+                  //   onChange: (value) {
+                  //     setState(() {
+                  //       _unitPriceController.text = value.toString();
+                  //       widget.onHandleChangeInput('harga_beli', value);
+                  //     });
+                  //   },
+                  // ),
+                  // FormGroupTextMultiline(
+                  //   label: 'Harga Beli',
+                  //   formControl: TextFormField(
+                  //     controller: _unitPriceController,
+                  //     style: const TextStyle(
+                  //       fontSize: 16,
+                  //     ),
+                  //     decoration: CustomTheme().inputDecoration(),
+                  //     keyboardType: TextInputType.multiline,
+                  //     minLines: 1,
+                  //     maxLines: 2,
+                  //     onChanged: (value) {
+                  //       setState(() {
+                  //         _unitPriceController.text = value.toString();
+                  //         widget.onHandleChangeInput('harga_beli', value);
+                  //       });
+                  //     },
+                  //   ),
+                  //   req: true,
+                  // ),
+                  FormInputNumber(
+                    formController: _unitPriceController,
+                    label: 'Harga Beli',
+                    required: true,
+                    fieldName: 'harga_beli',
+                    onChange: (value) => {
+                      setState(() {
+                        _unitPriceController.text = value.toString();
+                        widget.onHandleChangeInput('harga_beli', value);
+                      })
+                    },
+                  ),
+                  CustomTheme().vGap('xl'),
+                  // FormInputText(
+                  //   formController: _stokController,
+                  //   label: 'Min. Stok',
+                  //   fieldName: '',
+                  //   onChange: (value) {
+                  //     setState(() {
+                  //       _stokController.text = value.toString();
+                  //       widget.onHandleChangeInput('min_stok', value);
+                  //     });
+                  //   },
+                  // ),
+                  FormGroupTextMultiline(
+                    label: 'Stok',
+                    formControl: TextFormField(
+                      controller: _stokController,
+                      style: const TextStyle(
+                        fontSize: 16,
+                      ),
+                      decoration: CustomTheme().inputDecoration(),
+                      keyboardType: TextInputType.multiline,
+                      minLines: 1,
+                      maxLines: 2,
+                      onChanged: (value) {
+                        setState(() {
+                          _stokController.text = value.toString();
+                          widget.onHandleChangeInput('min_stok', value);
+                        });
+                      },
+                    ),
+                    req: true,
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
-    );
+        ));
   }
 }

@@ -157,15 +157,17 @@ class _FormItemState extends State<FormItem> {
         return SelectDialog(
             label: 'Barang',
             options: barangOption,
-            selected: dataBarang['barang_id'] != null
-                ? dataBarang['barang_id'].toString()
-                : widget.formData['barang']['id'].toString(),
+            selected:
+                // dataBarang['barang_id'] != null
+                // ?
+                dataBarang['barang_id'].toString(),
+            // : widget.formData['barang']['id'].toString(),
             handleChangeValue: (e) {
               setState(() {
-                widget.formData['barang_id'] = e['value'].toString();
-                widget.formData['nama_barang'] = e['label'].toString();
-                widget.formData['barang']['id'] = e['value'].toString();
-                widget.formData['barang']['nama'] = e['label'].toString();
+                // widget.formData['barang_id'] = e['value'].toString();
+                // widget.formData['nama_barang'] = e['label'].toString();
+                // widget.formData['barang']['id'] = e['value'].toString();
+                // widget.formData['barang']['nama'] = e['label'].toString();
                 dataBarang['barang_id'] = e['value'].toString();
                 dataBarang['nama_barang'] = e['label'].toString();
                 dataBarang['barang']['id'] = e['value'].toString();
