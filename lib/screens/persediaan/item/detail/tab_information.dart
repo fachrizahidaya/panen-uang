@@ -67,94 +67,96 @@ class _TabInformationState extends State<TabInformation> {
   Widget build(BuildContext context) {
     final data = widget.data;
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Card(
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          child: data.isNotEmpty
-              ? Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                      ViewText(
-                        viewLabel: 'Nama',
-                        viewValue: data[0]['nama'].toString(),
-                      ),
-                      // FormInputText(
-                      //     label: 'Nama',
-                      //     fieldName: '',
-                      //     formController: _namaController,
-                      //     onChange: (value) {
-                      //       widget.onHandleChangeInput('nama', value);
-                      //     }),
-                      CustomTheme().vGap('xl'),
-                      ViewText(
-                        viewLabel: 'Kategori',
-                        viewValue:
-                            data[0]['kategori_barang']['nama'].toString(),
-                      ),
-                      // FormInputText(
-                      //     label: 'Kategori',
-                      //     fieldName: '',
-                      //     formController: _kategoriController,
-                      //     onChange: (value) {
-                      //       widget.onHandleChangeInput(
-                      //           'kategori_barang', value);
-                      //     }),
-                      // FormDropdown(
-                      //   label: 'Kategori',
-                      //   options: categoryOption,
-                      //   onChange: (value) {
-                      //     setState(() {
-                      //       widget.onHandleChangeInput(
-                      //           'kategori_barang_id', value);
-                      //     });
-                      //   },
-                      //   selectedValue: data[0]['kategori_barang_id'],
-                      //   req: true,
-                      // ),
-                      CustomTheme().vGap('xl'),
-                      ViewText(
-                        viewLabel: 'SKU',
-                        viewValue: '${data[0]['sku']}',
-                      ),
-                      // FormInputText(
-                      //     label: 'SKU',
-                      //     fieldName: '',
-                      //     formController: _skuController,
-                      //     onChange: (value) {
-                      //       widget.onHandleChangeInput('sku', value);
-                      //     }),
-                      CustomTheme().vGap('xl'),
-                      ViewText(
-                        viewLabel: 'Barcode',
-                        viewValue: '${data[0]['barcode']}',
-                      ),
-                      // FormInputText(
-                      //     label: 'Barcode',
-                      //     fieldName: '',
-                      //     formController: _barcodeController,
-                      //     onChange: (value) {
-                      //       widget.onHandleChangeInput('barcode', value);
-                      //     }),
-                      CustomTheme().vGap('xl'),
-                      _selectedImage != null
-                          ? Image.file(
-                              _selectedImage!,
-                              width: 100,
-                              height: 100,
-                              fit: BoxFit.contain,
-                            )
-                          : const Text("No image"),
-                      // TextButton(
-                      //   onPressed: _pickImage,
-                      //   child: const Text("Pilih gambar"),
-                      // ),
-                    ])
-              : Container(),
-        ),
-      ),
-    );
+    return Container(
+        color: const Color(0xFFEBEBEB),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Card(
+            child: Container(
+              padding: const EdgeInsets.all(12),
+              child: data.isNotEmpty
+                  ? Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                          ViewText(
+                            viewLabel: 'Nama',
+                            viewValue: data[0]['nama'].toString(),
+                          ),
+                          // FormInputText(
+                          //     label: 'Nama',
+                          //     fieldName: '',
+                          //     formController: _namaController,
+                          //     onChange: (value) {
+                          //       widget.onHandleChangeInput('nama', value);
+                          //     }),
+                          CustomTheme().vGap('xl'),
+                          ViewText(
+                            viewLabel: 'Kategori',
+                            viewValue:
+                                data[0]['kategori_barang']['nama'].toString(),
+                          ),
+                          // FormInputText(
+                          //     label: 'Kategori',
+                          //     fieldName: '',
+                          //     formController: _kategoriController,
+                          //     onChange: (value) {
+                          //       widget.onHandleChangeInput(
+                          //           'kategori_barang', value);
+                          //     }),
+                          // FormDropdown(
+                          //   label: 'Kategori',
+                          //   options: categoryOption,
+                          //   onChange: (value) {
+                          //     setState(() {
+                          //       widget.onHandleChangeInput(
+                          //           'kategori_barang_id', value);
+                          //     });
+                          //   },
+                          //   selectedValue: data[0]['kategori_barang_id'],
+                          //   req: true,
+                          // ),
+                          CustomTheme().vGap('xl'),
+                          ViewText(
+                            viewLabel: 'SKU',
+                            viewValue: '${data[0]['sku']}',
+                          ),
+                          // FormInputText(
+                          //     label: 'SKU',
+                          //     fieldName: '',
+                          //     formController: _skuController,
+                          //     onChange: (value) {
+                          //       widget.onHandleChangeInput('sku', value);
+                          //     }),
+                          CustomTheme().vGap('xl'),
+                          ViewText(
+                            viewLabel: 'Barcode',
+                            viewValue: '${data[0]['barcode']}',
+                          ),
+                          // FormInputText(
+                          //     label: 'Barcode',
+                          //     fieldName: '',
+                          //     formController: _barcodeController,
+                          //     onChange: (value) {
+                          //       widget.onHandleChangeInput('barcode', value);
+                          //     }),
+                          CustomTheme().vGap('xl'),
+                          _selectedImage != null
+                              ? Image.file(
+                                  _selectedImage!,
+                                  width: 100,
+                                  height: 100,
+                                  fit: BoxFit.contain,
+                                )
+                              : const Text("No image"),
+                          // TextButton(
+                          //   onPressed: _pickImage,
+                          //   child: const Text("Pilih gambar"),
+                          // ),
+                        ])
+                  : Container(),
+            ),
+          ),
+        ));
   }
 }

@@ -45,61 +45,64 @@ class _TabSupplySalesState extends State<TabSupplySales> {
   Widget build(BuildContext context) {
     final data = widget.data;
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Card(
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          child: data.isNotEmpty
-              ? Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                      ViewText(
-                        viewLabel: 'Satuan',
-                        viewValue: data[0]['satuan_barang'][0]['satuan']
-                            ['nama'],
-                      ),
-                      // FormDropdown(
-                      //   label: 'Satuan',
-                      //   options: unitOption,
-                      //   onChange: (value) {
-                      //     setState(() {
-                      //       widget.onHandleChangeInput(
-                      //           'satuan_barang_id', value);
-                      //     });
-                      //   },
-                      //   selectedValue: data[0]['satuan_barang'][0]['satuan_id'],
-                      //   req: true,
-                      // ),
-                      CustomTheme().vGap('xl'),
-                      ViewText(
-                        viewLabel: 'Harga Setoran',
-                        viewValue: Helper().numberFormat(
-                            data[0]['satuan_barang'][0]['harga_satuan']),
-                      ),
-                      // FormInputNumber(
-                      //   formController: _priceController,
-                      //   label: 'Harga Setoran',
-                      //   required: true,
-                      //   fieldName: 'harga_satuan',
-                      //   onChange: (value) => {
-                      //     setState(
-                      //       () {
-                      //         widget.onHandleChangeInput('harga_satuan', value);
-                      //       },
-                      //     ),
-                      //   },
-                      // ),
-                      CustomTheme().vGap('xl'),
-                      ViewText(
-                        viewLabel: 'Konversi',
-                        viewValue: '${data[0]['satuan_barang'][0]['konversi']}',
-                      ),
-                    ])
-              : Container(),
-        ),
-      ),
-    );
+    return Container(
+        color: const Color(0xFFEBEBEB),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Card(
+            child: Container(
+              padding: const EdgeInsets.all(12),
+              child: data.isNotEmpty
+                  ? Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                          ViewText(
+                            viewLabel: 'Satuan',
+                            viewValue: data[0]['satuan_barang'][0]['satuan']
+                                ['nama'],
+                          ),
+                          // FormDropdown(
+                          //   label: 'Satuan',
+                          //   options: unitOption,
+                          //   onChange: (value) {
+                          //     setState(() {
+                          //       widget.onHandleChangeInput(
+                          //           'satuan_barang_id', value);
+                          //     });
+                          //   },
+                          //   selectedValue: data[0]['satuan_barang'][0]['satuan_id'],
+                          //   req: true,
+                          // ),
+                          CustomTheme().vGap('xl'),
+                          ViewText(
+                            viewLabel: 'Harga Setoran',
+                            viewValue: Helper().numberFormat(
+                                data[0]['satuan_barang'][0]['harga_satuan']),
+                          ),
+                          // FormInputNumber(
+                          //   formController: _priceController,
+                          //   label: 'Harga Setoran',
+                          //   required: true,
+                          //   fieldName: 'harga_satuan',
+                          //   onChange: (value) => {
+                          //     setState(
+                          //       () {
+                          //         widget.onHandleChangeInput('harga_satuan', value);
+                          //       },
+                          //     ),
+                          //   },
+                          // ),
+                          CustomTheme().vGap('xl'),
+                          ViewText(
+                            viewLabel: 'Konversi',
+                            viewValue:
+                                '${data[0]['satuan_barang'][0]['konversi']}',
+                          ),
+                        ])
+                  : Container(),
+            ),
+          ),
+        ));
   }
 }

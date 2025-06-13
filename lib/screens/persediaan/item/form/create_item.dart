@@ -110,7 +110,7 @@ class _CreateItemScreenState extends State<CreateItemScreen> {
             onPressed: () => Navigator.pop(context),
             icon: const Icon(Icons.chevron_left),
           ),
-          title: const Text('Tambah Permintaan Barang'),
+          title: const Text('Tambah Barang'),
           bottom: const TabBar(
             isScrollable: true,
             tabAlignment: TabAlignment.start,

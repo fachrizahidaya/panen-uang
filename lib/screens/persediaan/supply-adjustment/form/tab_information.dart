@@ -49,9 +49,14 @@ class _TabInformationState extends State<TabInformation> {
 
   Future<void> _fetchItemOption() async {
     try {
-      await _userCategoryService.getDataOption();
+      await _userCategoryService.fetchOption();
       setState(() {
-        itemOption = _userCategoryService.dataListOption;
+        itemOption = _userCategoryService.listOption
+            .map((item) => {
+                  'label': item['label'],
+                  'value': item['value'].toString(), // force to String
+                })
+            .toList();
       });
     } catch (e) {
       throw Exception("Error fetching barang option: $e");
