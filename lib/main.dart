@@ -174,7 +174,7 @@ class MyApp extends StatelessWidget {
           backgroundColor: Colors.white,
         ),
         scaffoldBackgroundColor: Colors.white,
-        cardTheme: const CardTheme(
+        cardTheme: const CardThemeData(
           color: Colors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.all(
