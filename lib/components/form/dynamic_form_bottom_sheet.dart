@@ -3,7 +3,15 @@ import 'package:intl/intl.dart';
 import 'package:panen_uang_app/components/button/custom_button.dart';
 import 'package:panen_uang_app/components/button/custom_cancel_button.dart';
 
-enum FieldType { text, dropdown, textArea, date, switchField, password }
+enum FieldType {
+  text,
+  dropdown,
+  textArea,
+  date,
+  switchField,
+  password,
+  multiSelectDropdown
+}
 
 class FormFieldData {
   final String label;
@@ -15,6 +23,7 @@ class FormFieldData {
   final FieldType fieldType;
   final bool isRequired;
   String? selectedValue;
+  List<String>? selectedValues;
   DateTime? selectedDate;
   final bool isPassword;
   final bool isDisabled;
@@ -31,6 +40,7 @@ class FormFieldData {
       this.isRequired = false,
       this.isPassword = false,
       this.selectedValue,
+      this.selectedValues,
       this.selectedDate,
       this.isDisabled = false,
       this.isAllowed = false});
@@ -157,6 +167,8 @@ class _DynamicFormBottomSheetState extends State<DynamicFormBottomSheet> {
         return _buildSwitchField(field);
       case FieldType.password:
         return _buildPasswordField(field);
+      case FieldType.multiSelectDropdown:
+        return _buildMultiSelectDropdownField(field);
     }
   }
 
@@ -222,7 +234,9 @@ class _DynamicFormBottomSheetState extends State<DynamicFormBottomSheet> {
                     : null,
                 items: field.options
                     ?.map((option) => DropdownMenuItem<String>(
-                          value: option,
+                        value: option,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(color: Colors.white),
                           child: ConstrainedBox(
                             constraints: const BoxConstraints(
                                 maxWidth: 250), // Adjust as needed
@@ -232,13 +246,15 @@ class _DynamicFormBottomSheetState extends State<DynamicFormBottomSheet> {
                               maxLines: 1,
                             ),
                           ),
-                        ))
+                        )))
                     .toList(),
                 isDense: true,
                 decoration: InputDecoration(
                   // labelText: field.hint,
                   hintText: field.hint,
                   border: const OutlineInputBorder(),
+                  filled: true,
+                  fillColor: Colors.white,
                 ),
                 validator: (value) {
                   if (field.isRequired && (value == null || value.isEmpty)) {
@@ -257,6 +273,194 @@ class _DynamicFormBottomSheetState extends State<DynamicFormBottomSheet> {
             ],
           ));
     });
+  }
+
+  Widget _buildMultiSelectDropdownField(FormFieldData field) {
+    return StatefulBuilder(
+      builder: (context, setState) {
+        return Container(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              GestureDetector(
+                onTap: widget.isAllowed
+                    ? () async {
+                        final List<String> tempSelected =
+                            List.from(field.selectedValues ?? []);
+                        String searchQuery = '';
+                        await showModalBottomSheet(
+                          context: context,
+                          isScrollControlled: true,
+                          builder: (context) {
+                            return StatefulBuilder(
+                              builder: (context, modalSetState) {
+                                final filteredOptions = field.options
+                                        ?.where((option) => option
+                                            .toLowerCase()
+                                            .contains(
+                                                searchQuery.toLowerCase()))
+                                        .toList() ??
+                                    [];
+
+                                return Padding(
+                                  padding: EdgeInsets.only(
+                                    bottom: MediaQuery.of(context)
+                                        .viewInsets
+                                        .bottom,
+                                  ),
+                                  child: Container(
+                                    padding: const EdgeInsets.all(16),
+                                    height: 500,
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text("Select ${field.label}",
+                                            style: const TextStyle(
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.bold)),
+                                        const SizedBox(height: 12),
+                                        // 🔍 Search Field
+                                        TextField(
+                                          decoration: const InputDecoration(
+                                            hintText: 'Search...',
+                                            prefixIcon: Icon(Icons.search),
+                                            border: OutlineInputBorder(),
+                                          ),
+                                          onChanged: (value) {
+                                            modalSetState(() {
+                                              searchQuery = value;
+                                            });
+                                          },
+                                        ),
+                                        const SizedBox(height: 12),
+                                        Expanded(
+                                          child: filteredOptions.isNotEmpty
+                                              ? ListView(
+                                                  children: filteredOptions
+                                                      .map((option) {
+                                                    final isSelected =
+                                                        tempSelected
+                                                            .contains(option);
+                                                    return CheckboxListTile(
+                                                      title: Text(option),
+                                                      value: isSelected,
+                                                      onChanged: (checked) {
+                                                        modalSetState(() {
+                                                          if (checked == true) {
+                                                            tempSelected
+                                                                .add(option);
+                                                          } else {
+                                                            tempSelected
+                                                                .remove(option);
+                                                          }
+                                                        });
+                                                      },
+                                                    );
+                                                  }).toList(),
+                                                )
+                                              : const Center(
+                                                  child:
+                                                      Text('No results found'),
+                                                ),
+                                        ),
+                                        ElevatedButton(
+                                          onPressed: () {
+                                            Navigator.pop(
+                                                context, tempSelected);
+                                          },
+                                          child: const Text("Done"),
+                                        )
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              },
+                            );
+                          },
+                        ).then((result) {
+                          if (result != null) {
+                            setState(() {
+                              field.selectedValues = List<String>.from(result);
+                              field.controller.text =
+                                  field.selectedValues!.join(', ');
+                            });
+                          }
+                        });
+                      }
+                    : null,
+                child: AbsorbPointer(
+                  child: TextFormField(
+                    controller: field.controller,
+                    readOnly: true,
+                    enabled: widget.isAllowed,
+                    decoration: InputDecoration(
+                      hintText: field.hint,
+                      border: const OutlineInputBorder(),
+                      suffixIcon: const Icon(Icons.arrow_drop_down),
+                    ),
+                  ),
+                ),
+              ),
+              // ✅ Display selected items as wrap chips
+              if (field.selectedValues != null &&
+                  field.selectedValues!.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: field.selectedValues!.map((item) {
+                    return Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: Colors.blue.shade50,
+                        border: Border.all(color: Colors.blue.shade200),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            item,
+                            style:
+                                const TextStyle(fontSize: 12), // Smaller text
+                          ),
+                          const SizedBox(width: 4),
+                          if (widget.isAllowed)
+                            GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  field.selectedValues!.remove(item);
+                                  field.controller.text =
+                                      field.selectedValues!.join(', ');
+                                });
+                              },
+                              child: const Icon(Icons.close,
+                                  size: 14, color: Colors.red),
+                            ),
+                        ],
+                      ),
+                    );
+                  }).toList(),
+                ),
+              ],
+              if (field.isRequired &&
+                  (field.selectedValues == null ||
+                      field.selectedValues!.isEmpty))
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(
+                    '${field.label} is required',
+                    style: const TextStyle(color: Colors.red),
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   Widget _buildTextAreaField(FormFieldData field) {

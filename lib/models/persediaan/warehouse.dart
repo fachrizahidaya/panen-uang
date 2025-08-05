@@ -125,18 +125,20 @@ class WarehouseService extends ChangeNotifier {
     await fetchWarehouses(isInitialLoad: true);
   }
 
-  Future<void> addWarehouse(
-      Warehouse newWarehouse, ValueNotifier<bool> isLoading) async {
+  Future<void> addWarehouse(Map<String, dynamic> newWarehousePayload,
+      ValueNotifier<bool> isLoading) async {
     try {
       SharedPreferences prefs = await SharedPreferences.getInstance();
       String? token = prefs.getString('access_token');
 
-      final response = await http.post(Uri.parse(baseUrl),
-          headers: {
-            'Authorization': 'Bearer $token',
-            'Content-Type': 'application/json'
-          },
-          body: jsonEncode(newWarehouse.toJson()));
+      final response = await http.post(
+        Uri.parse(baseUrl),
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Content-Type': 'application/json',
+        },
+        body: jsonEncode(newWarehousePayload),
+      );
 
       if (response.statusCode == 200) {
         await refetchWarehouses();
@@ -153,11 +155,11 @@ class WarehouseService extends ChangeNotifier {
     }
   }
 
-  Future<void> updateWarehouse(int? id, Warehouse updatedWarehouse,
+  Future<void> updateWarehouse(
+      int? id,
+      Map<String, dynamic> updatedWarehousePayload,
       ValueNotifier<bool> isLoading) async {
-    if (id == null) {
-      throw Exception('Attempt error');
-    }
+    if (id == null) throw Exception('Attempt error');
 
     try {
       SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -169,7 +171,7 @@ class WarehouseService extends ChangeNotifier {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json',
         },
-        body: jsonEncode(updatedWarehouse.toJson()),
+        body: jsonEncode(updatedWarehousePayload),
       );
 
       if (response.statusCode == 200) {
