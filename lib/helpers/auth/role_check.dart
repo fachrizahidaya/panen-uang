@@ -10,8 +10,8 @@ class RoleService {
 
   Future<List<dynamic>> fetchRole() async {
     try {
-      final prefs = await SharedPreferences.getInstance();
-      String? token = prefs.getString('access_token');
+      // final prefs = await SharedPreferences.getInstance();
+      String? token = await DatabaseHelper.instance.getAccessToken();
 
       final url = Uri.parse('${dotenv.env['API_URL']}/user-role');
       final response = await http.get(url, headers: {
@@ -21,7 +21,7 @@ class RoleService {
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
         List<dynamic> roles = data['role'] ?? [];
-        // await DatabaseHelper.instance.insertRoles(roles);
+        await DatabaseHelper.instance.insertRoles(roles);
         return roles;
       } else {
         throw Exception('Failed to fetch roles: ${response.statusCode}');
@@ -38,7 +38,7 @@ class RoleCheck {
   RoleCheck();
 
   Future<void> loadRoles() async {
-    roles = await RoleService().fetchRole();
+    roles = await DatabaseHelper.instance.getRoles();
   }
 
   /// Checks if a specific action is allowed for a given subName
