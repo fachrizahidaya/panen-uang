@@ -249,6 +249,7 @@ class _DynamicFormBottomSheetState extends State<DynamicFormBottomSheet> {
                         )))
                     .toList(),
                 isDense: true,
+                dropdownColor: Colors.white,
                 decoration: InputDecoration(
                   // labelText: field.hint,
                   hintText: field.hint,
@@ -321,7 +322,6 @@ class _DynamicFormBottomSheetState extends State<DynamicFormBottomSheet> {
                                                 fontSize: 16,
                                                 fontWeight: FontWeight.bold)),
                                         const SizedBox(height: 12),
-                                        // 🔍 Search Field
                                         TextField(
                                           decoration: const InputDecoration(
                                             hintText: 'Search...',
@@ -365,12 +365,22 @@ class _DynamicFormBottomSheetState extends State<DynamicFormBottomSheet> {
                                                       Text('No results found'),
                                                 ),
                                         ),
-                                        ElevatedButton(
-                                          onPressed: () {
-                                            Navigator.pop(
-                                                context, tempSelected);
-                                          },
-                                          child: const Text("Done"),
+                                        Container(
+                                          margin:
+                                              const EdgeInsets.only(top: 12),
+                                          child: Row(
+                                            mainAxisAlignment: MainAxisAlignment
+                                                .end, // Aligns to the right
+                                            children: [
+                                              ElevatedButton(
+                                                onPressed: () {
+                                                  Navigator.pop(
+                                                      context, tempSelected);
+                                                },
+                                                child: const Text("Done"),
+                                              ),
+                                            ],
+                                          ),
                                         )
                                       ],
                                     ),
@@ -391,61 +401,75 @@ class _DynamicFormBottomSheetState extends State<DynamicFormBottomSheet> {
                       }
                     : null,
                 child: AbsorbPointer(
-                  child: TextFormField(
-                    controller: field.controller,
-                    readOnly: true,
-                    enabled: widget.isAllowed,
-                    decoration: InputDecoration(
-                      hintText: field.hint,
-                      border: const OutlineInputBorder(),
-                      suffixIcon: const Icon(Icons.arrow_drop_down),
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.grey),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Row(
+                      children: [
+                        // ✅ Chips take flexible space
+                        Expanded(
+                          child: Wrap(
+                            spacing: 6,
+                            runSpacing: 6,
+                            children: [
+                              if (field.selectedValues != null &&
+                                  field.selectedValues!.isNotEmpty)
+                                ...field.selectedValues!.map((item) {
+                                  return Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 8, vertical: 4),
+                                    decoration: BoxDecoration(
+                                      color: Colors.blue.shade50,
+                                      border: Border.all(
+                                          color: Colors.blue.shade200),
+                                      borderRadius: BorderRadius.circular(16),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(item,
+                                            style:
+                                                const TextStyle(fontSize: 12)),
+                                        const SizedBox(width: 4),
+                                        if (widget.isAllowed)
+                                          GestureDetector(
+                                            onTap: () {
+                                              setState(() {
+                                                field.selectedValues!
+                                                    .remove(item);
+                                                field.controller.text = field
+                                                    .selectedValues!
+                                                    .join(', ');
+                                              });
+                                            },
+                                            child: const Icon(Icons.close,
+                                                size: 14, color: Colors.red),
+                                          ),
+                                      ],
+                                    ),
+                                  );
+                                }),
+                              if (field.selectedValues == null ||
+                                  field.selectedValues!.isEmpty)
+                                Text(
+                                  field.hint ?? 'Select options',
+                                  style: const TextStyle(
+                                      color: Colors.grey, fontSize: 14),
+                                ),
+                            ],
+                          ),
+                        ),
+                        // ✅ Arrow Icon fixed at end
+                        const Icon(Icons.arrow_drop_down),
+                      ],
                     ),
                   ),
                 ),
               ),
-              // ✅ Display selected items as wrap chips
-              if (field.selectedValues != null &&
-                  field.selectedValues!.isNotEmpty) ...[
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: field.selectedValues!.map((item) {
-                    return Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: Colors.blue.shade50,
-                        border: Border.all(color: Colors.blue.shade200),
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            item,
-                            style:
-                                const TextStyle(fontSize: 12), // Smaller text
-                          ),
-                          const SizedBox(width: 4),
-                          if (widget.isAllowed)
-                            GestureDetector(
-                              onTap: () {
-                                setState(() {
-                                  field.selectedValues!.remove(item);
-                                  field.controller.text =
-                                      field.selectedValues!.join(', ');
-                                });
-                              },
-                              child: const Icon(Icons.close,
-                                  size: 14, color: Colors.red),
-                            ),
-                        ],
-                      ),
-                    );
-                  }).toList(),
-                ),
-              ],
               if (field.isRequired &&
                   (field.selectedValues == null ||
                       field.selectedValues!.isEmpty))
