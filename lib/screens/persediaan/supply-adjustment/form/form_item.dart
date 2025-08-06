@@ -41,8 +41,8 @@ class _FormItemState extends State<FormItem> {
   late List<dynamic> satuanBarangOption = [];
   late List<dynamic> gudangOption = [];
   late List<dynamic> tipeOption = [
-    {'value': 'penambahan', 'label': 'Penambahan'},
-    {'value': 'pengurangan', 'label': 'Pengurangan'}
+    {'value': 'Penambahan', 'label': 'Penambahan'},
+    {'value': 'Pengurangan', 'label': 'Pengurangan'}
   ];
   late int stokTersedia = 0;
 
