@@ -3,6 +3,8 @@ import 'package:panen_uang_app/components/button/custom_floating_action_button.d
 import 'package:panen_uang_app/components/card/custom_card.dart';
 import 'package:panen_uang_app/components/custom_description.dart';
 import 'package:panen_uang_app/components/form/dynamic_form_bottom_sheet.dart';
+import 'package:panen_uang_app/components/form/form_select.dart';
+import 'package:panen_uang_app/components/form/select_dialog.dart';
 import 'package:panen_uang_app/helpers/show_delete_confirmation.dart';
 import 'package:panen_uang_app/helpers/show_form_bottom_sheet.dart';
 import 'package:panen_uang_app/helpers/show_result_dialog.dart';
@@ -39,6 +41,7 @@ class _WarehouseListWidgetState extends State<WarehouseListWidget> {
 
   List<WarehouseCategory> warehouseCategories = [];
   List<UserCategory> userCategories = [];
+  late List<dynamic> userOption = [];
 
   @override
   void initState() {
@@ -109,48 +112,44 @@ class _WarehouseListWidgetState extends State<WarehouseListWidget> {
           )
         : null;
 
-    UserCategory? selectedUser = currentWarehouse != null
-        ? userCategories.firstWhere(
-            (user) => user.label == currentWarehouse.user,
-            orElse: () => userCategories.first,
-          )
-        : null;
+    // ✅ MULTI-SELECT FOR USERS
+    List<String> preselectedUsers = currentWarehouse != null
+        ? [if (currentWarehouse.user != null) currentWarehouse.user!]
+        : [];
 
     final fields = [
       FormFieldData(
-          label: 'Nama Gudang',
-          controller: nameController,
-          hint: '',
-          fieldType: FieldType.text,
-          isRequired: true,
-          isAllowed: widget.canUpdate!),
+        label: 'Nama Gudang',
+        controller: nameController,
+        hint: '',
+        fieldType: FieldType.text,
+        isRequired: true,
+        isAllowed: widget.canUpdate!,
+      ),
       FormFieldData(
-          label: 'Kategori Gudang',
-          controller:
-              TextEditingController(text: selectedCategory?.label ?? ''),
-          hint: 'Pilih kategori',
-          options: warehouseCategories
-              .map((category) => category.label)
-              .where((label) => label != null)
-              .cast<String>()
-              .toList(),
-          fieldType: FieldType.dropdown,
-          isRequired: true,
-          selectedValue: selectedCategory?.label,
-          isAllowed: widget.canUpdate!),
+        label: 'Kategori Gudang',
+        controller: TextEditingController(text: selectedCategory?.label ?? ''),
+        hint: 'Pilih kategori',
+        options: warehouseCategories
+            .map((category) => category.label)
+            .whereType<String>()
+            .toList(),
+        fieldType: FieldType.dropdown,
+        isRequired: true,
+        selectedValue: selectedCategory?.label,
+        isAllowed: widget.canUpdate!,
+      ),
       FormFieldData(
-          label: 'User',
-          controller: TextEditingController(text: selectedUser?.label ?? ''),
-          hint: 'Pilih user',
-          options: userCategories
-              .map((category) => category.label)
-              .where((label) => label != null)
-              .cast<String>()
-              .toList(),
-          fieldType: FieldType.dropdown,
-          isRequired: true,
-          isAllowed: widget.canUpdate!,
-          selectedValue: selectedUser?.label),
+        label: 'Users',
+        controller: TextEditingController(),
+        hint: 'Pilih users',
+        options:
+            userCategories.map((u) => u.label).whereType<String>().toList(),
+        fieldType: FieldType.multiSelectDropdown,
+        isRequired: true,
+        isAllowed: widget.canUpdate!,
+        selectedValues: preselectedUsers,
+      ),
     ];
 
     final isSubmitting = ValueNotifier<bool>(false);
@@ -170,34 +169,33 @@ class _WarehouseListWidgetState extends State<WarehouseListWidget> {
 
         if (isValid) {
           final warehouseName = nameController.text.trim();
+
           final int? selectedCategoryId = warehouseCategories
               .firstWhere((category) =>
                   category.label ==
                   fields
-                      .firstWhere((field) => field.label == 'Kategori Gudang')
+                      .firstWhere((f) => f.label == 'Kategori Gudang')
                       .selectedValue)
               .value;
-          final int? selectedUserId = userCategories
-              .firstWhere((category) =>
-                  category.label ==
-                  fields
-                      .firstWhere((field) => field.label == 'User')
-                      .selectedValue)
-              .value;
-          final warehouseCategory = fields
-                  .firstWhere((field) => field.label == 'Kategori Gudang')
-                  .selectedValue ??
-              '';
-          final warehouseUser = fields
-                  .firstWhere((field) => field.label == 'User')
-                  .selectedValue ??
-              '';
-          final newWarehouse = Warehouse(
-              name: warehouseName,
-              categoryId: selectedCategoryId,
-              category: warehouseCategory,
-              user: warehouseUser,
-              userId: selectedUserId);
+
+          // ✅ Map selected labels to objects {value, label}
+          final selectedUserLabels =
+              fields.firstWhere((f) => f.label == 'Users').selectedValues ?? [];
+
+          final selectedUsers = userCategories
+              .where((user) => selectedUserLabels.contains(user.label))
+              .map((u) => {
+                    "value": u.value,
+                    "label": u.label,
+                  })
+              .toList();
+
+          // ✅ Construct warehouse payload
+          final newWarehousePayload = {
+            "kategori_gudang_id": selectedCategoryId,
+            "nama": warehouseName,
+            "users": selectedUsers,
+          };
 
           try {
             isSubmitting.value = true;
@@ -205,34 +203,39 @@ class _WarehouseListWidgetState extends State<WarehouseListWidget> {
 
             if (currentWarehouse != null) {
               await _warehouseService.updateWarehouse(
-                  currentWarehouse.id, newWarehouse, isSubmitting);
+                  currentWarehouse.id, newWarehousePayload, isSubmitting);
             } else {
-              await _warehouseService.addWarehouse(newWarehouse, isSubmitting);
+              await _warehouseService.addWarehouse(
+                  newWarehousePayload, isSubmitting);
             }
+
             if (mounted) {
               Navigator.pop(context);
               showResultDialog(
-                  context: context,
-                  success: true,
-                  actionType: currentWarehouse != null ? 'edit' : 'add',
-                  customMessage: responseMessage);
+                context: context,
+                success: true,
+                actionType: currentWarehouse != null ? 'edit' : 'add',
+                customMessage: responseMessage,
+              );
             }
           } catch (error) {
             if (mounted) {
               showResultDialog(
-                  context: context,
-                  success: false,
-                  actionType: currentWarehouse != null ? 'edit' : 'add',
-                  customMessage: error.toString());
+                context: context,
+                success: false,
+                actionType: currentWarehouse != null ? 'edit' : 'add',
+                customMessage: error.toString(),
+              );
             }
           } finally {
             isSubmitting.value = false;
           }
         } else {
           showResultDialog(
-              context: context,
-              success: false,
-              actionType: currentWarehouse != null ? 'edit' : 'add');
+            context: context,
+            success: false,
+            actionType: currentWarehouse != null ? 'edit' : 'add',
+          );
         }
       },
       onDelete: currentWarehouse != null
@@ -253,18 +256,20 @@ class _WarehouseListWidgetState extends State<WarehouseListWidget> {
                       Navigator.pop(context);
                       Navigator.pop(context);
                       showResultDialog(
-                          context: context,
-                          success: true,
-                          actionType: 'delete',
-                          customMessage: responseMessage);
+                        context: context,
+                        success: true,
+                        actionType: 'delete',
+                        customMessage: responseMessage,
+                      );
                     }
                   } catch (error) {
                     if (mounted) {
                       showResultDialog(
-                          context: context,
-                          success: false,
-                          actionType: 'delete',
-                          customMessage: error.toString());
+                        context: context,
+                        success: false,
+                        actionType: 'delete',
+                        customMessage: error.toString(),
+                      );
                     }
                   } finally {
                     isSubmitting.value = false;
