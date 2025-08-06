@@ -26,30 +26,30 @@ class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   bool _isLoading = false;
 
-  @override
-  void initState() {
-    super.initState();
-    _checkLoginStatus();
-  }
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   _checkLoginStatus();
+  // }
 
-  Future<void> _checkLoginStatus() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    final token = prefs.getString('access_token');
-    final userId = prefs.getString('user_id');
-    final referenceId = prefs.getString('reference_id');
-    final username = prefs.getString('username');
-    final role = prefs.getString('role');
-    final name = prefs.getString('name');
+  // Future<void> _checkLoginStatus() async {
+  //   SharedPreferences prefs = await SharedPreferences.getInstance();
+  //   final token = prefs.getString('access_token');
+  //   final userId = prefs.getString('user_id');
+  //   final referenceId = prefs.getString('reference_id');
+  //   final username = prefs.getString('username');
+  //   final role = prefs.getString('role');
+  //   final name = prefs.getString('name');
 
-    if (token != null && userId != null && referenceId != null) {
-      // Token exists: auto login
-      if (context.mounted) {
-        Provider.of<UserProvider>(context, listen: false).loginUser(
-            userId, referenceId, username ?? '', role ?? '', name ?? '', token);
-        Navigator.pushReplacementNamed(context, '/dashboard');
-      }
-    }
-  }
+  //   if (token != null && userId != null && referenceId != null) {
+  //     // Token exists: auto login
+  //     if (context.mounted) {
+  //       Provider.of<UserProvider>(context, listen: false).loginUser(
+  //           userId, referenceId, username ?? '', role ?? '', name ?? '', token);
+  //       Navigator.pushReplacementNamed(context, '/dashboard');
+  //     }
+  //   }
+  // }
 
   Future<void> _login(BuildContext context) async {
     final String username = _usernameController.text;
@@ -79,8 +79,8 @@ class _LoginScreenState extends State<LoginScreen> {
           final String role = responseData['kategori'] ?? '';
           final String name = responseData['name'] ?? '';
 
-          // await DatabaseHelper.instance.insertUserData(responseData);
-          // await RoleService().fetchRole();
+          await DatabaseHelper.instance.insertUserData(responseData);
+          await RoleService().fetchRole();
           SharedPreferences prefs = await SharedPreferences.getInstance();
           await prefs.setString('access_token', token);
 

@@ -26,23 +26,23 @@ class _AuthCheckState extends State<AuthCheck> {
     String? token = prefs.getString('access_token');
 
     if (token != null) {
-      // if (isTokenExpired(token)) {
-      // ignore: use_build_context_synchronously
-      // await Provider.of<UserProvider>(context, listen: false).logoutUser();
-      // if (mounted) {
-      //   setState(() {
-      //     _isAuthenticated = false;
-      //   });
-      // }
-      // } else {
-      // ignore: use_build_context_synchronously
-      if (mounted) {
-        Provider.of<UserProvider>(context, listen: false).setToken(token);
-        setState(() {
-          _isAuthenticated = true;
-        });
+      if (isTokenExpired(token)) {
+        // ignore: use_build_context_synchronously
+        await Provider.of<UserProvider>(context, listen: false).logoutUser();
+        if (mounted) {
+          setState(() {
+            _isAuthenticated = false;
+          });
+        }
+      } else {
+        // ignore: use_build_context_synchronously
+        if (mounted) {
+          Provider.of<UserProvider>(context, listen: false).setToken(token);
+          setState(() {
+            _isAuthenticated = true;
+          });
+        }
       }
-      // }
     } else {
       if (mounted) {
         setState(() {

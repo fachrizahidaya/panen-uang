@@ -92,8 +92,8 @@ class UserProvider with ChangeNotifier {
     await prefs.remove('name');
     await prefs.remove('role');
 
-    // await DatabaseHelper.instance.clearUserData();
-    // await DatabaseHelper.instance.clearRoles();
+    await DatabaseHelper.instance.clearUserData();
+    await DatabaseHelper.instance.clearRoles();
 
     notifyListeners();
   }
