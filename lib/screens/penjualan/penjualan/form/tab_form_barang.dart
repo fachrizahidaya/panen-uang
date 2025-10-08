@@ -142,7 +142,7 @@ class _TabFormBarangState extends State<TabFormBarang> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    data[index]['barang']['nama'].toString(),
+                                    data[index]['nama_barang'].toString(),
                                     style: TextStyle(
                                       fontSize: CustomTheme().fontSize('lg'),
                                       fontWeight:
