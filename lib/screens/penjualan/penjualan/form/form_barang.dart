@@ -176,12 +176,12 @@ class _FormBarangState extends State<FormBarang> {
               setState(() {
                 widget.formData['barang_id'] = e['value'].toString();
                 widget.formData['nama_barang'] = e['label'].toString();
-                widget.formData['barang']['id'] = e['value'].toString();
-                widget.formData['barang']['nama'] = e['label'].toString();
+                // widget.formData['barang']['id'] = e['value'].toString();
+                // widget.formData['barang']['nama'] = e['label'].toString();
                 dataBarang['barang_id'] = e['value'].toString();
                 dataBarang['nama_barang'] = e['label'].toString();
-                dataBarang['barang']['id'] = e['value'].toString();
-                dataBarang['barang']['nama'] = e['label'].toString();
+                // dataBarang['barang']['id'] = e['value'].toString();
+                // dataBarang['barang']['nama'] = e['label'].toString();
                 _fetchFilterBarang(e['value'].toString());
                 _diskonController.text = '0';
               });
